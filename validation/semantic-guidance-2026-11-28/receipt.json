@@ -1,0 +1,28 @@
+{
+  "schema": "semantic-guidance-offline-regression.v1",
+  "observed_date": "2026-11-28",
+  "reason": "The analytical validator hashes the whole reconciler file. Moving guidance changes that identity; all frozen source, manifest, CSV, result and compatibility bytes remain unchanged. Only two validator identities and one dependent reproduction digest change.",
+  "network_requests": 0,
+  "wcc_live_work": "parked",
+  "historical_receipts": [
+    {
+      "current_path": "docs/examples/analytical-data-trial/warwickshire/receipt.json",
+      "historical_path": "validation/semantic-guidance-2026-11-28/historical/docs/examples/analytical-data-trial/warwickshire/receipt.json",
+      "historical_sha256": "5b7157eb5fa0e06ab94232ae9384c911e8698e9654247b5acc3650a570f1acd9",
+      "current_sha256": "03b5ba24d8cd1a082cc199527bb66f49beae3894bb999b398aee9302a852d4f5"
+    },
+    {
+      "current_path": "docs/examples/analytical-live-trial/defra/receipt.json",
+      "historical_path": "validation/semantic-guidance-2026-11-28/historical/docs/examples/analytical-live-trial/defra/receipt.json",
+      "historical_sha256": "28f68215138b10c8a1eaf1faf697194eb2e75eccc8853c0a73952a594d3d2979",
+      "current_sha256": "0eda7cef636150179dce6771f18ea53606928cea21b51007a7473ac6820d5129"
+    },
+    {
+      "current_path": "docs/examples/analytical-live-trial/reproduction-receipt.json",
+      "historical_path": "validation/semantic-guidance-2026-11-28/historical/docs/examples/analytical-live-trial/reproduction-receipt.json",
+      "historical_sha256": "a7d881bc970044678748a2baa5bb531acd02c4229b2d469aefd56f1bdda9f8a2",
+      "current_sha256": "b78e1b2af73ce62b786e7d29ab2d8bb75f7440f3344316e1387ec0d2a6156bf9"
+    }
+  ],
+  "reconciler_sha256": "5889baa87fdbdb4c643839f5b94ba9b5aea558a92e881874040a1a5563b4f434"
+}

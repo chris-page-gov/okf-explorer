@@ -38,6 +38,11 @@ Bundle status, source review and AI host compatibility are different things.
 
 ## Documentation
 
+The reconciler installs [versioned semantic guidance](docs/okf-0.2-yaml-ld-semantic-authoring.md)
+for offline use: v1 for core 0.2 and v1 plus v2 for core 0.3. Divergent local
+references are refused before contract changes; installation does not migrate
+producer content or execute its declared commands.
+
 Use the [central standards register and bundle catalogues](docs/okf-standards.md)
 for current and historical OKF specifications and version-specific source pins.
 

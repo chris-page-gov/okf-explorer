@@ -2,6 +2,13 @@
 
 ## Unreleased — GIS Core 0.3 public catalogue preview
 
+- Keep semantic instructions in versioned offline references: v1 for core 0.2,
+  plus v2 for core 0.3. Preserve current 0.3 controls, refuse divergent guidance
+  before install writes and retain the compact managed agent block. This does
+  not migrate producers, alter runtime code or publish a release.
+  Retain historical analytical receipts and renew only their changed validator
+  identities from frozen offline fixtures; source and outcome bytes are unchanged.
+
 - Add the live GIS descriptor and an Explorer-hosted LIDS metadata guide to the
   public access directory. Pin the descriptor, producer revision, source
   record hash and bounded desktop and mobile Reader evidence.

@@ -1,5 +1,13 @@
 # Feature and plan status — 15 November 2026
 
+Shared guidance maintenance — 28 November 2026: the reconciler now selects
+versioned local semantic references by the reviewed preset's core version.
+Both legacy 0.2 and current 0.3 installs retain offline instructions. Divergent
+references, unsupported versions and symlink destinations are refused. This
+change has no Reader/runtime or producer-migration scope; PR and test evidence
+remain separate from release and independent acceptance.
+
+
 Last complete implementation check: merged main `b3f83cede346d76699529e4a7dadfae24d5d99a8`.
 The [full main run](https://github.com/chris-page-gov/okf-explorer/actions/runs/43758093745)
 passed 597 Python, 946 app, 555 UI and 78 Foundry cases, with the UI/Foundry
@@ -205,3 +213,11 @@ See the [dependency review](dependency-maintenance.md) and its complete receipt.
 This upstream blocker is separate from main's local Firefox startup problem,
 help/facet intermittency, external-input skips and independent acceptance.
 WCC live work remains parked.
+
+The [offline regression receipt](../validation/semantic-guidance-2026-11-28/receipt.json)
+retains three original analytical receipts and records their renewed validator
+identities. The analytical validator hashes the whole reconciler, so extracting
+instructions changes that digest. All frozen source, CSV, manifest, result and
+compatibility bytes reproduce unchanged; no WCC or Defra endpoint was called.
+This renews offline tooling evidence only, not the historical source observation
+or operational acceptance.

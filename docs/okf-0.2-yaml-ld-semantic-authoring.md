@@ -1,5 +1,14 @@
 # OKF 0.2 and YAML-LD semantic authoring
 
+The reconciler installs [semantic guidance v1](../OKF-SEMANTIC-GUIDANCE.v1.md)
+for core 0.2, and both v1 and [v2](../OKF-SEMANTIC-GUIDANCE.v2.md) for core 0.3.
+The small managed `AGENTS.md` block points to those local files. This keeps
+shared provenance, runtime and command-review controls available offline;
+v2 takes precedence for the declared 0.3 core/profile behaviour. Installation
+refuses divergent local guidance or symlink destinations before changing the
+contract or agent block. It does not migrate a producer or run its commands.
+
+
 The cross-repository tables below are dated observations, not automatic live deployment checks. Use each producer’s current release and [the estate tracker](okf-estate-standardisation-tracker.md) to establish current state. The semantic contract and historical receipts remain separate.
 
 
@@ -496,3 +505,11 @@ The current YAML-LD 1.0 document is a W3C Working Draft, not a Recommendation.
 The profile uses its YAML-to-JSON-LD data-model approach while pinning the
 processor inputs needed for deterministic static publication. YAML comments,
 mapping order and anchor names never carry semantic meaning.
+
+The [offline regression receipt](../validation/semantic-guidance-2026-11-28/receipt.json)
+retains three original analytical receipts and records their renewed validator
+identities. The analytical validator hashes the whole reconciler, so extracting
+instructions changes that digest. All frozen source, CSV, manifest, result and
+compatibility bytes reproduce unchanged; no WCC or Defra endpoint was called.
+This renews offline tooling evidence only, not the historical source observation
+or operational acceptance.
