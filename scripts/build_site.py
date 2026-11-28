@@ -516,7 +516,7 @@ def published_markdown_renderer() -> MarkdownIt:
 
     # Support the inert named bookmarks used by migrated tracking pages. All
     # other raw HTML still follows the renderer's normal escaping rules.
-    bookmark = re.compile(r'<a name="([a-z0-9_-]+)"></a>')
+    bookmark = re.compile(r'<a name="([\w-]+)"></a>')
 
     def named_bookmark(state, silent):
         match = bookmark.match(state.src, state.pos)

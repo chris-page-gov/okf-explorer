@@ -16,7 +16,7 @@ HISTORY = {
     Path("docs/feature-status.md"): ("features", "9cb214e3457c256b77655dc1e6f8cfee0c28a33114683f994b23839c660f40b4"),
 }
 PART_BODY = "\n\n---\n\n"
-BOOKMARK = re.compile(r'<a name="([a-z0-9_-]+)"></a>')
+BOOKMARK = re.compile(r'<a name="([\w-]+)"></a>')
 LINK = re.compile(r'(\]\()([^\s)]+)(\))')
 INDEX_WORDS, ROUTE_WORDS = 600, 1500
 INDEX_BYTES, ROUTE_BYTES = 24 * 1024, 48 * 1024
@@ -53,7 +53,7 @@ def page_size(text: str) -> tuple[int, int]:
 
 def check(root: Path = ROOT) -> list[str]:
     errors = []
-    indexes = list(HISTORY)
+    indexes = [*HISTORY, Path("docs/walkthrough-register.md")]
     renderer = published_markdown_renderer()
     parsed = {}
 

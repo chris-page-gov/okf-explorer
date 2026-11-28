@@ -17,7 +17,10 @@ class TrackingContextTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
             shutil.copytree(ROOT / "docs/history", root / "docs/history")
-            for index in tracking.HISTORY:
+            shutil.copytree(ROOT / "docs/walkthrough-register", root / "docs/walkthrough-register")
+            (root / "registry").mkdir()
+            shutil.copyfile(ROOT / "registry/walkthrough-register.json", root / "registry/walkthrough-register.json")
+            for index in [*tracking.HISTORY, Path("docs/walkthrough-register.md")]:
                 shutil.copyfile(ROOT / index, root / index)
             self.assertEqual([], tracking.check(root))
             index = root / "docs/feature-status.md"

@@ -1184,6 +1184,18 @@
         "check_command_ids": [
           "check-walkthrough-register"
         ]
+      },
+      {
+        "path": "docs/walkthrough-register/**",
+        "role": "other",
+        "plane": "documentation",
+        "required": true,
+        "build_command_ids": [
+          "build-walkthrough-register"
+        ],
+        "check_command_ids": [
+          "check-walkthrough-register"
+        ]
       }
     ]
   },

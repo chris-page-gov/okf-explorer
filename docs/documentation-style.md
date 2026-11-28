@@ -84,5 +84,11 @@ their permanent link in the detail page and bring only a summary into the
 index. Keep the original 2026 archive parts and their bookmark links together.
 CI reconstructs both original documents and checks their SHA-256 digests.
 
+The [walkthrough register](walkthrough-register.md) follows the same reading
+budget. Edit its source register and run
+`uv run --locked python scripts/build_walkthrough_register.py` to regenerate
+the directory and producer pages. Keep each question ID and its earlier title
+bookmarks when renaming it. Review links before retiring a producer page.
+
 Run `uv run --locked python scripts/check_tracking_context.py` after editing
 an index. The full site check also follows the rendered documentation links.
