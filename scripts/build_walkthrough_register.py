@@ -1002,6 +1002,24 @@ def load(root: Path = ROOT) -> dict:
     return source
 
 
+def producer_page(repository: str) -> Path:
+    if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+", repository) or repository.rsplit("/", 1)[1] in {".", ".."}:
+        raise ValueError(f"Invalid public repository name: {repository}")
+    return Path("docs/walkthrough-register") / (repository + ".md")
+
+
+def guide_link(walkthrough: dict, legacy: dict[str, str]) -> str:
+    # Preserve the old GitHub title fragment while linking to the stable question ID.
+    title = walkthrough["title"]
+    bookmark = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+    path = producer_page(walkthrough["repository"]).relative_to("docs")
+    names = dict.fromkeys([legacy.get(walkthrough["id"], bookmark), bookmark])
+    if not all(re.fullmatch(r"[\w-]+", name) for name in names):
+        raise ValueError(f"Invalid walkthrough bookmark for {title}")
+    anchors = "".join(f'<a name="{name}"></a>' for name in names)
+    return f'- {anchors}[{title}]({path}#guide-{walkthrough["id"]})'
+
+
 def render(source: dict) -> dict[Path, str]:
     machine = {
         "schema": "okf-public-walkthrough-register.v1",
@@ -1028,14 +1046,23 @@ def render(source: dict) -> dict[Path, str]:
             for w in source.get("review_walkthroughs", [])
         ],
     }
-    lines = ["# Public OKF walkthrough register", "",
-             "This dated register covers the recorded public repository roots in its denominator. It does not claim fresh owner discovery, complete national coverage, conformance, or legal acceptance.", "",
-             f"Scope: {source['scope']['public_root_count']} repository/root identities across {source['scope']['public_revision_observation_count']} recorded public revision observations. The inventory snapshots were observed on 23 and 25 November 2026.", "",
-             f"Questions: {source['scope']['public_walkthrough_count']} walkthroughs, comprising {source['scope']['review_walkthrough_count']} reviewed producer/profile entries and {source['scope']['reference_walkthrough_count']} source-bound Explorer reference walkthrough. These are questions, not a count of independent bundles.", "",
-             "[Machine-readable register](../registry/walkthrough-register.json)", "",
-             "Core version is taken from an exact captured public descriptor where one is available. Older index/frontmatter fields are retained as historical field observations only unless their bytes are separately captured and verified. Declared bundle version/edition, OKF core version, and shared Reader package version are separate.", "",
-             "A Pages descriptor capture records the bytes served at that route on its observation date. It does not establish a tagged release, accepted candidate, full-bundle conformance or legal sufficiency. Root inventory commits and dates are discovery observations; they are not publication receipts.", "",
-             f"Shared Reader package: {source['shared_reader_release']['version']}. This is a Reader version, not an OKF core declaration; its revision and evidence are in the machine-readable register.", ""]
+    repositories = sorted({r["repository"] for r in source["roots"]})
+    producer_docs = {
+        repo: [f"# `{repo}`", "", "[Public walkthrough register](../../walkthrough-register.md)", ""]
+        for repo in repositories
+    }
+    scope = source["scope"]
+    lines = [
+        "# Public OKF walkthrough register", "",
+        f"{scope['public_walkthrough_count']} questions across {scope['review_walkthrough_count']} reviewed "
+        f"producer or profile entries and {scope['reference_walkthrough_count']} Explorer reference walkthrough. "
+        f"The inventory records {scope['public_root_count']} public roots and "
+        f"{scope['public_revision_observation_count']} revision observations on 23 and 25 November 2026.", "",
+        f"Shared Reader {source['shared_reader_release']['version']}. Each detail page gives the recorded "
+        "core version, bundle edition, question source and dated evidence. A captured descriptor establishes "
+        "the bytes observed on its date. It cannot establish release, conformance or legal acceptance.", "",
+        "[Machine-readable register](../registry/walkthrough-register.json)", "",
+    ]
     descriptor_lines = ["## Current public descriptor observations", "",
              "The table records the 13 exact anonymous HTTP descriptor bytes captured in the 25 November access-directory batch. A changed digest does not inherit an earlier release or walkthrough acceptance. These captures do not re-run browser or conformance checks.", "",
              "| Repository | Descriptor core | Declared bundle version/edition | Current bytes | Prior directory digest | Walkthrough evidence |", "| --- | --- | --- | --- | --- | --- |"]
@@ -1043,7 +1070,7 @@ def render(source: dict) -> dict[Path, str]:
         match = "same" if d.get("previous_access_digest_matches") else "changed"
         listed = sum(w["repository"] == d["repository"].removeprefix("https://github.com/")
                      for w in source.get("review_walkthroughs", []) + source.get("walkthroughs", []))
-        guide = f"{listed} walkthrough(s) listed above; inspect each dated status" if listed else "not listed"
+        guide = f"{listed} walkthrough(s) in the register; inspect each dated status" if listed else "not listed"
         title = d["title"].replace("|", "\\|").replace("`", "\\`").replace("[", "\\[").replace("]", "\\]")
         descriptor_lines.append(f"| [{title}]({d['repository']}) | {d['okf_version']} | {d['producer_product_version']} | `{d['descriptor_sha256']}` ({d['captured_at']}) | {match} | {guide} |")
     descriptor_lines.extend(["", "## Later producer-owned public asset observations", "",
@@ -1059,12 +1086,13 @@ def render(source: dict) -> dict[Path, str]:
     lines.extend(["", "## Explorer reference walkthrough with hash-bound local evidence", ""])
     if source.get("walkthroughs"):
         for w in source["walkthroughs"]:
-            lines.extend([f"### {w['title']}", "", w["question"], "",
+            lines.append(guide_link(w, source["legacy_guide_bookmarks"]))
+            producer_docs[w["repository"]].extend([f'<a name="guide-{w["id"]}"></a>', "", f"## {w['title']}", "", w["question"], "",
                           f"Core `{w['okf_version']}` from the captured descriptor; declared bundle version/edition `{w['producer_product_version']}`; Reader `{source['shared_reader_release']['version']}`. The packet, authored question, case, HTML guide and SVG diagram are checked against their recorded SHA-256 values. Status: {w['status']}.", "",
-                          f"[Guide]({w['guide_url']}) · [Evidence packet](../{w['data_path']}) · [Diagram](../{w['diagram_path']}) · [Question source]({w['authored_source_url']})", ""])
+                          f"[Guide]({w['guide_url']}) · [Evidence packet](../../../{w['data_path']}) · [Diagram](../../../{w['diagram_path']}) · [Question source]({w['authored_source_url']})", ""])
     else:
         lines.extend(["No walkthrough has yet passed the local question, evidence packet and guide digest check.", ""])
-    lines.extend(["## Reviewed public walkthroughs", "",
+    lines.extend(["", "## Reviewed public walkthroughs", "",
                   "Each entry keeps one logical question. Mobile and desktop views are checks of the same walkthrough. Earlier release evidence and current-page observations are kept distinct.", ""])
     for w in source.get("review_walkthroughs", []):
         core = w.get("okf_core_version") or "not established by captured descriptor"
@@ -1121,17 +1149,30 @@ def render(source: dict) -> dict[Path, str]:
             descriptor_note = ""
         guide_status = w["guide_status"].removesuffix("; current page not rechecked")
         proof_label = "Public proof" if public_browser_binding or w["id"] in LEGISLATION_WALKTHROUGH_IDS else "Earlier evidence"
-        lines.extend([f"### {title}", "", q, "",
+        lines.append(guide_link(w, source["legacy_guide_bookmarks"]))
+        producer_docs[w["repository"]].extend([f'<a name="guide-{w["id"]}"></a>', "", f"## {title}", "", q, "",
                       f"**Version:** {core}; declared bundle version/edition {product}; shared Reader {w.get('reader_version') or 'not recorded'}.{descriptor_note}", "",
                       f"[Guide]({w['guide_url']}) · [Question and evidence source]({w['source_url']})", "",
                       f"{proof_label}: {proof['status']} ({proof_date}); {guide_status}", "",
                       current_status + prior_page_status + browser_status, ""])
-    lines.extend(["", *descriptor_lines])
-    lines.extend(["", "## Repository visibility observation", "",
-                  f"Unauthenticated GitHub repository metadata returned HTTP 200 and `public` for all {len(source.get('repository_visibility_observations', []))} distinct repositories in this denominator at {source['scope'].get('current_visibility_observed_at')}. This records repository visibility only; it is not fresh owner discovery, bundle acceptance or walkthrough availability.", ""])
-    lines.extend(["## Public root denominator and recorded history", "",
-                  "Every repository/root identity below remains visible. Aliases, contract umbrellas, fixtures, generated projections and historical roots are retained with their recorded classification; they do not become independent bundles by being listed. `Pending` means no exact question, packet and guide digest has been reviewed for that root.", "",
-                  "| Repository | Root | Recorded classifications | Recorded core field(s) | Root revisions observed | Walkthrough status |", "| --- | --- | --- | --- | --- | --- |"])
+    for heading in ("Current public descriptor observations", "Later producer-owned public asset observations",
+                    "Repository visibility observation"):
+        fragment = heading.lower().replace(" ", "-")
+        lines.extend(["", f"## {heading}", "", f"[Read the dated evidence](walkthrough-register/observations.md#{fragment})"])
+    descriptor_lines.extend(["", "## Repository visibility observation", "",
+        f"Unauthenticated GitHub metadata returned HTTP 200 and public visibility for "
+        f"{len(source.get('repository_visibility_observations', []))} repositories at "
+        f"{scope.get('current_visibility_observed_at')}. This observation covers repository visibility only.", ""])
+    lines.extend(["", "## Public root denominator and recorded history", "",
+        "Choose a repository for its recorded roots, historical field observations, aliases and pending walkthroughs.", ""])
+    for repo in repositories:
+        path = producer_page(repo).relative_to("docs")
+        lines.append(f"- [`{repo}`]({path}#recorded-roots)")
+        producer_docs[repo].extend(["## Recorded roots", "",
+            "Root classifications and core field observations describe the recorded revision. "
+            "Pending means no evidence-backed walkthrough was recorded for that root.", "",
+            "| Repository | Root | Classification | Historical core field(s) | Root revisions observed | Walkthrough status |",
+            "| --- | --- | --- | --- | --- | --- |"])
     for row in source["roots"]:
         classes = ", ".join(sorted({o["classification"] for o in row["observations"]}))
         versions = sorted({e["value"] for o in row["observations"] for e in o.get("core_version_evidence", [])})
@@ -1145,10 +1186,14 @@ def render(source: dict) -> dict[Path, str]:
         status = (f"{listed} review link(s); prior evidence retained" if listed else
                   "local hashes checked" if row.get("walkthrough_status", "").startswith("source evidence verified") else "pending")
         root_label = "(no OKF root recorded)" if row["root_path"] is None else f"`{row['root_path']}`"
-        lines.append(f"| `{row['repository']}` | {root_label} | {classes} | {version} | {revisions} | {status} |")
-    lines.extend(["", "The machine-readable register retains source commits, observed dates, inventory record digests, explicit dispositions and descriptor identities. It checks local captured bytes deterministically. It does not establish that a URL will remain available after the observation date.", ""])
-    return {OUTPUTS[0]: json.dumps(machine, ensure_ascii=False, indent=2) + "\n",
-            OUTPUTS[1]: "\n".join(lines)}
+        producer_docs[row["repository"]].append(f"| `{row['repository']}` | {root_label} | {classes} | {version} | {revisions} | {status} |")
+    observations = ["# Public register observations", "", "[Walkthrough register](../walkthrough-register.md)", "", *descriptor_lines]
+    return {
+        OUTPUTS[0]: json.dumps(machine, ensure_ascii=False, indent=2) + "\n",
+        OUTPUTS[1]: "\n".join(lines) + "\n",
+        Path("docs/walkthrough-register/observations.md"): "\n".join(observations),
+        **{producer_page(repo): "\n".join(content) + "\n" for repo, content in producer_docs.items()},
+    }
 
 
 def main() -> int:
@@ -1156,6 +1201,10 @@ def main() -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     outputs = render(load())
+    existing = {p.relative_to(ROOT) for p in (ROOT / "docs/walkthrough-register").rglob("*.md")}
+    orphans = existing.difference(outputs)
+    if orphans:
+        raise SystemExit("Review obsolete walkthrough pages and their bookmarks: " + ", ".join(map(str, sorted(orphans))))
     if args.check:
         stale = [str(p) for p, content in outputs.items()
                  if not (ROOT / p).is_file() or (ROOT / p).read_text(encoding="utf-8") != content]

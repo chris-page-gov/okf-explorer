@@ -37,6 +37,8 @@ jobs:
           else
             uv run --locked python scripts/plan_evaluation_foundry_impact.py --changed-from HEAD^ --output impact-plan.json --github-output "$GITHUB_OUTPUT" --explain
           fi
+      - name: Check tracking history, links and reading budgets
+        run: uv run --locked python scripts/check_tracking_context.py
       - name: Enforce documentation and changelog lockstep
         if: github.event_name == 'push'
         run: uv run --locked python scripts/check_documentation_lockstep.py --base HEAD^

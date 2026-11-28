@@ -65,3 +65,30 @@ quotation is exact, whether “practice” is a noun or verb, or whether
 
 Do not fix a reported word automatically. First decide whether it is prose, an
 exact technical value, an official title or quoted evidence.
+
+## Tracking changes and outstanding work
+
+Start with the [changelog](../CHANGELOG.md) for a release or the
+[feature-status index](feature-status.md) for an open question. Put the next
+action and a stable `REM-` identifier in the index. Link to the closure
+criteria, evidence and revision in the relevant detail page. When an item
+closes, keep its identifier and link under completed work. Date any new
+assessment and retain the earlier observation.
+
+Keep each starting page within 600 words and 24 KiB, including bookmarks. A
+normal journey from the index to a detail page has a combined budget of
+1,500 words and 48 KiB. Link onwards to complete receipts and primary sources.
+When space runs short, group related open items by area or move older change
+notes to a dated page under the year's history directory. Give new entries
+their permanent link in the detail page and bring only a summary into the
+index. Keep the original 2026 archive parts and their bookmark links together.
+CI reconstructs both original documents and checks their SHA-256 digests.
+
+The [walkthrough register](walkthrough-register.md) follows the same reading
+budget. Edit its source register and run
+`uv run --locked python scripts/build_walkthrough_register.py` to regenerate
+the directory and producer pages. Keep each question ID and its earlier title
+bookmarks when renaming it. Review links before retiring a producer page.
+
+Run `uv run --locked python scripts/check_tracking_context.py` after editing
+an index. The full site check also follows the rendered documentation links.
