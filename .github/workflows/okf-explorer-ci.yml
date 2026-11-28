@@ -31,6 +31,8 @@ jobs:
           fetch-depth: 0
       - name: Set up locked Python toolchain
         uses: ./.github/actions/setup-locked-python
+      - name: Check tracking history, links and reading budgets
+        run: uv run --locked python scripts/check_tracking_context.py
       - name: Check documentation lockstep
         run: uv run --locked python scripts/check_documentation_lockstep.py --base "origin/${{ github.event.pull_request.base.ref || 'main' }}...HEAD"
       - name: Check public bundle access projections

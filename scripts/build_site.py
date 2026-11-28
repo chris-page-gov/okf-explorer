@@ -514,6 +514,31 @@ def published_markdown_renderer() -> MarkdownIt:
         {"html": False, "breaks": False, "typographer": False},
     ).enable(["table", "strikethrough"])
 
+    # Support the inert named bookmarks used by migrated tracking pages. All
+    # other raw HTML still follows the renderer's normal escaping rules.
+    bookmark = re.compile(r'<a name="([a-z0-9_-]+)"></a>')
+
+    def named_bookmark(state, silent):
+        match = bookmark.match(state.src, state.pos)
+        if not match:
+            return False
+        if not silent:
+            token = state.push("tracking_bookmark", "a", 0)
+            token.attrSet("id", match[1])
+        state.pos = match.end()
+        return True
+
+    renderer.inline.ruler.before("autolink", "tracking_bookmark", named_bookmark)
+    def render_bookmark(tokens, index, options, env):
+        github_id = tokens[index].attrGet("id")
+        pages_id = heading_slug(github_id)
+        anchors = f'<a id="{github_id}"></a>'
+        if pages_id != github_id:
+            anchors += f'<a id="{pages_id}"></a>'
+        return anchors
+
+    renderer.renderer.rules["tracking_bookmark"] = render_bookmark
+
     def rewrite_attribute(
         tokens,
         index,
