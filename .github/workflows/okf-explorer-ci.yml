@@ -31,6 +31,8 @@ jobs:
           fetch-depth: 0
       - name: Set up locked Python toolchain
         uses: ./.github/actions/setup-locked-python
+      - name: Check tracking history, links and reading budgets
+        run: uv run --locked python scripts/check_tracking_context.py
       - name: Check documentation lockstep
         run: uv run --locked python scripts/check_documentation_lockstep.py --base "origin/${{ github.event.pull_request.base.ref || 'main' }}...HEAD"
       - name: Check public bundle access projections
@@ -485,10 +487,12 @@ jobs:
       - name: Select Ubuntu HTTPS archives for browser packages
         timeout-minutes: 1
         run: |
-          printf '%s\n' \
-            'https://archive.ubuntu.com/ubuntu/' \
-            'https://security.ubuntu.com/ubuntu/' \
-            | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
+          {
+            printf '%s\tpriority:1\n' 'https://azure.archive.ubuntu.com/ubuntu/'
+            printf '%s\tpriority:2\n' \
+              'https://archive.ubuntu.com/ubuntu/' \
+              'https://security.ubuntu.com/ubuntu/'
+          } | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
       - name: Install Firefox and WebKit browser dependencies
         working-directory: apps/okf-explorer
         timeout-minutes: 10

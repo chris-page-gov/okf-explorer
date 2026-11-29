@@ -1184,6 +1184,18 @@
         "check_command_ids": [
           "check-walkthrough-register"
         ]
+      },
+      {
+        "path": "docs/walkthrough-register/**",
+        "role": "other",
+        "plane": "documentation",
+        "required": true,
+        "build_command_ids": [
+          "build-walkthrough-register"
+        ],
+        "check_command_ids": [
+          "check-walkthrough-register"
+        ]
       }
     ]
   },
@@ -1308,7 +1320,8 @@
         "check-public-access",
         "check-profile-walkthroughs",
         "build-walkthrough-register",
-        "check-walkthrough-register"
+        "check-walkthrough-register",
+        "check-tracking-context"
       ]
     },
     {
@@ -2010,6 +2023,19 @@
         ],
         "command": "uv run --locked python scripts/build_walkthrough_register.py --check",
         "source": "registry/walkthrough-register.source.json",
+        "review_status": "reviewed-local-guidance",
+        "network": "none",
+        "mutates": "none",
+        "timeout_minutes": 5
+      },
+      {
+        "id": "check-tracking-context",
+        "kind": "check",
+        "planes": [
+          "documentation"
+        ],
+        "command": "uv run --locked python scripts/check_tracking_context.py",
+        "source": "docs/documentation-style.md",
         "review_status": "reviewed-local-guidance",
         "network": "none",
         "mutates": "none",

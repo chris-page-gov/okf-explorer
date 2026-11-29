@@ -21,6 +21,11 @@ class BritishEnglishCheckTests(unittest.TestCase):
             ],
         )
 
+    def test_legacy_bookmarks_preserve_ids_and_still_check_the_label(self) -> None:
+        text = '<a name="stage-normalization"></a>[Normalization](history.md#entry-01)'
+        self.assertEqual([f.found.lower() for f in scan_text(Path("guide.md"), text)],
+                         ["normalization"])
+
     def test_preserves_code_urls_and_official_titles(self) -> None:
         text = """Use `normalized_artifact` and [artefact](https://example.org/artifact).
 

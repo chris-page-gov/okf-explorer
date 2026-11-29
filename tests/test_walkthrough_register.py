@@ -174,7 +174,7 @@ class WalkthroughRegisterTests(unittest.TestCase):
             e["value"] == "0.2" for o in r["observations"] for e in o["core_version_evidence"]
         ) for r in machine["roots"]))
         self.assertIn("alias_targets", next(r for r in machine["roots"] if r["root_path"] == "reference-bundle"))
-        self.assertIn("pending", md)
+        self.assertIn("pending", md.lower())
         self.assertIn("0.9.2", md)
         self.assertNotIn("/Users/", output[Path("registry/walkthrough-register.json")])
         self.assertNotIn("/Volumes/", output[Path("registry/walkthrough-register.json")])
@@ -231,14 +231,16 @@ class WalkthroughRegisterTests(unittest.TestCase):
         self.assertEqual(rows["explorer-profile-prov"]["profile_version"], "v1")
         output = register.render(source)
         machine = json.loads(output[Path("registry/walkthrough-register.json")])
-        md = output[Path("docs/walkthrough-register.md")]
+        directory = output[Path("docs/walkthrough-register.md")]
+        details = "\n".join(text for path, text in output.items() if path.is_relative_to("docs/walkthrough-register"))
         self.assertEqual(len(machine["review_walkthroughs"]), 29)
-        self.assertIn("Earlier page observations: HTTP 404", md)
-        self.assertIn("Current browser proof: passed", md)
-        self.assertIn("Complete public-assets gate: passed", md)
+        self.assertIn("Earlier page observations: HTTP 404", details)
+        self.assertIn("Current browser proof: passed", details)
+        self.assertIn("Complete public-assets gate: passed", details)
         for row in rows.values():
-            self.assertIn(row["title"], md)
-            self.assertIn(row["guide_url"], md)
+            detail = output[register.producer_page(row["repository"])]
+            self.assertIn(row["title"], directory)
+            self.assertIn(row["guide_url"], detail)
             self.assertEqual(row["current_page_checked"], row.get("current_page_observation") is not None)
 
     def test_els_core03_public_observation_keeps_the_earlier_descriptor_separate(self):
@@ -328,6 +330,18 @@ class WalkthroughRegisterTests(unittest.TestCase):
             temporary, root, _ = self.fixture(change)
             with temporary, self.assertRaisesRegex(ValueError, "public walkthrough total"):
                 register.load(root)
+
+    def test_pre_migration_question_bookmarks_survive_title_edits(self):
+        source = register.load()
+        legacy = source["legacy_guide_bookmarks"]
+        self.assertEqual(hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest(),
+                         "76642b38fdb348107157b608ca1e2be5f7b17182c93c0a8d3fa6a13f7ce6492f")
+        source["walkthroughs"][0]["title"] = "Renamed reference question"
+        directory = register.render(source)[register.OUTPUTS[1]]
+        for row in source["walkthroughs"] + source["review_walkthroughs"]:
+            line = next(line for line in directory.splitlines() if f'#guide-{row["id"]})' in line)
+            self.assertIn(f'<a name="{legacy[row["id"]]}"></a>', line)
+            self.assertIn(str(register.producer_page(row["repository"]).relative_to("docs")), line)
 
     def test_reference_publication_links_resolve_to_the_canonical_guide_and_pinned_source(self):
         source = register.load()

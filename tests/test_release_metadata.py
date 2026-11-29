@@ -66,7 +66,8 @@ class ReleaseMetadataTest(unittest.TestCase):
         self.assertIn(package_version, changelog)
 
     def test_historical_release_entries_remain_dated(self) -> None:
-        changelog = CHANGELOG.read_text(encoding="utf-8")
+        dated_parts = sorted((ROOT / "docs/history/changelog").glob("*/part-*.md"))
+        changelog = "\n".join(path.read_text(encoding="utf-8") for path in [CHANGELOG, *dated_parts])
         self.assertRegex(
             changelog,
             r"(?m)^## v0\.9\.0 - 2026-11-24 - \S",

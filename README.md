@@ -54,6 +54,8 @@ the optional [project studio](docs/project-studio/index.md),
 reviews. You can finish with a sourced answer or a private bundle; building an
 app and publishing are optional later steps.
 
+To pick up an existing task, [resume a workstream](docs/resume-work.md).
+
 The [architecture and implementation plan](docs/architecture-and-implementation-plan.md)
 separates implemented, experimental and proposed capabilities, with prioritised
 work, acceptance criteria and a whole-implementation review scope.

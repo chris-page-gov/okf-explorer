@@ -89,6 +89,12 @@ Use the [example catalogue](onboarding/examples.md) for named experiences,
 readiness, limits and the date of verified journeys. `govuk-webmcp` remains an
 external frozen competition candidate.
 
+## Project tracking
+
+[Resume a workstream](resume-work.md) for its next decision, dated evidence and outstanding gates.
+
+Find [recent changes and dated releases](../CHANGELOG.md), [open work and closure conditions](feature-status.md) and [walkthroughs by producer](walkthrough-register.md).
+
 ## Review on 14 November 2026
 
 [Feature, plan and acceptance status](feature-status.md) distinguishes shipped code, experimental profiles, proposed functionality and independent acceptance. Standards/source consolidation is producer-compatible; typed datetime, richer spatial rules and CSV previews need a separately versioned optional contract. WCC follow-up remains parked.
