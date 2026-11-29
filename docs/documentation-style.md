@@ -68,6 +68,9 @@ exact technical value, an official title or quoted evidence.
 
 ## Tracking changes and outstanding work
 
+Other OKF repositories can adopt these [producer tracking and handover
+checks](producer-tracking.md) with their own paths, evidence and CI.
+
 Start with the [changelog](../CHANGELOG.md) for a release or the
 [feature-status index](feature-status.md) for an open question. Put the next
 action and a stable `REM-` identifier in the index. Link to the closure

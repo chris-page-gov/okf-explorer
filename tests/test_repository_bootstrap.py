@@ -225,7 +225,25 @@ class RepositoryBootstrapTests(unittest.TestCase):
             self.assertFalse((target / "source").exists())
             self.assertFalse((target / "generated").exists())
 
-    def test_adoption_does_not_disable_strict_scaffold_checks(self) -> None:
+    def test_opt_in_tracking_adoption_preserves_existing_files_and_active_workflow(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            self.custom_producer(target)
+            before = {p: p.read_bytes() for p in target.rglob("*") if p.is_file()}
+            args = (str(target), "--adopt-existing", "--with-tracking")
+            planned = json.loads(run(*args).stdout)
+            self.assertEqual(set(planned["create"]), {
+                "docs/resume-work.md", "docs/tracking-context.json",
+                "scripts/check_producer_tracking.py", "scripts/check_producer_tracking.py.lock",
+            })
+            self.assertEqual(run(*args, "--apply").returncode, 0)
+            self.assertEqual({p: p.read_bytes() for p in before}, before)
+            self.assertEqual(json.loads(run(*args, "--apply").stdout)["create"], [])
+            checked = run(*args, "--check-adoption")
+            self.assertEqual(checked.returncode, 0, checked.stdout)
+            self.assertEqual(json.loads(checked.stdout)["tracking_context"], "passed")
+
+    def test_customised_foundations_fail_strict_scaffold_checks(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
             self.custom_producer(target)

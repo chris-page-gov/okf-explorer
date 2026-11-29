@@ -176,6 +176,12 @@ that cannot safely be inferred.
 ## Phase 0 — Classify and bootstrap the repository
 
 This classification is the preflight for the recovery and budget phase below.
+
+Use the [producer tracking and handover guide](../producer-tracking.md).
+Give each task a bounded route to its next decision and evidence. Preserve
+original digests and bookmarks when moving history. Run the portable check
+in local and reviewed CI validation and exercise the old links in the
+published renderer.
 Before acquisition, generation or corpus work:
 
 1. classify the target as `existing`, `empty-new` or `imported`;

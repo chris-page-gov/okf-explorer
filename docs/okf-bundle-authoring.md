@@ -15,6 +15,11 @@ warm-up produces a validated, checksummed profile; the separate build prompt
 then applies the concrete authoring rules below without replaying the research
 transcript.
 
+Use the [producer tracking and handover guide](producer-tracking.md) to
+record the next action, the evidence needed to close it and the revision
+that was checked. Keep these repository records outside the published
+concept graph.
+
 A bundle with a versioned analytical CSV distribution can reference a separate
 analytical package. Its manifest declares field names, observation keys,
 identifier schemes and special values. The candidate has its own validation

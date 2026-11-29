@@ -43,6 +43,11 @@ uv run --locked python scripts/okf_repository_bootstrap.py /path/to/target --che
 The first command is a dry run. Adoption is always explicit. The scaffolder
 does not initialise Git, create a remote, commit, enable CI, push or publish.
 
+Use the [producer tracking and handover guide](producer-tracking.md) to keep
+the next action, evidence and release history easy to find. New OKF scaffolds
+include the portable checker. Existing producers can opt in with
+`--adopt-existing --with-tracking`.
+
 For an existing producer, inspect its contracts and use the adoption route:
 
 ```sh
