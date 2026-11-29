@@ -91,6 +91,8 @@ external frozen competition candidate.
 
 ## Project tracking
 
+[Resume a workstream](resume-work.md) for its next decision, dated evidence and outstanding gates.
+
 Find [recent changes and dated releases](../CHANGELOG.md), [open work and closure conditions](feature-status.md) and [walkthroughs by producer](walkthrough-register.md).
 
 ## Review on 14 November 2026

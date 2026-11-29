@@ -90,5 +90,14 @@ budget. Edit its source register and run
 the directory and producer pages. Keep each question ID and its earlier title
 bookmarks when renaming it. Review links before retiring a producer page.
 
+For [workstream handovers](resume-work.md), put the decision or next action at
+the existing URL. Link to the precise archived section for each dated result.
+Add new decisions as dated notes outside the frozen archive parts. For an
+evidence-pinned handover, link directly to the relevant heading in the original.
+The check measures that section and verifies the original file digest.
+Historical prose and bookmark identifiers keep their original spelling. The
+service changelog keeps its receipt-generated deployment block at its existing
+path so the release documentation checker can still refresh it.
+
 Run `uv run --locked python scripts/check_tracking_context.py` after editing
 an index. The full site check also follows the rendered documentation links.
