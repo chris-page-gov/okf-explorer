@@ -1,5 +1,7 @@
 # Feature status
 
+Core 0.2/0.3 offline guidance is implemented; [regression evidence](../validation/semantic-guidance-2026-11-28/receipt.json) preserves prior observations.
+
 ## Remaining work and closure conditions
 
 These are the dispositions carried forward from the dated review. Follow an item for its evidence and full closure conditions. New evidence should update the relevant item and identify the revision checked.

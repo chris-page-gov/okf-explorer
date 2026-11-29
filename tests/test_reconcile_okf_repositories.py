@@ -1369,6 +1369,57 @@ class ReconcileOkfRepositoriesTests(unittest.TestCase):
         }
         self.assertEqual({"0.1.1"}, plugin_versions)
 
+    def test_install_keeps_versioned_guidance_available_offline(self) -> None:
+        for name in ("okf-explorer", "okf-planning"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                repo = Path(directory) / name
+                repo.mkdir()
+                core = reconcile.PRESETS[name].core_version
+                reconcile.install(repo)
+                for relative in reconcile.guidance_paths(core):
+                    self.assertEqual((ROOT / relative).read_bytes(), (repo / relative).read_bytes())
+                    self.assertIn(f"({relative})", (repo / "AGENTS.md").read_text())
+                reconcile.install(repo)
+                self.assertEqual(1, (repo / "AGENTS.md").read_text().count(reconcile.AGENT_START))
+
+    def test_divergent_guidance_prevents_all_install_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "okf-explorer"
+            repo.mkdir()
+            (repo / "AGENTS.md").write_text("Owner instructions\n")
+            (repo / reconcile.SEMANTIC_GUIDANCE_V2).write_text("Locally revised guidance\n")
+            before = {p.name: p.read_bytes() for p in repo.iterdir()}
+            with self.assertRaisesRegex(ValueError, "divergent versioned guidance"):
+                reconcile.install(repo)
+            self.assertEqual(before, {p.name: p.read_bytes() for p in repo.iterdir()})
+
+    def test_guidance_symlink_is_refused_before_contract_write(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "okf-explorer"
+            repo.mkdir()
+            outside = Path(directory) / "outside.md"
+            outside.write_text("Outside instructions\n")
+            (repo / reconcile.SEMANTIC_GUIDANCE).symlink_to(outside)
+            with self.assertRaisesRegex(ValueError, "destination symlink"):
+                reconcile.install(repo)
+            self.assertFalse((repo / reconcile.CONTRACT_NAME).exists())
+            self.assertEqual("Outside instructions\n", outside.read_text())
+
+    def test_changed_guidance_after_preflight_prevents_other_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory) / "okf-explorer"
+            repo.mkdir()
+            plan = reconcile.preflight_install(repo)
+            (repo / reconcile.SEMANTIC_GUIDANCE_V2).write_text("Changed after preflight\n")
+            with self.assertRaisesRegex(ValueError, "divergent versioned guidance"):
+                reconcile.apply_install(plan)
+            self.assertFalse((repo / reconcile.CONTRACT_NAME).exists())
+            self.assertFalse((repo / reconcile.SEMANTIC_GUIDANCE).exists())
+
+    def test_guidance_does_not_select_an_unknown_core(self) -> None:
+        with self.assertRaisesRegex(ValueError, "unsupported guidance core"):
+            reconcile.agent_block(core_version="0.4")
+
     def test_contract_paths_are_safe_relative_and_contained(self) -> None:
         schema = json.loads(
             (ROOT / "profiles/bundle-wiki/v1/repository-contract.schema.json").read_text(

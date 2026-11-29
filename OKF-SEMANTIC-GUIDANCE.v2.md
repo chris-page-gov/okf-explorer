@@ -2,8 +2,14 @@
 
 Implementation date: 23 November 2026. This guidance applies to core OKF 0.3
 producers and the Bundle Wiki v2 implementation profile. Use the [central
-standards register](docs/okf-standards.md) for the pinned upstream specification,
+standards register](https://github.com/chris-page-gov/okf-explorer/blob/main/docs/okf-standards.md) for the pinned upstream specification,
 its 18 November 2026 announcement and historical standards.
+
+The shared provenance, bounded-runtime, URL and command controls in
+[semantic guidance v1](OKF-SEMANTIC-GUIDANCE.v1.md) also apply. Both references
+are installed for offline use. For core/profile declarations, navigation, path
+resolution and trust, this v2 guidance takes precedence. This is an extraction
+of the existing installed agent contract, not a new producer migration.
 
 - Read the producer's semantic and publication contracts before changing its
   sources, generators, generated graph, Reader files or release evidence.
