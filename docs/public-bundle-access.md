@@ -34,7 +34,7 @@ conversation has been tested for this directory.
 | GOV.UK content | 0.3 | [Website](https://chris-page-gov.github.io/okf-govuk-content/) | [Read descriptor](https://chris-page-gov.github.io/okf-govuk-content/okf-explorer.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-govuk-content/walkthroughs/new-child-metadata.html) | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-govuk-content/4b0b126d331014965c0ed3b587be2fef5ce2fb54/bundle/okf-explorer.json) |
 | Coventry and Warwickshire heritage | 0.3 | [Website](https://chris-page-gov.github.io/okf-heritage-coventry-warwickshire/) | [Read descriptor](https://chris-page-gov.github.io/okf-heritage-coventry-warwickshire/okf-explorer.json) | — | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-heritage-coventry-warwickshire/b948fc3611c2f76f920d4f78dfd24ffd521f4b3b/site/okf-explorer.json) |
 | Hansard parliamentary proceedings | 0.3 | [Website](https://chris-page-gov.github.io/okf-hansard/) | [Read descriptor](https://chris-page-gov.github.io/okf-hansard/graph/okf-explorer.json) | — | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-hansard/3bbb4b4733346409b309f6af6480106dd5961b84/graph/okf-explorer.json) |
-| HM Land Registry public metadata | 0.2 | [Website](https://chris-page-gov.github.io/okf-LandRegistry/) | [Read descriptor](https://chris-page-gov.github.io/okf-LandRegistry/okf-explorer.json) | — | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-LandRegistry/4580c9e4afef10a102b852b01083ee5cb7d34018/bundle/okf-explorer.json) |
+| HM Land Registry public metadata | 0.3 | [Website](https://chris-page-gov.github.io/okf-LandRegistry/) | [Read descriptor](https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-explorer.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/) | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-LandRegistry/fe84a62d27fca6d57d3e1441e570b64ddf684ab5/release/v0.4.0/bundle/okf-explorer.json) |
 | ONS data discovery | 0.3 | [Website](https://chris-page-gov.github.io/okf-ons/) | [Read descriptor](https://chris-page-gov.github.io/okf-ons/okf-explorer.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-ons/walkthrough.html) | See access limit below |
 | UK planning and housing data | 0.3 | [Website](https://chris-page-gov.github.io/okf-planning/) | [Read descriptor](https://chris-page-gov.github.io/okf-planning/okf-explorer.json) | — | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-planning/15c87a9ea76ec2e8029ce70c9c0d5f84a8ffbb2f/bundle/okf-explorer.json) |
 | UK Government APIs | 0.3 | [Website](https://chris-page-gov.github.io/okf-uk-government-apis/) | [Read descriptor](https://chris-page-gov.github.io/okf-uk-government-apis/okf-explorer.json) | — | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-uk-government-apis/d3d84b218f843143a3f0ef50a7bd0f2301823457/bundle/okf-explorer.json) |
@@ -115,9 +115,13 @@ Checked on 28 November 2026. Core 0.3 and bundle version 0.3.0 observed at the p
 
 ### HM Land Registry public metadata
 
-Metadata-only published v0.3.0; the separate local candidate and release authority remain distinct. No title, ownership, priority or exact-boundary advice.
+Product 0.4.0 is an independent metadata-discovery proof of concept. The Markdown source uses Core 0.3. The retained YAML-LD graph uses Core 0.2 and Bundle Wiki v1. Check rights, access and currency with the original publisher.
 
-[Semantic descriptor](https://chris-page-gov.github.io/okf-LandRegistry/okf-bundle.yamlld) · [Source repository](https://github.com/chris-page-gov/okf-LandRegistry)
+[Semantic descriptor](https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-bundle.yamlld) · [Source repository](https://github.com/chris-page-gov/okf-LandRegistry)
+
+[Source-linked question walkthrough](https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/)
+
+Checked on 29 November 2026. The versioned Pages descriptor matches the pinned GitHub candidate. The Form DB question and its GOV.UK and HM Land Registry rights statement opened in the public Reader at 1,440 and 390 pixels. The source-linked AI evidence packet is available without sign-in.
 
 ### ONS data discovery
 
