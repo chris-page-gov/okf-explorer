@@ -45,8 +45,8 @@ receipt markers under their existing owners.
    `<a name="review"></a>[Review](CHANGELOG.2026-11.md#review)` preserves
    `CHANGELOG.md#review`. Duplicate headings can have different suffixes after
    splitting. If GitHub and Pages use different fragments, retain both old
-   identifiers and point them at a common archive marker. Put
-   `<!-- tracking --> <a name="entry-03"></a>` on its own line, then a blank
+   identifiers and point them at a common archive marker. List the added
+   marker in `markers`. Put `<a name="entry-03"></a>` on its own line, then a blank
    line and the historical heading. The checker removes only those added markers
    and reverses declared link changes to reconstruct the original bytes.
 4. Add the ordered parts and the original digest to `history`. For example,
@@ -58,7 +58,7 @@ receipt markers under their existing owners.
      "sha256": "<original SHA-256>",
      "parts": [
        "CHANGELOG.2026-11.md",
-       {"path": "history/2026/changes.md", "rebased": {"../../source.md": "source.md"}}
+       {"path": "history/2026/changes.md", "markers": ["entry-03"], "rebased": {"../../source.md": "source.md"}}
      ]
    }
    ```

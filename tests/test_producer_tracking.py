@@ -35,7 +35,7 @@ class ProducerTrackingTests(unittest.TestCase):
         self.write("table.png", "fixture")
         self.write("CHANGELOG.2026-01.md", first)
         moved = second.replace("table.png", "../table.png").replace("CHANGELOG.md#", "../CHANGELOG.md#")
-        marker = '<!-- tracking --> <a name="decision"></a>\n\n'
+        marker = '<a name="decision"></a>\n\n'
         self.write("history/part-02.md", moved.replace("## One", marker + "## One"))
         self.write("CHANGELOG.md", """# Changelog
 
@@ -47,7 +47,7 @@ class ProducerTrackingTests(unittest.TestCase):
 """)
         self.manifest["history"] = [{
             "index": "CHANGELOG.md", "sha256": hashlib.sha256((first + second).encode()).hexdigest(),
-            "parts": ["CHANGELOG.2026-01.md", {"path": "history/part-02.md", "rebased": {
+            "parts": ["CHANGELOG.2026-01.md", {"path": "history/part-02.md", "markers": ["decision"], "rebased": {
                 "../table.png": "table.png", "../CHANGELOG.md#checked": "CHANGELOG.md#checked",
             }}],
         }]

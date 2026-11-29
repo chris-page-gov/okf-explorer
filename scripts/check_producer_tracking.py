@@ -25,7 +25,7 @@ SCHEMA = "okf-producer-tracking.v1"
 INDEX_LIMIT = (600, 24 * 1024)
 ROUTE_LIMIT = (1500, 48 * 1024)
 MARKDOWN = MarkdownIt("commonmark", {"html": True}).enable(["table", "strikethrough"])
-MARKER = re.compile(r'^<!-- tracking --> <a name="([\w-]+)"></a>\r?\n\r?\n', re.M)
+MARKER = re.compile(r'^<a name="([\w-]+)"></a>\r?\n\r?\n', re.M)
 
 
 class Elements(HTMLParser):
@@ -268,22 +268,32 @@ class Check:
         archived = []
         for entry in items(record["parts"]):
             replacements = {}
+            added = []
             if isinstance(entry, dict):
-                exact_keys(entry, ("path", "rebased"))
-                replacements = entry["rebased"]
+                if "path" not in entry or entry.keys() - {"path", "rebased", "markers"}:
+                    raise ValueError("archive parts need a path and optional rebased links or markers")
+                replacements = entry.get("rebased", {})
+                added = items(entry.get("markers", []))
+                if any(not isinstance(m, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", m) for m in added):
+                    raise ValueError("use lowercase letters, digits and single hyphens for archive markers")
                 entry = entry["path"]
             part = file_at(self.root, entry)
             page = self.page(part)
             body = page.source
             markers = {}
             for match in MARKER.finditer(body):
+                if match[1] not in added:
+                    continue
                 line = body.count("\n", 0, match.start())
                 heading = next((h for h in page.headings if h.line == line + 2), None)
                 if not heading or match[1] not in page.bookmarks:
                     raise ValueError(f"{part.name}: a tracking marker must immediately precede its heading")
                 markers[heading.identifier] = match[1]
+            if set(added) != set(markers.values()):
+                raise ValueError(f"{part.name}: missing a declared archive marker")
             parts.append(part)
-            bodies.append(restore_links(MARKER.sub("", body), replacements))
+            original_body = MARKER.sub(lambda m: "" if m[1] in added else m[0], body)
+            bodies.append(restore_links(original_body, replacements))
             archived.extend((part, mark, markers.get(mark.identifier)) for mark in page.bookmarks.values()
                             if mark.identifier not in markers.values())
         if not parts or len(set(parts)) != len(parts) or (self.parts | self.indexes | {self.hub}).intersection(parts):
