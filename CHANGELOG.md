@@ -2,6 +2,7 @@
 
 ## Recent changes
 
+- The public access catalogue points to the versioned Land Registry 0.4.0 bundle and its Form DB walkthrough. It records Core 0.3 source, the retained Core 0.2 graph and a byte-matched GitHub descriptor fallback.
 - The GIS and UK Living Core 0.3 catalogue entries are available for public review. The register records the dated Hansard observations and distinguishes current guides from retained evidence.
 - The changelog and feature-status indexes now link to bounded history pages. Historical release labels, open work and revision-specific verification remain traceable. The walkthrough register links each question to its producer’s evidence and recorded roots.
 

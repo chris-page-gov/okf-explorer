@@ -99,6 +99,28 @@ class PublicBundleAccessTests(unittest.TestCase):
         self.assertEqual(hansard["raw_descriptor_sha256"], hansard["descriptor_sha256"])
         self.assertTrue(hansard["producer_directory"].endswith("/okf-hansard/okf-public-access.json"))
 
+    def test_land_registry_directory_replaces_the_retired_descriptor(self):
+        directory = access.load()
+        repository = "https://github.com/chris-page-gov/okf-LandRegistry"
+        bundle = next(entry for entry in directory["bundles"] if entry["repository"] == repository)
+        site = "https://chris-page-gov.github.io/okf-LandRegistry/"
+        release = site + "releases/v0.4.0/"
+        digest = "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002"
+        fallback = (
+            "https://raw.githubusercontent.com/chris-page-gov/okf-LandRegistry/"
+            "fe84a62d27fca6d57d3e1441e570b64ddf684ab5/release/v0.4.0/bundle/okf-explorer.json"
+        )
+        self.assertEqual("0.3", bundle["declared_okf_version"])
+        self.assertIn("Core 0.2 and Bundle Wiki v1", bundle["access_note"])
+        self.assertEqual(release + "okf-bundle.yamlld", bundle["semantic_descriptor"])
+        self.assertEqual(release, bundle["walkthrough"])
+        self.assertEqual(digest, bundle["descriptor_sha256"])
+        self.assertEqual(digest, bundle["raw_descriptor_sha256"])
+        self.assertEqual(fallback, bundle["equivalent_raw_descriptor"])
+        for output in access.render(directory).values():
+            self.assertIn(release + "okf-explorer.json", output)
+            self.assertNotIn(site + "okf-explorer.json", output)
+
     def test_gis_core03_entry_is_pinned_and_walkthrough_bounds_are_visible(self):
         rows = {b["repository"].rsplit("/", 1)[-1]: b for b in access.load()["bundles"]}
         gis = rows["gis-ai-go"]
