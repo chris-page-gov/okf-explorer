@@ -188,6 +188,10 @@ record one applicability decision:
 
 - Read repository instructions and identify source-of-truth versus generated
   material.
+- Identify the existing handover, changelog and status indexes. Record their
+  owners, stable links, generated sections and any evidence-pinned originals.
+  Include the proposed reading route in the handoff. Follow the
+  [producer tracking guide](../producer-tracking.md) during adoption.
 - Classify the repository target as `existing`, `empty-new` or `imported`.
   Record whether non-empty or dirty work requires an explicit clean handoff.
 - Define the initialisation-only default-branch commit, feature-branch/PR

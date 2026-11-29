@@ -2,6 +2,7 @@
 
 ## Recent changes
 
+- New OKF producers receive a short handover and a portable history, link and reading-budget check. Existing producers can [adopt the same checks](docs/producer-tracking.md) using their own tracking pages.
 - The reconciler installs versioned offline semantic guidance: v1 for core 0.2, and v1 plus v2 for core 0.3. It refuses divergent or unsafe guidance destinations. Frozen analytical receipts retain their original bytes and record renewed validator identities; source observations and results are unchanged.
 - Eight delivery, maintenance and experiment records now open at a short index. The [workstream handover](docs/resume-work.md) links to the next decisions and the original research gates.
 - The cross-browser CI job now tries Ubuntu’s Azure mirror first when installing Firefox and WebKit dependencies.

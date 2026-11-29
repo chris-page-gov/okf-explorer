@@ -24,6 +24,9 @@ reviewed checks. It does not execute command declarations or confer authority.
 
 ## Initialise an OKF producer
 
+Use the [producer tracking and handover guide](producer-tracking.md) for the
+new scaffold and for opt-in adoption in an established repository.
+
 Use the [authoring prompt kit](okf-authoring-prompt-kit.md) and the default OKF scaffold once the target's purpose is known. Record the core version, semantic profile, authored inputs, generated outputs, source rights and applicable validation commands. Keep documentation and the changelog in step with controlled changes.
 
 Run the semantic reconciler for its supported governed profile. Other declared profiles require their own validators. A source checkout whose release artefacts live elsewhere also requires the appropriate candidate before a release audit can pass.

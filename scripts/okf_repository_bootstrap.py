@@ -11,10 +11,12 @@ import argparse
 import json
 import subprocess
 import sys
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 
 from okf_standards import specification_for
+import check_producer_tracking as tracking
 
 
 SEMANTIC_CONTRACT = {
@@ -230,7 +232,7 @@ PUBLICATION_CONTRACT = {
 }
 
 
-FILES = {
+BASE_FILES = {
     ".gitignore": """# Operating-system and editor debris
 .DS_Store
 ~$*
@@ -399,8 +401,96 @@ licence grant or redistributing material.
 }
 
 
+TRACKING_COMMAND = "uv run --locked --script scripts/check_producer_tracking.py"
+TRACKING_GUIDE = "https://github.com/chris-page-gov/okf-explorer/blob/main/docs/producer-tracking.md"
+
+
+def producer_files() -> dict[str, str]:
+    """Include a self-contained tracking check without enabling a producer workflow."""
+    files = dict(BASE_FILES)
+    for name in ("check_producer_tracking.py", "check_producer_tracking.py.lock"):
+        files[f"scripts/{name}"] = Path(__file__).with_name(name).read_text(encoding="utf-8")
+    files[tracking.MANIFEST] = json.dumps({
+        "schema": tracking.SCHEMA, "handover": "docs/resume-work.md",
+        "indexes": ["REPOSITORY_STATUS.md", "CHANGELOG.md"], "history": [], "pinned": [],
+    }, indent=2) + "\n"
+    files["docs/resume-work.md"] = """# Resume producer work
+
+| Task | Where to start |
+| --- | --- |
+| Decide the next action and confirm its evidence | [Repository status](../REPOSITORY_STATUS.md) |
+| Find a change or release decision | [Changelog](../CHANGELOG.md) |
+
+Record the owner, next action, closure condition and evidence revision in the
+relevant index. Give each open item a stable identifier and retain it when the
+item closes.
+"""
+    files["README.md"] += "\nStart with the [producer handover](docs/resume-work.md) to resume work.\n"
+    files["REPOSITORY_STATUS.md"] += """
+## BOOT-01 — Review the producer foundations
+
+The producer maintainer owns this open item. Review the declared source
+boundary and disabled publication settings. Close BOOT-01 when the review
+records the decision, the checked commit and its evidence. Keep this heading
+when the item closes so earlier handovers still reach the decision.
+"""
+    files["AGENTS.md"] += f"""
+## Tracking and handover
+
+Start at [Resume producer work](docs/resume-work.md). Keep a starting page
+within 600 words and 24 KiB and a complete reading route within 1,500 words
+and 48 KiB. Preserve existing links, frozen evidence and earlier decisions.
+Follow the [producer migration guide]({TRACKING_GUIDE}).
+Run `{TRACKING_COMMAND}` when a tracking page,
+linked detail, reviewed archive or tracking manifest changes.
+"""
+    publication = deepcopy(PUBLICATION_CONTRACT)
+    publication["modified"] = "2026-11-29"
+    paths = ["docs/**", "scripts/check_producer_tracking.py", "scripts/check_producer_tracking.py.lock"]
+    publication["boundaries"]["authored"].extend(
+        {"path": path, "role": "documentation" if path == "docs/**" else "test"} for path in paths
+    )
+    documentation = publication["planes"][1]
+    documentation["paths"].extend(paths)
+    documentation["command_ids"].append("check-tracking")
+    publication["lockstep"]["controlled_paths"].extend(paths)
+    publication["lockstep"]["documentation_paths"].append("docs/**")
+    publication["tooling"]["commands"].append({
+        "id": "check-tracking", "kind": "check", "planes": ["documentation"],
+        "command": TRACKING_COMMAND, "source": "AGENTS.md", "review_status": "reviewed-local-guidance",
+        "network": "dependency-install", "mutates": "none", "timeout_minutes": 5,
+    })
+    files["okf.publication.json"] = json.dumps(publication, indent=2) + "\n"
+    files[".github/workflows/okf-ci.yml.disabled"] = f"""# Review and add the domain gates before enabling CI.
+name: Producer tracking
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tracking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.13.4"
+      - if: github.event_name == 'pull_request'
+        env:
+          TRACKING_BASE: ${{{{ github.event.pull_request.base.sha }}}}
+        run: {TRACKING_COMMAND} --base "$TRACKING_BASE"
+      - if: github.event_name != 'pull_request'
+        run: {TRACKING_COMMAND}
+"""
+    return files
+
+
+FILES = producer_files()
+
+
 def scaffold_files(kind: str, target: Path) -> dict[str, str]:
-    """Return the selected scaffold, rendering only the general README title."""
+    """Return the selected scaffold."""
     if kind == "okf":
         return FILES
     if kind == "general":
@@ -565,11 +655,14 @@ def existing_workflows(target: Path) -> list[str]:
     return sorted(result)
 
 
-def adoption_files(kind: str, target: Path) -> dict[str, str]:
+def adoption_files(kind: str, target: Path, with_tracking: bool = False) -> dict[str, str]:
     """Keep an existing declared layout rather than adding placeholder trees."""
     files = dict(scaffold_files(kind, target))
     if kind != "okf":
         return files
+    manifest = target / tracking.MANIFEST
+    if not with_tracking and not manifest.exists() and not manifest.is_symlink():
+        files = dict(BASE_FILES)
     contracts = ("okf.semantic.json", "okf.publication.json")
     if all((target / name).is_file() for name in contracts):
         files.pop("source/README.md")
@@ -601,7 +694,7 @@ def read_contract(path: Path) -> dict:
     return value
 
 
-def check_adoption(target: Path, kind: str) -> tuple[list[str], dict]:
+def check_adoption(target: Path, kind: str, with_tracking: bool = False) -> tuple[list[str], dict]:
     """Check safe foundations, leaving corpus and release acceptance separate."""
     report = {
         "schema": "okf-repository-adoption-check.v1",
@@ -615,16 +708,20 @@ def check_adoption(target: Path, kind: str) -> tuple[list[str], dict]:
     if not target.is_dir():
         return [f"target directory does not exist: {target}"], report
     # Check the complete control-file boundary before reading any declarations.
-    foundation = {name: body for name, body in scaffold_files(kind, target).items()
+    foundations = GENERAL_FILES if kind == "general" else BASE_FILES
+    foundation = {name: body for name, body in foundations.items()
                   if name not in {"source/README.md", "generated/README.md"}}
     errors = destination_errors(target, foundation)
     if errors:
         return errors, report
     try:
         workflows = existing_workflows(target)
-        files = adoption_files(kind, target)
+        files = adoption_files(kind, target, with_tracking)
     except ValueError as error:
         return [str(error)], report
+    errors.extend(destination_errors(target, files))
+    if errors:
+        return errors, report
     for relative in files:
         path = target / relative
         if not path.is_file():
@@ -659,6 +756,11 @@ def check_adoption(target: Path, kind: str) -> tuple[list[str], dict]:
         repository = publication.get("repository")
         if workflows and isinstance(repository, dict) and repository.get("lifecycle") == "bootstrap":
             raise ValueError("CI is enabled while the contract still declares an unreviewed bootstrap")
+        report["tracking_context"] = "not-adopted"
+        if tracking.MANIFEST in files:
+            report["tracking_context"] = "failed"
+            tracking.check(target)
+            report["tracking_context"] = "passed"
     except (ValueError, OSError) as error:
         errors.append(str(error))
     return errors, report
@@ -708,7 +810,11 @@ def main() -> int:
         action="store_true",
         help="allow a non-empty or dirty target; existing files are never overwritten",
     )
+    parser.add_argument("--with-tracking", action="store_true",
+                        help="include bounded tracking when adopting an existing OKF producer")
     args = parser.parse_args()
+    if args.with_tracking and (args.kind != "okf" or not args.adopt_existing):
+        parser.error("--with-tracking requires --adopt-existing and an OKF producer")
     target = args.target.absolute()
     files = scaffold_files(args.kind, target)
     try:
@@ -720,7 +826,7 @@ def main() -> int:
         print(reason, file=sys.stderr)
         return 2
     if args.check_adoption:
-        errors, report = check_adoption(target, args.kind)
+        errors, report = check_adoption(target, args.kind, args.with_tracking)
         report["status"] = "failed" if errors else "passed"
         report["errors"] = errors
         print(json.dumps(report, indent=2))
@@ -729,7 +835,7 @@ def main() -> int:
         try:
             # Existing contracts determine their own layout. Planning still
             # does not validate or run the producer's declarations.
-            files = adoption_files(args.kind, target)
+            files = adoption_files(args.kind, target, args.with_tracking)
         except ValueError as error:
             print(str(error), file=sys.stderr)
             return 2 if args.apply else 1
