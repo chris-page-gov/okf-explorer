@@ -192,6 +192,7 @@ class Finding:
 
 def _mask_exact_text(line: str) -> str:
     masked = INLINE_CODE.sub("", line)
+    masked = re.sub(r'<a name="[\w-]+"></a>', "", masked)
     masked = LINK_TARGET.sub("]", masked)
     masked = BARE_URL.sub("", masked)
     for title in OFFICIAL_TITLES:
