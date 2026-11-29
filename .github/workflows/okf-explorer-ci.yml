@@ -487,10 +487,12 @@ jobs:
       - name: Select Ubuntu HTTPS archives for browser packages
         timeout-minutes: 1
         run: |
-          printf '%s\n' \
-            'https://archive.ubuntu.com/ubuntu/' \
-            'https://security.ubuntu.com/ubuntu/' \
-            | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
+          {
+            printf '%s\tpriority:1\n' 'https://azure.archive.ubuntu.com/ubuntu/'
+            printf '%s\tpriority:2\n' \
+              'https://archive.ubuntu.com/ubuntu/' \
+              'https://security.ubuntu.com/ubuntu/'
+          } | sudo tee /etc/apt/apt-mirrors.txt > /dev/null
       - name: Install Firefox and WebKit browser dependencies
         working-directory: apps/okf-explorer
         timeout-minutes: 10

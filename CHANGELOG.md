@@ -3,6 +3,7 @@
 ## Recent changes
 
 - Eight delivery, maintenance and experiment records now open at a short index. The [workstream handover](docs/resume-work.md) links to the next decisions and the original research gates.
+- The cross-browser CI job now tries Ubuntu’s Azure mirror first when installing Firefox and WebKit dependencies.
 - The GIS and UK Living Core 0.3 catalogue entries are available for public review. The register records the dated Hansard observations and distinguishes current guides from retained evidence.
 - The changelog and feature-status indexes now link to bounded history pages. Historical release labels, open work and revision-specific verification remain traceable. The walkthrough register links each question to its producer’s evidence and recorded roots.
 
