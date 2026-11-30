@@ -23,7 +23,7 @@ uv 0.13.4 and a browser-only loopback adapter.
 | F10 — permissive types | Open proposal. Define the input/normalised boundary before tightening types. |
 | F11 — main CI trigger | Main assurance remains separate from PR assurance; this PR requests a full manual run. No workflow or branch-protection change is made. |
 | F12 — typed sample assertions | Open content proposal. Requires authored evidence and semantic review; inferred predicates must not replace reference links. |
-| F13 — contract gaps | v1/v2 guidance is now declared in main’s publication controls. Workflow inventory and structured command proposals need a separate current review. |
+| F13 — contract gaps | Open and confirmed for guidance routing: the installer references v1/v2, but both root guidance paths remain unmapped in the publication planner and correctly select all planes. Workflow inventory and structured command proposals need a separate current review. |
 | F14 — Python package naming | Open compatibility proposal; no rename or SDK migration. |
 | F15 — Node versions | Open toolchain proposal. Do not treat different pinned workflow versions as a demonstrated runtime defect. |
 | F16 — duplicate edge forms | Open versioned-contract proposal; no schema field is removed. |

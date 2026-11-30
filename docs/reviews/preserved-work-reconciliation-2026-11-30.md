@@ -44,6 +44,10 @@ intermittency, local Firefox startup, dependency PR #195, conditional skips,
 broader Reader proofs, publisher compatibility and independent acceptance.
 The historical review’s architectural proposals are not an agreed backlog.
 
+The publication planner still treats both root semantic guidance paths as
+unmapped and selects all planes safely. This confirmed contract-routing gap
+remains explicit in finding F13; successful installation does not close it.
+
 WCC live work stays parked; frozen offline regressions may run. TOM and its
 derivatives remain Restricted — HMG only in the approved private scope.
 Loopback admission is an operator-trust mechanism, not identity verification
