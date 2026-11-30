@@ -51,6 +51,9 @@ to this guide, worked examples and the GitHub repository.
 
 The [P0 whole-implementation review](p0-implementation-review-2026-10-23.md)
 records the October baseline, validated findings, corrections and coverage limits.
+The [preserved-work reconciliation](reviews/preserved-work-reconciliation-2026-11-30.md)
+accounts for 18 local files and links the historical 28 November design review,
+its tracker and current dispositions of all 21 findings.
 
 Use [conformance](okf-conformance.md), the
 [evaluation harness](okf-explorer-evaluation.md) and the
