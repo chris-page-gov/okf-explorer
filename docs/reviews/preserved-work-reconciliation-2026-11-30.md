@@ -28,6 +28,11 @@ New regression cases exercise refused origins and references, snapshot
 mismatch, shared in-flight loads and retry after server refusal. No runtime,
 profile, vendored engine or release version changes are needed.
 
+CI also exposed an existing diagnostic fixture whose real 1 ms deadline
+could expire before its mocked DOM read. A controlled test clock now ensures
+one read before expiry, retaining all rejection, diagnostic and redaction
+assertions. The observer’s actual timeout behaviour is unchanged.
+
 ## Checks and remaining gates
 
 The draft PR carries current exact-head check results. A full manual CI run

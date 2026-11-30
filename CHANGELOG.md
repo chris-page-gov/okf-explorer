@@ -2,7 +2,7 @@
 
 ## Recent changes
 
-- [Reconcile 18 preserved Explorer files](docs/reviews/preserved-work-reconciliation-2026-11-30.md), retain main’s newer local-context adapter and semantic guidance, capture the historical review and add loopback admission regressions.
+- [Reconcile 18 preserved Explorer files](docs/reviews/preserved-work-reconciliation-2026-11-30.md), retain main’s newer local-context adapter and semantic guidance, capture the historical review, add loopback admission regressions and stabilise the diagnostic test clock.
 - New OKF producers receive a short handover and a portable history, link and reading-budget check. Existing producers can [adopt the same checks](docs/producer-tracking.md) using their own tracking pages.
 - The reconciler installs versioned offline semantic guidance: v1 for core 0.2, and v1 plus v2 for core 0.3. It refuses divergent or unsafe guidance destinations. Frozen analytical receipts retain their original bytes and record renewed validator identities; source observations and results are unchanged.
 - Eight delivery, maintenance and experiment records now open at a short index. The [workstream handover](docs/resume-work.md) links to the next decisions and the original research gates.
