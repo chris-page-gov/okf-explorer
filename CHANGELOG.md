@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — graph walkthrough
+
+- Add a practical Explorer graph guide covering relationship inspection,
+  filters and stacks, with direct links to the Hansard contribution and search graphs.
+
 ## Recent changes
 
 - [Reconcile 18 preserved Explorer files](docs/reviews/preserved-work-reconciliation-2026-11-30.md), retain main’s newer local-context adapter and semantic guidance, capture the historical review, add loopback admission regressions and stabilise the diagnostic test clock.
