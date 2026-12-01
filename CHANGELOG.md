@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — graph walkthrough
+
+- Add a practical Explorer graph guide covering relationship inspection,
+  filters and stacks, with direct links to the Hansard contribution and search graphs.
+
 ## Recent changes
 
 - New OKF producers receive a short handover and a portable history, link and reading-budget check. Existing producers can [adopt the same checks](docs/producer-tracking.md) using their own tracking pages.
