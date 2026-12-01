@@ -1,0 +1,140 @@
+{
+  "schema": "okf-preserved-file-reconciliation.v1",
+  "observed_on": "2026-11-30",
+  "preserved_base": "e57e2c2e056bce326033fa576c4aa278dc437eb2",
+  "reconciled_main": "325d5d1a87cf6c13e9e5913e7f82e5687c90282b",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "preserved_sha256": "3d3ab9c715dae862b138740756dfa6f18e5949a53a4c074eb06045b06f3feb79",
+      "main_sha256": "d74cc91cee3d4e202cc5ebde2f46e6bcacf7544b2af19a31ba3c716195a933d6",
+      "disposition": "Superseded",
+      "reason": "Keep main\u2019s core 0.3 v1/v2 guidance and central register block; do not restore v1-only instructions."
+    },
+    {
+      "path": "CHANGELOG.md",
+      "preserved_sha256": "b4d8b5237131e00adba42acbae0f1581a02c790db3f5d1184dd9f500f8471441",
+      "main_sha256": "88246bb81609e99f0e7db518ff01b6ab98094f749ba9e0ed5f6eeb490588f990",
+      "disposition": "Reconciled",
+      "reason": "Keep main\u2019s bounded changelog/history; add this reconciliation entry, without old Unreleased headings."
+    },
+    {
+      "path": "OKF-SEMANTIC-GUIDANCE.v1.md",
+      "preserved_sha256": "fd1707d4bd15a9385b2ed612cc8e75ac76d8b2e118ca8c844b0bc774c0b86766",
+      "main_sha256": "fd1707d4bd15a9385b2ed612cc8e75ac76d8b2e118ca8c844b0bc774c0b86766",
+      "disposition": "Already present",
+      "reason": "Canonical v1 is byte-identical; no replacement."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/components/AskOkf.svelte",
+      "preserved_sha256": "90bb4f01241026c82c014f6f2a0b1908ddc6827bcaeacca4d9723d91f9e587e7",
+      "main_sha256": "8154c2a53ba30e7abe52e40d79809030b162b575a851b00e88ef6c1f0226ae31",
+      "disposition": "Superseded",
+      "reason": "Keep main\u2019s browser-only assembleLoopbackContext adapter and page-tool suppression."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/context/context.test.ts",
+      "preserved_sha256": "405a787f1abdc15908cfb56dbeb6aa4ea85f1c77b88c3680462428b992e91c84",
+      "main_sha256": "a739f741639961e0363dcbe28f11b4591de131ef53f1fcf98ded7c5784b80784",
+      "disposition": "Covered differently",
+      "reason": "The preserved restricted-record scenario is covered by main\u2019s localContext adapter regression; keep the public resolver tests."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/context/index.ts",
+      "preserved_sha256": "c26a7b8ab5f05968e7b6bbd73e07b9a8c2b3f0a6ab0a20c6e570e35f243ca0a7",
+      "main_sha256": "689f8b8ab1cfb5ccc21b6dd9b5527fcad04de01f5876b44cbb2dc0240fceb010",
+      "disposition": "Superseded",
+      "reason": "Do not add a loopback audience to the shared engine; retain main\u2019s public-only resolver."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/context/types.ts",
+      "preserved_sha256": "f94c3fcc2c3264d7df9cd8a39e28709e5dac4ecb46d45226d95be040611161fd",
+      "main_sha256": "febf83b5c65153fd2e49ac070b6117525463034fb1b33534a086a1cc7bbb42cc",
+      "disposition": "Superseded",
+      "reason": "Keep BoundContextIndex without a caller-controlled audience field."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/sources/fetch.ts",
+      "preserved_sha256": "92fd8dbd7b09da71e517095a9f852fdf2d0b52e8893bae402cb9f968604aa1ad",
+      "main_sha256": "031e77cb1599df1aaedca785443f01c338405981d4036f1e09b67a11cfc80cb3",
+      "disposition": "Already represented",
+      "reason": "Main exports the bounded byte reader and retains later fetch hardening."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/sources/localContext.test.ts",
+      "preserved_sha256": "d634db7cadf0e2bd3e10a64d182e24600a38bfb4d48b0b70a86cfe413ddae540",
+      "main_sha256": "a75294f79890a193b34026c49c230b887b4d067f6db09eab7108999a7f9a85d7",
+      "disposition": "Reconciled",
+      "reason": "Main contains the original loader cases and access-label regression; add admission negative/concurrency cases."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/sources/localContext.ts",
+      "preserved_sha256": "42abebb1d268fd66e3412fd52de0a069d779730411834c5d321176714208acab",
+      "main_sha256": "f9b4db8907a0dca16ea20db6becbc6308ead5ff70120061992f2ec11cf0acade",
+      "disposition": "Superseded",
+      "reason": "Keep main\u2019s loader plus browser adapter, final access labels, package identity and byte accounting."
+    },
+    {
+      "path": "apps/okf-explorer/src/lib/types.ts",
+      "preserved_sha256": "12b05310c9d4909b1e221f660b8428d37c360910fbf260e1f395e4b8c8f07a4a",
+      "main_sha256": "3e971667753f1ee7611b9dfcc404e86de155c3379190f62f2547f94b11bcd7e7",
+      "disposition": "Already represented",
+      "reason": "Main includes loopbackContext and later type changes."
+    },
+    {
+      "path": "apps/okf-explorer/src/routes/explore/+page.svelte",
+      "preserved_sha256": "4996732ad9254c83233cd385c20e45f20680e36bdad90b748205c49471335268",
+      "main_sha256": "2bda8529700b24deb5681df9ad273befd64c5b2fa3cd760f2e68e71aae8d95d5",
+      "disposition": "Already represented",
+      "reason": "Main wires the loader into the small-bundle route; keep later navigation changes."
+    },
+    {
+      "path": "docs/context-assembly.md",
+      "preserved_sha256": "38498e3fb90907e824c4991230cadda42ebdd379b9e09e8d95d41d51dc53d139",
+      "main_sha256": "2228dfc44e349c121910ccef723e8b58bfcddffaee9df625b219d07a0998e42d",
+      "disposition": "Reconciled",
+      "reason": "Keep main\u2019s fuller adapter description; add operator-trust and handling limits."
+    },
+    {
+      "path": "docs/index.md",
+      "preserved_sha256": "f232456d14c6170197609b8e8d6693b6b0e72e888c1549473af43ad5b24723f2",
+      "main_sha256": "95dfd9da2cb259b59e1e2f950b7c6053739631360a237d725be92cdf201ef474",
+      "disposition": "Reconciled",
+      "reason": "Add dated review and current reconciliation links to main\u2019s documentation map."
+    },
+    {
+      "path": "docs/reviews/design-and-code-review-2026-11-28.md",
+      "preserved_sha256": "3c896a3b9417f8429e919bbd2c67706b0d861561ce7771712118a7beb09606c1",
+      "main_sha256": null,
+      "disposition": "Captured",
+      "reason": "Retain the entire original review after a historical-assessment banner; track current dispositions separately."
+    },
+    {
+      "path": "docs/reviews/design-and-code-review-tracker-2026-11-28.md",
+      "preserved_sha256": "c4bebb5fec43dba841cb4669e1dd4a0d70ec6ebfa31cdbd415fbd065d3ebe3ea",
+      "main_sha256": null,
+      "disposition": "Captured",
+      "reason": "Retain the original review tracker after the same banner; it is not current acceptance."
+    },
+    {
+      "path": "scripts/reconcile_okf_repositories.py",
+      "preserved_sha256": "fcf338b4ef329f966faee9296825dd77c7b20bbed639fbe7ca597f15ec96647e",
+      "main_sha256": "5889baa87fdbdb4c643839f5b94ba9b5aea558a92e881874040a1a5563b4f434",
+      "disposition": "Superseded",
+      "reason": "Keep main\u2019s reviewed v1/v2 installer and safeguards merged in #264; no old overwrite or receipt rewrite."
+    },
+    {
+      "path": "tests/test_reconcile_okf_repositories.py",
+      "preserved_sha256": "aee01e17df0a83c845fa891d6470266632fd6995fa13ab1e8bc30acef7dfed3a",
+      "main_sha256": "88c4f51661212ff3f505b68ade392d734ff88335e65d113572361fcd8afff6a9",
+      "disposition": "Already represented",
+      "reason": "Keep main\u2019s expanded semantic guidance regressions; no stale test replacement."
+    }
+  ],
+  "limits": [
+    "Original checkout and local hash-verified recovery copies retained.",
+    "No protected source bodies or operational account records included.",
+    "WCC live work parked; TOM Restricted \u2014 HMG only.",
+    "Historical review findings require current independent validation."
+  ]
+}

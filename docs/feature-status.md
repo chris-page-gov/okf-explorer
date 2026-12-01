@@ -2,9 +2,13 @@
 
 Core 0.2/0.3 offline guidance is implemented; [regression evidence](../validation/semantic-guidance-2026-11-28/receipt.json) preserves prior observations.
 
+[Preserved-work reconciliation](reviews/preserved-work-reconciliation-2026-11-30.md)
+accounts for the 18 local files and historical design findings.
+
 ## Remaining work and closure conditions
 
-These are the dispositions carried forward from the dated review. Follow an item for its evidence and full closure conditions. New evidence should update the relevant item and identify the revision checked.
+Follow each item for evidence and closure conditions. Record the revision
+when adding new evidence.
 
 - [REM-01 — Help scrolling](history/features/2026/part-02.md#rem-01). Capture the intermittent narrow-layout Chrome failure and retain the trace.
 - [REM-02 — WebKit facets](history/features/2026/part-02.md#rem-02). Capture the failed expansion and verify the correction on WebKit.

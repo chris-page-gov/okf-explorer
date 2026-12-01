@@ -51,6 +51,20 @@ browser's evidence package. Local context registers no optional page tools.
 File imports do not load sidecar indexes. Public and remote assembly continue
 to apply the public evidence policy.
 
+The header is an assertion by the local server operator. It does not verify
+the operator’s identity, HMG membership or authority to handle a source.
+Only IPv4 `127.0.0.1` over HTTP is admitted; `localhost`, IPv6 loopback,
+HTTPS and a different origin do not opt in. The shared resolver remains
+public-only; the browser adapter uses a transient projection and restores
+the original access labels before binding the final package identity.
+
+Use only sources and destinations already authorised for the operator.
+TOM and its derivatives remain Restricted — HMG only in their approved
+private scope; running a loopback server grants no additional circulation
+permission. WCC live work remains parked. See the
+[preserved-work reconciliation](reviews/preserved-work-reconciliation-2026-11-30.md)
+for the superseded local proposal and current tests.
+
 ## What a producer declares
 
 The [additive v1 schemas](../profiles/context-assembly/v1/README.md) separate
