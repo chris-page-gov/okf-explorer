@@ -24,8 +24,13 @@ const browser = {
   languages: ['en-GB', 'en']
 };
 
-test('failed page identity retains HTTP and DOM diagnostics and still rejects', async () => {
+test('failed page identity retains HTTP and DOM diagnostics and still rejects', async (t) => {
   let stopped = false;
+  let now = 0;
+  let evaluations = 0;
+  // Expire only after the mocked DOM read. A real 1 ms deadline can expire
+  // before the first poll on a busy runner and test an unrelated empty result.
+  t.mock.method(Date, 'now', () => now);
   const session = {
     on(method, listener) {
       listener({type: 'Document', frameId: 'main', response: {url: 'https://example.org/page?token=secret', status: 403}});
@@ -33,6 +38,8 @@ test('failed page identity retains HTTP and DOM diagnostics and still rejects', 
     },
     async send(method) {
       if (method === 'Page.navigate') return {frameId: 'main'};
+      evaluations++;
+      now = 2;
       return {result: {value: {href: 'https://example.org/page?token=secret', title: 'Access denied', bodyText: 'Please contact the source publisher', readyState: 'complete'}}};
     }
   };
@@ -44,6 +51,7 @@ test('failed page identity retains HTTP and DOM diagnostics and still rejects', 
     assert.doesNotMatch(JSON.stringify(error.observationDiagnostics), /secret/);
     return true;
   });
+  assert.equal(evaluations, 1);
   assert.equal(stopped, true);
 });
 

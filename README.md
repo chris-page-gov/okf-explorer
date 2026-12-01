@@ -12,6 +12,9 @@ learning guides and a route into Explorer, or use the
 
 ## Start here
 
+The [preserved-work reconciliation](docs/reviews/preserved-work-reconciliation-2026-11-30.md)
+records the 18-file review and remaining gates.
+
 [Try an existing bundle with AI](docs/onboarding/try-a-bundle.md), then inspect
 its evidence and limits. You can use a human browser route if your AI cannot
 access page tools, links or files. Explorer does not itself run an AI model.
