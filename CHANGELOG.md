@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Node.js type definitions
+
+- Update `@types/node` to 26.6.11 and refresh the dependency inventory.
+
 ## Recent changes
 
 - New OKF producers receive a short handover and a portable history, link and reading-budget check. Existing producers can [adopt the same checks](docs/producer-tracking.md) using their own tracking pages.

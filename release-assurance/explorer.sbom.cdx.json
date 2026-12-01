@@ -19,7 +19,7 @@
     "properties": [
       {
         "name": "okf:pnpm-lock-sha256",
-        "value": "3b7d5610daef8d4773c2f65e3130cf23aa9c9e067e7a3cfe425d004d0d32140d"
+        "value": "97557dcba424077417505a601c361039bed2a63fad39da8f786e410056ed06d7"
       }
     ],
     "tools": {
@@ -707,15 +707,15 @@
       ]
     },
     {
-      "bom-ref": "pkg:npm/%40types/node@26.6.6",
+      "bom-ref": "pkg:npm/%40types/node@26.6.11",
       "name": "@types/node",
-      "purl": "pkg:npm/%40types/node@26.6.6",
+      "purl": "pkg:npm/%40types/node@26.6.11",
       "type": "library",
-      "version": "26.6.6",
+      "version": "26.6.11",
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "333423fbc2b1dd7238d0e994004e90a21e7c64c36cb4d34cc27da77dddea5ac7deee70cd4aa24dcdeb389e3873e801f0ad21ce7df48bc1753ac9be3be10e1aa2"
+          "content": "b94c90d972c4cfe117877e25992dc684aae4aa7ffc154eca522291a64df8ec0b766e69cc556b2ce39cb3f1be051bfb54b66575b55ffe4d59084c8b4f44ec9e79"
         }
       ]
     },
@@ -1899,7 +1899,7 @@
         "pkg:npm/%40sveltejs/adapter-static@4.0.1",
         "pkg:npm/%40sveltejs/kit@3.4.0",
         "pkg:npm/%40sveltejs/vite-plugin-svelte@7.3.1",
-        "pkg:npm/%40types/node@26.6.6",
+        "pkg:npm/%40types/node@26.6.11",
         "pkg:npm/%40vitest/coverage-v8@4.1.12",
         "pkg:npm/pdfjs-dist@6.5.438",
         "pkg:npm/svelte-check@4.7.8",

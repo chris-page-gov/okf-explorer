@@ -11,6 +11,9 @@ Identify the affected package, the bytes it can change and the matching acceptan
 
 ## Browser, Node and service follow-up
 
+PR #271 updates the Node.js type definitions to 26.6.11. Validate application
+type checking against the candidate lockfile and regenerated inventory.
+
 If the hosted browser job stops during package installation, check the Ubuntu mirror response in the job log. CI tries Ubuntu’s Azure mirror first and keeps the public archives as fallbacks.
 
 - <a name="playwright-update-deferred--11-november-2026"></a>[Playwright update deferred — 11 November 2026](history/dependency-maintenance/2026/part-02.md#entry-05)
