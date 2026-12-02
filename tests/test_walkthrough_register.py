@@ -49,6 +49,12 @@ class WalkthroughRegisterTests(unittest.TestCase):
             for key in ("version_evidence_path", "source_evidence_path", "guide_evidence_path",
                         "guide_markdown_evidence_path"):
                 copy_evidence(walk.get(key))
+            citations = walk.get("citation_expectations", {})
+            for key in ("source_record_evidence_path", "rights_file_evidence_path",
+                        "rights_delivery_receipt_path"):
+                copy_evidence(citations.get(key))
+            retained_graph = walk.get("retained_graph", {})
+            copy_evidence(retained_graph.get("checksum_manifest_path"))
             binding = walk.get("public_browser_binding", {})
             for key in ("assets_summary_path", "checksum_manifest_path"):
                 copy_evidence(binding.get(key))
@@ -197,9 +203,9 @@ class WalkthroughRegisterTests(unittest.TestCase):
 
     def test_public_walkthrough_coverage_and_captured_sources_are_exact(self):
         source = register.load()
-        self.assertEqual(len(source["review_walkthroughs"]), 29)
-        self.assertEqual(source["scope"]["public_walkthrough_count"], 30)
-        self.assertEqual(source["scope"]["review_walkthrough_count"], 29)
+        self.assertEqual(len(source["review_walkthroughs"]), 30)
+        self.assertEqual(source["scope"]["public_walkthrough_count"], 31)
+        self.assertEqual(source["scope"]["review_walkthrough_count"], 30)
         self.assertEqual(source["scope"]["public_root_count"], 76)
         self.assertEqual(source["scope"]["reference_walkthrough_count"], 1)
         self.assertEqual(len(source["repository_visibility_observations"]), 24)
@@ -233,7 +239,7 @@ class WalkthroughRegisterTests(unittest.TestCase):
         machine = json.loads(output[Path("registry/walkthrough-register.json")])
         directory = output[Path("docs/walkthrough-register.md")]
         details = "\n".join(text for path, text in output.items() if path.is_relative_to("docs/walkthrough-register"))
-        self.assertEqual(len(machine["review_walkthroughs"]), 29)
+        self.assertEqual(len(machine["review_walkthroughs"]), 30)
         self.assertIn("Earlier page observations: HTTP 404", details)
         self.assertIn("Current browser proof: passed", details)
         self.assertIn("Complete public-assets gate: passed", details)
@@ -302,6 +308,34 @@ class WalkthroughRegisterTests(unittest.TestCase):
             with temporary, self.assertRaises(ValueError):
                 register.load(root)
 
+    def test_hmlr_form_db_entry_binds_question_identity_versions_and_citations(self):
+        source = register.load()
+        row = next(item for item in source["review_walkthroughs"] if item["id"] == "hmlr-v040-form-db")
+        self.assertEqual(row["okf_core_version"], "0.3")
+        self.assertEqual(row["producer_product_version"], "0.4.0")
+        self.assertEqual(row["bundle_identity"], "urn:okf:hmlr:core-0.3:product:0.4.0")
+        self.assertEqual(row["retained_graph"]["okf_core_version"], "0.2")
+        self.assertEqual(row["retained_graph"]["sha256"],
+                         "c7e31331f235430cfa80d9928fab71a398bc7d629bb06b42b5b589c3cf7783be")
+        self.assertEqual(row["citation_expectations"]["rights_file_sha256"],
+                         "bcee61763a7f56178ec7e5693d721e9b35c0ff2ff3662773ea716eae8476b52e")
+        mutations = [
+            lambda s: next(w for w in s["review_walkthroughs"] if w["id"] == "hmlr-v040-form-db")
+                ["citation_expectations"].update(official_source_url="https://example.invalid/source"),
+            lambda s: next(w for w in s["review_walkthroughs"] if w["id"] == "hmlr-v040-form-db")
+                ["citation_expectations"].update(rights_document_url="https://example.invalid/rights.json"),
+            lambda s: next(w for w in s["review_walkthroughs"] if w["id"] == "hmlr-v040-form-db")
+                ["retained_graph"].update(sha256="0" * 64),
+            lambda s: next(w for w in s["review_walkthroughs"] if w["id"] == "hmlr-v040-form-db")
+                ["current_page_observation"].update(response_sha256="0" * 64),
+        ]
+        for mutate in mutations:
+            def change(candidate, _denominator, mutate=mutate):
+                mutate(candidate)
+            temporary, root, _ = self.fixture(change)
+            with temporary, self.assertRaises(ValueError):
+                register.load(root)
+
     def test_walkthrough_source_tampering_visibility_and_unsafe_link_fail(self):
         temporary, root, source = self.fixture()
         captured = root / source["review_walkthroughs"][0]["source_evidence_path"]
@@ -335,7 +369,7 @@ class WalkthroughRegisterTests(unittest.TestCase):
         source = register.load()
         legacy = source["legacy_guide_bookmarks"]
         self.assertEqual(hashlib.sha256(json.dumps(legacy, sort_keys=True).encode()).hexdigest(),
-                         "76642b38fdb348107157b608ca1e2be5f7b17182c93c0a8d3fa6a13f7ce6492f")
+                         "084d7f48e8e12c19649bdd6370588aa92c28e0e30d1fafa052faa16bf750b112")
         source["walkthroughs"][0]["title"] = "Renamed reference question"
         directory = register.render(source)[register.OUTPUTS[1]]
         for row in source["walkthroughs"] + source["review_walkthroughs"]:

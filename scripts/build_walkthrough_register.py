@@ -11,7 +11,7 @@ import html
 import json
 from pathlib import Path, PurePosixPath
 import re
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path("registry/walkthrough-register.source.json")
@@ -25,6 +25,7 @@ OUTPUTS = (Path("registry/walkthrough-register.json"), Path("docs/walkthrough-re
 PUBLIC_HOSTS = {"github.com", "raw.githubusercontent.com", "chris-page-gov.github.io", "api.github.com"}
 SHA256 = re.compile(r"[0-9a-f]{64}")
 LEGISLATION_WALKTHROUGH_IDS = {"legislation-equality-act-commencement", "legislation-whole-law-equality-duty"}
+HMLR_FORM_DB_ID = "hmlr-v040-form-db"
 EXPECTED_REVIEW_WALKTHROUGH_IDS = {
     "ai-infrastructure-federated-rag", "ons-population-by-age", "ons-core-scope-freshness-conformance",
     "planning-design-code-policy-discovery",
@@ -36,6 +37,7 @@ EXPECTED_REVIEW_WALKTHROUGH_IDS = {
     "explorer-first-bundle-teaching", "explorer-profile-prov", "explorer-profile-vocabulary",
     "explorer-profile-missing-label", "explorer-profile-boundaries",
     "els-api-core03-complex-question",
+    HMLR_FORM_DB_ID,
     *LEGISLATION_WALKTHROUGH_IDS,
 }
 EXPECTED_GUIDE_SOURCE_CAPTURE_GAPS: set[str] = set()
@@ -131,7 +133,10 @@ def validate_page_capture(root: Path, row: dict, observation: dict, summary: dic
     if sha256(manifest_bytes) != manifest_sha:
         raise ValueError("current public HTTP capture manifest digest mismatch")
     manifest = json.loads(manifest_bytes)
-    if (manifest.get("schema") != "okf-hansard-targeted-public-http-capture.v1"
+    is_form_db = row["id"] == HMLR_FORM_DB_ID
+    capture_schema = ("okf-targeted-public-http-capture.v1" if is_form_db
+                      else "okf-hansard-targeted-public-http-capture.v1")
+    if (manifest.get("schema") != capture_schema
             or manifest.get("receipt_id") != summary.get("source_receipt_id")
             or manifest.get("receipt_id") != observation.get("receipt_id")):
         raise ValueError("current public HTTP capture identity differs from its observation")
@@ -148,21 +153,31 @@ def validate_page_capture(root: Path, row: dict, observation: dict, summary: dic
     guide_bytes = validate_capture_file(root, base, guide)
     if not question_matches_source(guide.get("path", ""), row.get("question", ""), guide_bytes):
         raise ValueError("current captured guide does not contain its recorded question")
-    if row.get("descriptor_url") not in declared_bundle_urls(guide_bytes):
+    guide_base = row.get("guide_url") if is_form_db else None
+    if row.get("descriptor_url") not in declared_bundle_urls(guide_bytes, guide_base):
         raise ValueError("current captured guide does not link its exact bundle descriptor")
 
     case_path = observation.get("case_json_path", "")
     case_sha = observation.get("case_json_sha256", "")
     case_asset = next((a for a in assets if a.get("walkthrough_id") == row["id"]
-                       and a.get("path", "").endswith("walkthrough.json")), None)
+                       and (a.get("path", "").endswith("walkthrough.json")
+                            or (is_form_db
+                                and a.get("path") == PurePosixPath(row.get("source_path", "")).name))), None)
     if (case_asset is None or not safe_relative(case_path)
             or (base / case_asset.get("capture_path", "")) != PurePosixPath(case_path)
             or case_asset.get("sha256") != case_sha):
         raise ValueError("current walkthrough case JSON is not bound to its retained public capture")
     case_bytes = validate_capture_file(root, base, case_asset)
     case = json.loads(case_bytes)
-    if (case.get("question") != row.get("question")
-            or case.get("descriptor_sha256") != observation.get("descriptor_sha256")):
+    if is_form_db:
+        if (case.get("question") != row.get("question")
+                or case.get("core_version") != row.get("okf_core_version")
+                or case.get("product_version") != row.get("producer_product_version")
+                or case_asset.get("sha256") != row.get("source_sha256")
+                or case.get("read_with", {}).get("reader") != PurePosixPath(row.get("descriptor_url", "")).name):
+            raise ValueError("current question packet differs from the registered Core version, product or Reader descriptor")
+    elif (case.get("question") != row.get("question")
+          or case.get("descriptor_sha256") != observation.get("descriptor_sha256")):
         raise ValueError("current case JSON question or descriptor digest differs from the register")
 
     descriptor_path = observation.get("descriptor_capture_path", "")
@@ -179,7 +194,8 @@ def validate_page_capture(root: Path, row: dict, observation: dict, summary: dic
     if sha256(descriptor_bytes) != row.get("version_evidence_sha256"):
         raise ValueError("current descriptor capture differs from its version evidence")
     descriptor = json.loads(descriptor_bytes)
-    validate_expected_identity(case.get("expected_identity"), descriptor)
+    if not is_form_db:
+        validate_expected_identity(case.get("expected_identity"), descriptor)
 
     edition = guide.get("edition")
     catalogue = manifest.get("catalogues", {}).get(edition, {})
@@ -192,10 +208,21 @@ def validate_page_capture(root: Path, row: dict, observation: dict, summary: dic
     catalogue_bytes = catalogue_file.read_bytes()
     if sha256(catalogue_bytes) != catalogue.get("sha256"):
         raise ValueError("current public checksum catalogue digest mismatch")
-    expected = json.loads(catalogue_bytes)
+    if is_form_db:
+        if catalogue.get("format") != "sha256sum":
+            raise ValueError("Form DB capture needs the exact release checksums")
+        expected = {}
+        for line in catalogue_bytes.decode("utf-8").splitlines():
+            if line.startswith("#") or not line.strip():
+                continue
+            digest, path = line.split("  ", 1)
+            expected[path] = {"sha256": digest}
+    else:
+        expected = json.loads(catalogue_bytes)
     for asset in (guide, case_asset, descriptor_asset):
         bound = expected.get(asset.get("path"), {})
-        if (bound.get("sha256") != asset.get("sha256") or bound.get("bytes") != asset.get("bytes")
+        if (bound.get("sha256") != asset.get("sha256")
+                or (not is_form_db and bound.get("bytes") != asset.get("bytes"))
                 or asset.get("served_checksum_match") is not True):
             raise ValueError("current public capture differs from the served checksum catalogue")
     if observation.get("checksum_catalogue_sha256") != catalogue.get("sha256"):
@@ -308,16 +335,91 @@ def question_matches_source(path: str, question: str, raw: bytes) -> bool:
     return any(expected in " ".join(candidate.split()) for candidate in candidates)
 
 
-def declared_bundle_urls(raw: bytes) -> set[str]:
+def declared_bundle_urls(raw: bytes, guide_url: str | None = None) -> set[str]:
     text = html.unescape(raw.decode("utf-8"))
     values: set[str] = set()
     for candidate in re.findall(r"https?://[^\s\"'<>]+", text):
         query = parse_qs(urlsplit(candidate).query)
         values.update(query.get("bundle", []))
+    if guide_url:
+        for candidate in re.findall(r"\bhref\s*=\s*[\"']([^\"']+)[\"']", text, flags=re.IGNORECASE):
+            resolved = urljoin(guide_url, candidate)
+            if urlsplit(resolved).scheme == "https":
+                values.add(resolved)
     return values
 
 
-def retain_els_evidence(root: Path, path: str, family: str, digest: str) -> bytes:
+def validate_citation_expectations(root: Path, row: dict, captured_bytes: bytes) -> None:
+    expected = row.get("citation_expectations")
+    if row["id"] != HMLR_FORM_DB_ID:
+        if expected is not None:
+            raise ValueError("Form DB citation expectations belong to the Form DB entry")
+        return
+    if not isinstance(expected, dict):
+        raise ValueError("Form DB entry needs exact packet citation expectations")
+    packet = json.loads(captured_bytes)
+    official_url = expected.get("official_source_url")
+    rights_url = expected.get("rights_document_url")
+    source_record = packet.get("source_record", {})
+    if (packet.get("schema") != "hmlr-core03-question-evidence.v1"
+            or packet.get("core_version") != row.get("okf_core_version")
+            or packet.get("product_version") != row.get("producer_product_version")
+            or packet.get("official_source", {}).get("url") != official_url
+            or source_record.get("path") != expected.get("source_record_path")
+            or source_record.get("sha256") != expected.get("source_record_sha256")):
+        raise ValueError("walkthrough packet source, version or record digest differs from its citation contract")
+    record_path = expected.get("source_record_evidence_path", "")
+    if (not safe_relative(record_path)
+            or not record_path.startswith("registry/walkthrough-register/evidence/walkthrough-source/")):
+        raise ValueError("walkthrough packet source record needs a retained regular-file capture")
+    record_file = root / record_path
+    if record_file.is_symlink() or not record_file.is_file():
+        raise ValueError("walkthrough packet source record capture must be a regular file")
+    record_bytes = record_file.read_bytes()
+    if (len(record_bytes) != source_record.get("bytes")
+            or sha256(record_bytes) != source_record.get("sha256")):
+        raise ValueError("walkthrough packet source record bytes differ from their cited digest")
+    required_ids = expected.get("rights_assertion_ids", [])
+    assertions = [item.get("assertion", {}) for item in packet.get("assertions", [])]
+    if (not required_ids or {item.get("@id") for item in assertions} != set(required_ids)):
+        raise ValueError("walkthrough packet rights assertion identities differ from its citation contract")
+    for assertion in assertions:
+        evidence_urls = {item.get("url") for item in assertion.get("evidence", [])}
+        authority_url = assertion.get("authority", {}).get("source")
+        if (assertion.get("rights", {}).get("source") != rights_url
+                or official_url not in evidence_urls | {authority_url}):
+            raise ValueError("walkthrough assertion lacks its exact official-source or rights-document citation")
+    if expected.get("rights_file_source_url") != urljoin(row["guide_url"], "data/rights.json"):
+        raise ValueError("walkthrough rights citation does not link the versioned rights file")
+    rights_path = expected.get("rights_file_evidence_path", "")
+    if (not safe_relative(rights_path)
+            or not rights_path.startswith("registry/walkthrough-register/evidence/walkthrough-source/")):
+        raise ValueError("walkthrough rights citation needs a retained versioned rights file")
+    rights_file = root / rights_path
+    if rights_file.is_symlink() or not rights_file.is_file():
+        raise ValueError("walkthrough rights evidence must be a regular file")
+    rights_bytes = rights_file.read_bytes()
+    if (len(rights_bytes) != expected.get("rights_file_bytes")
+            or sha256(rights_bytes) != expected.get("rights_file_sha256")):
+        raise ValueError("walkthrough rights file differs from its approved versioned digest")
+
+    receipt = json.loads(read_retained_evidence(
+        root, expected.get("rights_delivery_receipt_path", ""), "retained-receipts",
+        expected.get("rights_delivery_receipt_sha256", ""),
+    ))
+    observations = receipt.get("observations", {})
+    cited = observations.get(rights_url, {})
+    if (receipt.get("status") != "pass"
+            or receipt.get("candidate_commit") != row.get("current_source_commit")
+            or receipt.get("observed_at") != expected.get("rights_delivery_observed_at")
+            or cited != observations.get(expected.get("rights_file_source_url"))
+            or cited.get("status") != 200
+            or cited.get("bytes") != len(rights_bytes)
+            or cited.get("sha256") != sha256(rights_bytes)):
+        raise ValueError("Form DB rights citation lacks matching live delivery evidence")
+
+
+def read_retained_evidence(root: Path, path: str, family: str, digest: str) -> bytes:
     prefix = f"registry/walkthrough-register/evidence/{family}/"
     if not safe_relative(path) or not path.startswith(prefix):
         raise ValueError("unsafe ELS evidence path")
@@ -339,13 +441,13 @@ def validate_els_public_browser_binding(row: dict, root: Path, source: dict) -> 
     binding = row["public_browser_binding"]
     proof = row["retained_proof"]
     manifest_sha = binding["checksum_manifest_sha256"]
-    manifest = json.loads(retain_els_evidence(
+    manifest = json.loads(read_retained_evidence(
         root, binding["checksum_manifest_path"], "public-manifests", manifest_sha))
-    assets = json.loads(retain_els_evidence(
+    assets = json.loads(read_retained_evidence(
         root, binding["assets_summary_path"], "retained-receipts", binding["assets_summary_sha256"]))
-    summary = json.loads(retain_els_evidence(
+    summary = json.loads(read_retained_evidence(
         root, proof["receipt_summary_path"], "retained-receipts", proof["receipt_summary_sha256"]))
-    descriptor_raw = retain_els_evidence(
+    descriptor_raw = read_retained_evidence(
         root, row["version_evidence_path"], "bundle-descriptors", row["version_evidence_sha256"])
     descriptor = json.loads(descriptor_raw)
     if (row.get("descriptor_binding") != "els-public-asset-manifest"
@@ -398,7 +500,7 @@ def validate_els_public_browser_binding(row: dict, root: Path, source: dict) -> 
 
     guides = {}
     for prefix in ("guide", "guide_markdown"):
-        raw = retain_els_evidence(
+        raw = read_retained_evidence(
             root, row[f"{prefix}_evidence_path"], "walkthrough-guides", row[f"{prefix}_sha256"])
         path = row[f"{prefix}_source_path"]
         if (not path.startswith("bundle/") or git_blob_sha1(raw) != row[f"{prefix}_git_blob_sha1"]
@@ -616,6 +718,7 @@ def load(root: Path = ROOT) -> dict:
         if (sha256(captured_bytes) != row.get("source_sha256")
                 or source_blob_sha1 != row.get("source_git_blob_sha1")):
             raise ValueError("captured walkthrough source bytes do not match their SHA-256 and Git blob identity")
+        validate_citation_expectations(root, row, captured_bytes)
         if not question_matches_source(row["source_path"], row["question"], captured_bytes):
             raise ValueError("walkthrough question is not present in its captured authored source")
         guide_evidence_path = row.get("guide_evidence_path")
@@ -638,7 +741,9 @@ def load(root: Path = ROOT) -> dict:
                 raise ValueError("captured walkthrough guide bytes do not match their SHA-256 and Git blob identity")
             if not question_matches_source(row["guide_source_path"], row["question"], guide_bytes):
                 raise ValueError("walkthrough question does not match its captured guide HTML")
-            if row.get("descriptor_url") and row["descriptor_url"] not in declared_bundle_urls(guide_bytes):
+            guide_base = row.get("guide_url") if row["id"] == HMLR_FORM_DB_ID else None
+            if row.get("descriptor_url") and row["descriptor_url"] not in declared_bundle_urls(
+                    guide_bytes, guide_base):
                 if row.get("descriptor_binding") == "walkthrough-packet-descriptor-sha256":
                     pass
                 elif (row.get("id") == ELS_WALKTHROUGH_ID
@@ -705,6 +810,31 @@ def load(root: Path = ROOT) -> dict:
                     raise ValueError(f"walkthrough identity does not match its exact descriptor: {row['id']}")
             elif identity_field is not None or row.get("bundle_identity") is not None or row.get("descriptor_identity") is not None:
                 raise ValueError(f"walkthrough identity does not match its exact descriptor: {row['id']}")
+            retained_graph = row.get("retained_graph")
+            if row["id"] == HMLR_FORM_DB_ID and not isinstance(retained_graph, dict):
+                raise ValueError("Form DB entry needs the retained graph version evidence")
+            if retained_graph is not None:
+                manifest_path = retained_graph.get("checksum_manifest_path", "")
+                if (not safe_relative(manifest_path)
+                        or not manifest_path.startswith("registry/walkthrough-register/evidence/bundle-descriptors/")):
+                    raise ValueError("retained graph needs a safe captured release checksum manifest")
+                manifest_file = root / manifest_path
+                if manifest_file.is_symlink() or not manifest_file.is_file():
+                    raise ValueError("retained graph checksum manifest must be a regular file")
+                manifest_bytes = manifest_file.read_bytes()
+                if sha256(manifest_bytes) != retained_graph.get("checksum_manifest_sha256"):
+                    raise ValueError("retained graph checksum manifest digest mismatch")
+                manifest_text = manifest_bytes.decode("utf-8")
+                expected_line = (f"{retained_graph.get('sha256')}  "
+                                 f"{PurePosixPath(retained_graph.get('url', '')).name}")
+                if (retained_graph.get("okf_core_version") != "0.2"
+                        or bundle_descriptor.get("okf_version") != "0.3"
+                        or retained_graph.get("source_path", "").split("/")[-1]
+                        != PurePosixPath(retained_graph.get("url", "")).name
+                        or retained_graph.get("url") != urljoin(
+                            row["guide_url"], bundle_descriptor.get("semantic_descriptor", ""))
+                        or expected_line not in manifest_text.splitlines()):
+                    raise ValueError("retained graph version or exact release checksum differs from the Core 0.3 source")
             if row.get("descriptor_binding") == "walkthrough-packet-descriptor-sha256":
                 packet = json.loads(captured_bytes)
                 packet_descriptor = packet.get("descriptor")
@@ -1149,10 +1279,35 @@ def render(source: dict) -> dict[Path, str]:
             descriptor_note = ""
         guide_status = w["guide_status"].removesuffix("; current page not rechecked")
         proof_label = "Public proof" if public_browser_binding or w["id"] in LEGISLATION_WALKTHROUGH_IDS else "Earlier evidence"
+        citation_notes = []
+        citations = w.get("citation_expectations")
+        if citations:
+            rights_date = datetime.fromisoformat(citations["rights_delivery_observed_at"]).strftime("%-d %B %Y")
+            citation_notes.append(
+                f"Official source cited by the packet: [{citations['official_source_url']}]"
+                f"({citations['official_source_url']})."
+            )
+            citation_notes.append(
+                f"The packet cites [{citations['rights_document_url']}]({citations['rights_document_url']}). "
+                f"The exact versioned rights file is [{citations['rights_file_source_url']}]"
+                f"({citations['rights_file_source_url']}) with SHA-256 "
+                f"`{citations['rights_file_sha256']}`. The cited route returned the same "
+                f"bytes on {rights_date}. Check the "
+                "publisher’s current terms before reuse."
+            )
+        retained_graph = w.get("retained_graph")
+        if retained_graph:
+            citation_notes.append(
+                f"The captured source packet declares Core `{core}`. The retained YAML-LD graph "
+                f"([exact release file]({retained_graph['url']}), SHA-256 "
+                f"`{retained_graph['sha256']}`) declares Core `{retained_graph['okf_core_version']}`. "
+                "These version observations describe separate artefacts."
+            )
         lines.append(guide_link(w, source["legacy_guide_bookmarks"]))
         producer_docs[w["repository"]].extend([f'<a name="guide-{w["id"]}"></a>', "", f"## {title}", "", q, "",
                       f"**Version:** {core}; declared bundle version/edition {product}; shared Reader {w.get('reader_version') or 'not recorded'}.{descriptor_note}", "",
                       f"[Guide]({w['guide_url']}) · [Question and evidence source]({w['source_url']})", "",
+                      *([*citation_notes, ""] if citation_notes else []),
                       f"{proof_label}: {proof['status']} ({proof_date}); {guide_status}", "",
                       current_status + prior_page_status + browser_status, ""])
     for heading in ("Current public descriptor observations", "Later producer-owned public asset observations",

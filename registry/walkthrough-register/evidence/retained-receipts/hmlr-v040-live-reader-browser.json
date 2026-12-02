@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "browser": "151.0.7922.34",
+  "descriptor": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-explorer.json",
+  "descriptor_sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002",
+  "results": [
+    {
+      "width": 1440,
+      "view": [
+        1440,
+        1440
+      ],
+      "assertion": "https://chris-page-gov.github.io/okf-LandRegistry/id/assertion/190e92ec230bc29cb6fab05c",
+      "label": "GOV.UK and HM Land Registry page metadata",
+      "screenshot": "live-cutover-rights-1440.png",
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "view": [
+        390,
+        390
+      ],
+      "assertion": "https://chris-page-gov.github.io/okf-LandRegistry/id/assertion/190e92ec230bc29cb6fab05c",
+      "label": "GOV.UK and HM Land Registry page metadata",
+      "screenshot": "live-cutover-rights-390.png",
+      "status": "pass"
+    }
+  ]
+}

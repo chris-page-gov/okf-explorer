@@ -1,6 +1,6 @@
 # Public OKF walkthrough register
 
-30 questions across 29 reviewed producer or profile entries and 1 Explorer reference walkthrough. The inventory records 76 public roots and 106 revision observations on 23 and 25 November 2026.
+31 questions across 30 reviewed producer or profile entries and 1 Explorer reference walkthrough. The inventory records 76 public roots and 106 revision observations on 23 and 25 November 2026.
 
 Shared Reader 0.9.2. Each detail page gives the recorded core version, bundle edition, question source and dated evidence. A captured descriptor establishes the bytes observed on its date. It cannot establish release, conformance or legal acceptance.
 
@@ -44,6 +44,7 @@ Each entry keeps one logical question. Mobile and desktop views are checks of th
 - <a name="explore-local-statistics-api-geography-and-date-filters"></a>[Explore Local Statistics API: geography and date filters](walkthrough-register/chris-page-gov/okf-els-api.md#guide-els-api-core03-complex-question)
 - <a name="legislation-an-equality-act-commencement-effect"></a>[Legislation: an Equality Act commencement effect](walkthrough-register/chris-page-gov/okf-uk-legislation.md#guide-legislation-equality-act-commencement)
 - <a name="whole-law-source-families-for-an-equality-duty"></a>[Whole-Law: source families for an equality duty](walkthrough-register/chris-page-gov/okf-uk-legislation.md#guide-legislation-whole-law-equality-duty)
+- <a name="hm-land-registry-find-form-db-and-verify-its-catalogue-entry"></a>[HM Land Registry: find Form DB and verify its catalogue entry](walkthrough-register/chris-page-gov/okf-LandRegistry.md#guide-hmlr-v040-form-db)
 
 ## Current public descriptor observations
 

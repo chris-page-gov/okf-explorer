@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-12-02T21:46:20.322914+00:00",
+  "publication_run": 46977593385,
+  "deployment_id": 8239285588,
+  "publication_commit": "79bb23266083ae13f1d0dfae1bd6939de3ea7daa",
+  "candidate_commit": "fe84a62d27fca6d57d3e1441e570b64ddf684ab5",
+  "release_root": "1c9b21e34f5da5f15e45df69ddf47034906434066e4b0f8b4273b31c30fa7f63",
+  "status": "pass",
+  "observations": {
+    "https://chris-page-gov.github.io/okf-LandRegistry/data/rights.json": {
+      "status": 200,
+      "bytes": 822344,
+      "sha256": "bcee61763a7f56178ec7e5693d721e9b35c0ff2ff3662773ea716eae8476b52e"
+    },
+    "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/data/rights.json": {
+      "status": 200,
+      "bytes": 822344,
+      "sha256": "bcee61763a7f56178ec7e5693d721e9b35c0ff2ff3662773ea716eae8476b52e"
+    },
+    "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/ai-context.json": {
+      "status": 200,
+      "bytes": 13797,
+      "sha256": "234525e6aadc1e367dd33f2d5a0f6a58420f906086a1420a68c6a59ec12da8fc"
+    },
+    "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/CHECKSUMS.sha256": {
+      "status": 200,
+      "bytes": 94342,
+      "sha256": "bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890"
+    },
+    "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-explorer.json": {
+      "status": 200,
+      "bytes": 9887,
+      "sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002"
+    }
+  }
+}

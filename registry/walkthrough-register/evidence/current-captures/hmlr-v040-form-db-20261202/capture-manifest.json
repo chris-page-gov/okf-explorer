@@ -1,0 +1,54 @@
+{
+  "schema": "okf-targeted-public-http-capture.v1",
+  "receipt_id": "hmlr-v040-form-db-20261202",
+  "observed_at": "2026-12-02T21:38:04.370430+00:00",
+  "method": "anonymous HTTPS GET; identity-encoded response bytes retained and checked against the served release checksum catalogue",
+  "assets": [
+    {
+      "path": "index.html",
+      "url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/",
+      "capture_path": "guide/index.html",
+      "status": 200,
+      "final_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/",
+      "content_encoding": "identity",
+      "bytes": 1888,
+      "sha256": "472ae5e20fc9e3a798bb0eefe9dd1c1f9a51afbd9abf002c20e674bd6d53a54f",
+      "walkthrough_id": "hmlr-v040-form-db",
+      "edition": "v0.4.0",
+      "served_checksum_match": true
+    },
+    {
+      "path": "ai-context.json",
+      "url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/ai-context.json",
+      "capture_path": "packet/ai-context.json",
+      "status": 200,
+      "final_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/ai-context.json",
+      "content_encoding": "identity",
+      "bytes": 13797,
+      "sha256": "234525e6aadc1e367dd33f2d5a0f6a58420f906086a1420a68c6a59ec12da8fc",
+      "walkthrough_id": "hmlr-v040-form-db",
+      "edition": "v0.4.0",
+      "served_checksum_match": true
+    },
+    {
+      "path": "okf-explorer.json",
+      "url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-explorer.json",
+      "capture_path": "descriptor/okf-explorer.json",
+      "status": 200,
+      "final_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-explorer.json",
+      "content_encoding": "identity",
+      "bytes": 9887,
+      "sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002",
+      "walkthrough_id": "hmlr-v040-form-db",
+      "edition": "v0.4.0",
+      "served_checksum_match": true
+    }
+  ],
+  "catalogues": {
+    "v0.4.0": {
+      "path": "CHECKSUMS.sha256",
+      "sha256": "bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890",
+      "format": "sha256sum"
+    }
+  }
+}
