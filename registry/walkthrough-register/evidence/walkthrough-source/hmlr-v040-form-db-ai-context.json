@@ -1,0 +1,250 @@
+{
+  "assertions": [
+    {
+      "assertion": {
+        "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/assertion/190e92ec230bc29cb6fab05c",
+        "@type": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+          "https://chris-page-gov.github.io/okf-explorer/ns#RelationshipAssertion"
+        ],
+        "assertion_plane": "core",
+        "assertion_scope": "real-world",
+        "assertion_status": "normalized",
+        "authority": {
+          "class": "derived",
+          "label": "Deterministically normalised from the governed frozen input and explicit projection rule",
+          "source": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db"
+        },
+        "derivation": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-relationship-projection-b94fbf0180909ba1-v1",
+        "derivation_activity": "https://chris-page-gov.github.io/okf-LandRegistry/id/activity/relationship-derivation-b4e3e3cd763143c7c37d5e60",
+        "evidence": [
+          {
+            "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence/317ce78f1c563c62fb1a197693aa8b7e",
+            "@type": [
+              "http://www.w3.org/ns/prov#Entity",
+              "https://chris-page-gov.github.io/okf-explorer/ns#EvidenceBinding"
+            ],
+            "locator": "results[1131]",
+            "normalization": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-relationship-projection-b94fbf0180909ba1-v1",
+            "okf:bindingRole": "rights-record-source",
+            "okf:evidenceResource": {
+              "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence-resource/ae0466d7e06133af165365768e345afa"
+            },
+            "resource": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db",
+            "retrieved_at": "2026-07-29T09:19:15Z",
+            "source_artifact": "source/snapshots/2026-07-29T091915Z/govuk-search.json",
+            "source_field": "results[1131]",
+            "source_locator": "hmlr-819169ebe6ef8afbf75b7093",
+            "source_sha256": "611c2b03c27ef572e218e7f9286bfa97e77b10c6a07eeb5c720530f3de2a28a2",
+            "source_value_hash_canonicalization": "sorted-key compact UTF-8 JSON with trailing newline",
+            "source_value_sha256": "ca01d5e75a5957f933cd23c7b7efa9b38b19a03b89e8a6379f8e5c0c7a3ba57d",
+            "type": "governed-record-rights-selection",
+            "url": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db"
+          },
+          {
+            "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence/7093267351d84da5691bb9b15c61caf7",
+            "@type": [
+              "http://www.w3.org/ns/prov#Entity",
+              "https://chris-page-gov.github.io/okf-explorer/ns#EvidenceBinding"
+            ],
+            "locator": "source_families[0]",
+            "normalization": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-relationship-projection-b94fbf0180909ba1-v1",
+            "okf:bindingRole": "rights-family-policy",
+            "okf:evidenceResource": {
+              "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence-resource/2f00517520f70da0dde7165ff194427b"
+            },
+            "resource": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db",
+            "retrieved_at": "2026-08-11T06:33:47Z",
+            "source_artifact": "source/source-register.json",
+            "source_field": "source_families[0]",
+            "source_sha256": "44420b97eb3f4cb85e5749f88b48cf99257798b0ac2f99488c678979ea6b6774",
+            "source_value_hash_canonicalization": "sorted-key compact UTF-8 JSON with trailing newline",
+            "source_value_sha256": "6953b4fe10c04df4d8fa659a8adf7d24dbad746e07f1452fe4e2765c51197527",
+            "type": "governed-source-family-rights-policy",
+            "url": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db"
+          },
+          {
+            "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence/610158528fdef5aaf94b3322af29dfea",
+            "@type": [
+              "http://www.w3.org/ns/prov#Entity",
+              "https://chris-page-gov.github.io/okf-explorer/ns#EvidenceBinding"
+            ],
+            "locator": "assessments[0]",
+            "normalization": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-relationship-projection-b94fbf0180909ba1-v1",
+            "okf:bindingRole": "rights-assessment",
+            "okf:evidenceResource": {
+              "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence-resource/e00903311e68dfcd620bd4a7fa6ab8f6"
+            },
+            "resource": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db",
+            "retrieved_at": "2026-08-10T00:00:00Z",
+            "source_artifact": "governance/rights-review.json",
+            "source_field": "assessments[0]",
+            "source_sha256": "b47da036da6b1376975b8542749f06df86a61d34237ab244e8dc61819be907f6",
+            "source_value_hash_canonicalization": "sorted-key compact UTF-8 JSON with trailing newline",
+            "source_value_sha256": "09ee50d97fb1644e0866a16e5c53dc45a0855021fc311f8d27f876570e5abbf1",
+            "type": "governed-rights-assessment",
+            "url": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db"
+          }
+        ],
+        "inverse_label": "governs rights for",
+        "kind": "has rights statement",
+        "label": "has rights statement",
+        "observed_at": "2026-07-29T09:19:15Z",
+        "predicate": {
+          "@id": "http://purl.org/dc/terms/rights"
+        },
+        "rdf:object": {
+          "@id": "https://chris-page-gov.github.io/okf-LandRegistry/rights/RIGHT-GOVUK"
+        },
+        "rdf:predicate": {
+          "@id": "http://purl.org/dc/terms/rights"
+        },
+        "rdf:subject": {
+          "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/entity/hmlr-819169ebe6ef8afbf75b7093"
+        },
+        "review_status": "implementation-authorised-pending-release-review",
+        "rights": {
+          "assertion": "Project-authored normalised metadata assertion; source metadata retains its recorded rights and exceptions.",
+          "source": "https://chris-page-gov.github.io/okf-LandRegistry/data/rights.json"
+        },
+        "rule": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-relationship-projection-b94fbf0180909ba1-v1",
+        "source": {
+          "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/entity/hmlr-819169ebe6ef8afbf75b7093"
+        },
+        "source_route": "dataset/record-d40ae47538ebfbf57eff5917",
+        "target": {
+          "@id": "https://chris-page-gov.github.io/okf-LandRegistry/rights/RIGHT-GOVUK"
+        },
+        "target_route": "rights/rights-76093b40870d2f36982d4ca5"
+      },
+      "shard": {
+        "assertions": 1087,
+        "bytes": 4192768,
+        "path": "proof/assertions-002.json",
+        "sha256": "024a8e6a5caeb743776378539b8c8e2d12b9704541806f887bd0cbfe68b7c25d"
+      }
+    },
+    {
+      "assertion": {
+        "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/assertion/1d5d8308685b17f062907140",
+        "@type": [
+          "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+          "https://chris-page-gov.github.io/okf-explorer/ns#RelationshipAssertion"
+        ],
+        "assertion_plane": "core",
+        "assertion_scope": "real-world",
+        "assertion_status": "normalized",
+        "authority": {
+          "class": "derived",
+          "label": "Deterministically normalised from frozen source metadata and the governed publisher registry",
+          "source": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db"
+        },
+        "derivation": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-publisher-registry-v1",
+        "derivation_activity": "https://chris-page-gov.github.io/okf-LandRegistry/id/activity/relationship-derivation-2c07f610a2dab3cf1db8ce74",
+        "evidence": [
+          {
+            "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence/0810c600635dd4121e2247d6026d070f",
+            "@type": [
+              "http://www.w3.org/ns/prov#Entity",
+              "https://chris-page-gov.github.io/okf-explorer/ns#EvidenceBinding"
+            ],
+            "locator": "results[1131].organisations[0]",
+            "normalization": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-publisher-registry-v1",
+            "okf:bindingRole": "publisher-source",
+            "okf:evidenceResource": {
+              "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence-resource/47250c56c4e27c9e79dd18a22ecac615"
+            },
+            "resource": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db",
+            "retrieved_at": "2026-07-29T09:19:15Z",
+            "source_artifact": "source/snapshots/2026-07-29T091915Z/govuk-search.json",
+            "source_field": "results[1131].organisations[0]",
+            "source_locator": "hmlr-819169ebe6ef8afbf75b7093",
+            "source_sha256": "611c2b03c27ef572e218e7f9286bfa97e77b10c6a07eeb5c720530f3de2a28a2",
+            "source_value_hash_canonicalization": "sorted-key compact UTF-8 JSON with trailing newline",
+            "source_value_sha256": "a41fc34bcb0ec8406cf62a6e5494f4af5b5d0ac397957a72579b4b03d3e6a88d",
+            "type": "frozen-source-metadata",
+            "url": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db"
+          },
+          {
+            "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence/8606d17584393ff35f345bea1e89be83",
+            "@type": [
+              "http://www.w3.org/ns/prov#Entity",
+              "https://chris-page-gov.github.io/okf-explorer/ns#EvidenceBinding"
+            ],
+            "locator": "publishers[13]",
+            "normalization": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-publisher-registry-v1",
+            "okf:bindingRole": "publisher-registry",
+            "okf:evidenceResource": {
+              "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/evidence-resource/2d5f61e3d3e382233daa7528aa646c05"
+            },
+            "resource": "https://www.gov.uk/government/organisations/land-registry",
+            "retrieved_at": "2026-08-11T06:33:47Z",
+            "source_artifact": "source/publisher-registry.json",
+            "source_field": "publishers[13]",
+            "source_sha256": "06eeb534e356b3001df05d970663315b1b741712b78d5e0e9b6e77080e3b78e9",
+            "source_value_hash_canonicalization": "sorted-key compact UTF-8 JSON with trailing newline",
+            "source_value_sha256": "62b77ee84884144e3b04a591a7807f366284a7d85b5af5ea54a3ba6de6bf4798",
+            "type": "governed-identity-registry",
+            "url": "https://www.gov.uk/government/organisations/land-registry"
+          }
+        ],
+        "inverse_label": "publishes",
+        "kind": "is published by",
+        "label": "is published by",
+        "observed_at": "2026-07-29T09:19:15Z",
+        "predicate": {
+          "@id": "http://purl.org/dc/terms/publisher"
+        },
+        "rdf:object": {
+          "@id": "https://www.gov.uk/government/organisations/land-registry"
+        },
+        "rdf:predicate": {
+          "@id": "http://purl.org/dc/terms/publisher"
+        },
+        "rdf:subject": {
+          "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/entity/hmlr-819169ebe6ef8afbf75b7093"
+        },
+        "review_status": "implementation-authorised-pending-release-review",
+        "rights": {
+          "assertion": "Project-authored normalised metadata assertion; the frozen source metadata retains its recorded rights and exceptions.",
+          "source": "https://chris-page-gov.github.io/okf-LandRegistry/data/rights.json"
+        },
+        "rule": "https://chris-page-gov.github.io/okf-LandRegistry/id/rule/governed-publisher-registry-v1",
+        "source": {
+          "@id": "https://chris-page-gov.github.io/okf-LandRegistry/id/entity/hmlr-819169ebe6ef8afbf75b7093"
+        },
+        "source_route": "dataset/record-d40ae47538ebfbf57eff5917",
+        "target": {
+          "@id": "https://www.gov.uk/government/organisations/land-registry"
+        },
+        "target_route": "publisher/publisher-5f7670365c7dc347f281bbef"
+      },
+      "shard": {
+        "assertions": 1087,
+        "bytes": 4192768,
+        "path": "proof/assertions-002.json",
+        "sha256": "024a8e6a5caeb743776378539b8c8e2d12b9704541806f887bd0cbfe68b7c25d"
+      }
+    }
+  ],
+  "core_version": "0.3",
+  "official_source": {
+    "title": "Exact line of boundary: registration (DB)",
+    "url": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db"
+  },
+  "product_version": "0.4.0",
+  "question": "Where can I find HM Land Registry’s Form DB and verify its catalogue entry?",
+  "read_with": {
+    "graph_manifest": "graph-manifest.json",
+    "reader": "okf-explorer.json",
+    "source_manifest": "source/manifest.json"
+  },
+  "reader_route": "dataset/record-d40ae47538ebfbf57eff5917",
+  "schema": "hmlr-core03-question-evidence.v1",
+  "scope": "Independent, metadata-only review candidate using a frozen snapshot. Use the source links to check current arrangements. This candidate does not establish ownership, priority or an exact legal boundary.",
+  "source_record": {
+    "bytes": 1041801,
+    "path": "data/explorer/datasets-001.json",
+    "sha256": "b591dbd4ecfbf551934592c74e3839ee0452c3a4323176b05c07e09fda997f78"
+  }
+}

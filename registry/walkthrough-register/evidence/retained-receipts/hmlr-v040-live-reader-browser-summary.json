@@ -1,0 +1,17 @@
+{
+  "schema": "okf-walkthrough-retained-receipt-summary.v1",
+  "source_receipt_id": "hmlr-v040-live-reader-browser.json",
+  "source_receipt_sha256": "1a384b2f6ba63d783a215cbf563366bb8f88f4497c7b4909dfeeef05b89ff2c2",
+  "status": "passed",
+  "date": "2026-11-29T09:01:27.992102+00:00",
+  "producer_product_version": "0.4.0",
+  "source_commit": "fe84a62d27fca6d57d3e1441e570b64ddf684ab5",
+  "walkthrough_id": "hmlr-v040-form-db",
+  "scope": "Live Reader Form DB evidence journey at 1,440 and 390 CSS pixels; not native phone acceptance.",
+  "descriptor_sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002",
+  "bundle_identity": "urn:okf:hmlr:core-0.3:product:0.4.0",
+  "browser_widths": [
+    390,
+    1440
+  ]
+}

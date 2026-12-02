@@ -1,6 +1,6 @@
 {
   "schema": "okf-public-walkthrough-register.v1",
-  "modified": "2026-11-28",
+  "modified": "2026-12-02",
   "locale": "en-GB",
   "scope": {
     "basis": "Union of two dated root inventories filtered to PUBLIC rows before sanitisation. This denominator is the recorded public scope, not a claim of fresh owner discovery or total national coverage.",
@@ -25,8 +25,8 @@
     "alias_relationship_count": 3,
     "current_public_repository_count": 24,
     "current_visibility_observed_at": "2026-11-25T09:18:14.578548+00:00",
-    "public_walkthrough_count": 30,
-    "review_walkthrough_count": 29,
+    "public_walkthrough_count": 31,
+    "review_walkthrough_count": 30,
     "reference_walkthrough_count": 1
   },
   "shared_reader_release": {
@@ -843,7 +843,7 @@
       "repository": "chris-page-gov/okf-LandRegistry",
       "root_id": "183e8085a1ba09ffa0b1",
       "root_path": ".",
-      "walkthrough_status": "pending exact public question, evidence packet and guide digest review"
+      "walkthrough_status": "formal Form DB walkthrough recorded for product 0.4.0; historical Core 0.2 and fixture roots remain separate"
     },
     {
       "dispositions": [
@@ -5609,6 +5609,104 @@
           "status": "field-only historical observation"
         }
       ]
+    },
+    {
+      "id": "hmlr-v040-form-db",
+      "repository": "chris-page-gov/okf-LandRegistry",
+      "root_path": ".",
+      "root_id": "183e8085a1ba09ffa0b1",
+      "title": "HM Land Registry: find Form DB and verify its catalogue entry",
+      "question": "Where can I find HM Land Registry’s Form DB and verify its catalogue entry?",
+      "guide_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/",
+      "guide_status": "The 2 December anonymous HTTPS capture matched the exact v0.4.0 source and served checksum catalogue. The exact Reader Form DB evidence journey passed at 1,440 and 390 pixels on 29 November; native phone acceptance remains untested.",
+      "current_page_checked": true,
+      "source_url_checked": false,
+      "okf_core_version": "0.3",
+      "producer_product_version": "0.4.0",
+      "reader_version": "0.9.2",
+      "current_source_commit": "fe84a62d27fca6d57d3e1441e570b64ddf684ab5",
+      "source_observed_on": "2026-12-02",
+      "source_path": "release/v0.4.0/bundle/ai-context.json",
+      "source_evidence_path": "registry/walkthrough-register/evidence/walkthrough-source/hmlr-v040-form-db-ai-context.json",
+      "source_sha256": "234525e6aadc1e367dd33f2d5a0f6a58420f906086a1420a68c6a59ec12da8fc",
+      "source_git_blob_sha1": "37a7343a3ef4387a4a5f6e6cfb2fbbadba72bdef",
+      "source_url": "https://github.com/chris-page-gov/okf-LandRegistry/blob/fe84a62d27fca6d57d3e1441e570b64ddf684ab5/release/v0.4.0/bundle/ai-context.json",
+      "source_revision_note": "Exact v0.4.0 question packet captured from live Pages and matched the pinned GitHub commit. Its Core 0.3 source assertion remains distinct from the retained Core 0.2 YAML-LD graph.",
+      "retained_proof": {
+        "id": "hmlr-v040-live-reader-browser.json",
+        "status": "passed",
+        "observed_at": "2026-11-29T09:01:27.992102+00:00",
+        "sha256": "1a384b2f6ba63d783a215cbf563366bb8f88f4497c7b4909dfeeef05b89ff2c2",
+        "producer_product_version": "0.4.0",
+        "source_commit": "fe84a62d27fca6d57d3e1441e570b64ddf684ab5",
+        "walkthrough_id": "hmlr-v040-form-db",
+        "receipt_summary_path": "registry/walkthrough-register/evidence/retained-receipts/hmlr-v040-live-reader-browser-summary.json",
+        "receipt_summary_sha256": "532c38ca50c8863016fb64229790b8170d0a4acab2b20299044dda0523956b0c"
+      },
+      "guide_source_path": "release/v0.4.0/bundle/index.html",
+      "guide_evidence_path": "registry/walkthrough-register/evidence/walkthrough-guides/hmlr-v040-form-db-index.html",
+      "guide_sha256": "472ae5e20fc9e3a798bb0eefe9dd1c1f9a51afbd9abf002c20e674bd6d53a54f",
+      "guide_git_blob_sha1": "7ad3bcda6027076c65607840fd319b51ae5c1999",
+      "version_scope": "bundle",
+      "version_observation_note": "The v0.4.0 descriptor declares Core 0.3 and a distinct product version. The retained YAML-LD graph remains Core 0.2.",
+      "version_evidence_path": "registry/walkthrough-register/evidence/bundle-descriptors/hmlr-v040-okf-explorer.json",
+      "version_evidence_sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002",
+      "descriptor_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-explorer.json",
+      "descriptor_observed_at": "2026-11-29T09:01:27.992102+00:00",
+      "descriptor_http_status": 200,
+      "descriptor_bytes": 9887,
+      "descriptor_schema": "okf-explorer-large-corpus.v1",
+      "descriptor_identity_field": "@id",
+      "descriptor_identity": "urn:okf:hmlr:core-0.3:product:0.4.0",
+      "bundle_identity": "urn:okf:hmlr:core-0.3:product:0.4.0",
+      "descriptor_binding": "release-checksum-and-packet-citation",
+      "citation_expectations": {
+        "official_source_url": "https://www.gov.uk/government/publications/exact-line-of-boundary-registration-db",
+        "source_record_path": "data/explorer/datasets-001.json",
+        "source_record_sha256": "b591dbd4ecfbf551934592c74e3839ee0452c3a4323176b05c07e09fda997f78",
+        "rights_document_url": "https://chris-page-gov.github.io/okf-LandRegistry/data/rights.json",
+        "rights_assertion_ids": [
+          "https://chris-page-gov.github.io/okf-LandRegistry/id/assertion/190e92ec230bc29cb6fab05c",
+          "https://chris-page-gov.github.io/okf-LandRegistry/id/assertion/1d5d8308685b17f062907140"
+        ],
+        "source_record_evidence_path": "registry/walkthrough-register/evidence/walkthrough-source/hmlr-v040-form-db-source-record.json",
+        "rights_file_evidence_path": "registry/walkthrough-register/evidence/walkthrough-source/hmlr-v040-rights.json",
+        "rights_file_source_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/data/rights.json",
+        "rights_file_bytes": 822344,
+        "rights_file_sha256": "bcee61763a7f56178ec7e5693d721e9b35c0ff2ff3662773ea716eae8476b52e",
+        "rights_delivery_receipt_path": "registry/walkthrough-register/evidence/retained-receipts/hmlr-v040-rights-delivery-20261202.json",
+        "rights_delivery_receipt_sha256": "d00bbbbe213a03a219c8e7d99a81a6ca79b663f4b9582684d28ad65cbe9c55c3",
+        "rights_delivery_observed_at": "2026-12-02T21:46:20.322914+00:00"
+      },
+      "retained_graph": {
+        "url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-bundle.yamlld",
+        "source_path": "release/v0.4.0/bundle/okf-bundle.yamlld",
+        "okf_core_version": "0.2",
+        "bytes": 103514112,
+        "sha256": "c7e31331f235430cfa80d9928fab71a398bc7d629bb06b42b5b589c3cf7783be",
+        "checksum_manifest_path": "registry/walkthrough-register/evidence/bundle-descriptors/hmlr-v040-checksums.sha256",
+        "checksum_manifest_sha256": "bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890",
+        "verification": "Full live YAML-LD response SHA-256 matched this exact release checksum entry; its top-level okf_version field is 0.2."
+      },
+      "current_page_observation": {
+        "http_status": 200,
+        "observed_at": "2026-12-02T21:38:04.370430+00:00",
+        "receipt_id": "hmlr-v040-form-db-20261202",
+        "receipt_sha256": "8c3bc4b38767c014d481ff0b1cea0ec077dd5df21d8f71da35629b3371f85d74",
+        "response_sha256": "472ae5e20fc9e3a798bb0eefe9dd1c1f9a51afbd9abf002c20e674bd6d53a54f",
+        "result": "Anonymous HTTPS 200; exact guide, Core 0.3 question packet and descriptor matched the served v0.4.0 checksum catalogue. This is HTTP evidence only; the dated desktop and responsive browser receipt remains separate.",
+        "evidence_path": "registry/walkthrough-register/evidence/current-observations/hmlr-v040-form-db-20261202.json",
+        "evidence_sha256": "532ac17a87d97aaea997da3703f78d7e42b61bc62f6de2a542195b4ba0a8f3db",
+        "case_id": "hmlr-v040-form-db",
+        "capture_manifest_path": "registry/walkthrough-register/evidence/current-captures/hmlr-v040-form-db-20261202/capture-manifest.json",
+        "capture_manifest_sha256": "8c3bc4b38767c014d481ff0b1cea0ec077dd5df21d8f71da35629b3371f85d74",
+        "case_json_path": "registry/walkthrough-register/evidence/current-captures/hmlr-v040-form-db-20261202/packet/ai-context.json",
+        "case_json_sha256": "234525e6aadc1e367dd33f2d5a0f6a58420f906086a1420a68c6a59ec12da8fc",
+        "descriptor_capture_path": "registry/walkthrough-register/evidence/current-captures/hmlr-v040-form-db-20261202/descriptor/okf-explorer.json",
+        "descriptor_sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002",
+        "checksum_catalogue_sha256": "bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890"
+      },
+      "historical_root_core_version_fields": []
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "schema": "okf-walkthrough-current-observation-summary.v1",
+  "source_receipt_id": "hmlr-v040-form-db-20261202",
+  "source_receipt_sha256": "8c3bc4b38767c014d481ff0b1cea0ec077dd5df21d8f71da35629b3371f85d74",
+  "status": "passed",
+  "observed_at": "2026-12-02T21:38:04.370430+00:00",
+  "capture_manifest_path": "registry/walkthrough-register/evidence/current-captures/hmlr-v040-form-db-20261202/capture-manifest.json",
+  "capture_manifest_sha256": "8c3bc4b38767c014d481ff0b1cea0ec077dd5df21d8f71da35629b3371f85d74",
+  "cases": [
+    {
+      "id": "hmlr-v040-form-db",
+      "http_status": 200,
+      "response_sha256": "472ae5e20fc9e3a798bb0eefe9dd1c1f9a51afbd9abf002c20e674bd6d53a54f",
+      "case_json_path": "registry/walkthrough-register/evidence/current-captures/hmlr-v040-form-db-20261202/packet/ai-context.json",
+      "case_json_sha256": "234525e6aadc1e367dd33f2d5a0f6a58420f906086a1420a68c6a59ec12da8fc",
+      "descriptor_url": "https://chris-page-gov.github.io/okf-LandRegistry/releases/v0.4.0/okf-explorer.json",
+      "descriptor_path": "registry/walkthrough-register/evidence/current-captures/hmlr-v040-form-db-20261202/descriptor/okf-explorer.json",
+      "descriptor_sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002",
+      "served_checksum_catalogue_sha256": "bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890"
+    }
+  ]
+}

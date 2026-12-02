@@ -4,6 +4,8 @@
 
 - Add a practical Explorer graph guide covering relationship inspection,
   filters and stacks, with direct links to the Hansard contribution and search graphs.
+- Add the exact live Land Registry 0.4.0 Form DB guide and question packet to the
+  walkthrough register, with separate Core 0.3 source and Core 0.2 graph evidence.
 
 ## Recent changes
 
