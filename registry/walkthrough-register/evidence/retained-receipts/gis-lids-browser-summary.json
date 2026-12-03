@@ -1,0 +1,24 @@
+{
+  "schema": "okf-walkthrough-retained-receipt-summary.v1",
+  "source_receipt_id": "gis-lids-live-browser.json",
+  "source_receipt_sha256": "92d9fe20ad1629f9ab20f6f2525db23a44180c2135db330118ed1c4663c930f8",
+  "status": "passed",
+  "date": "2026-12-03T02:55:11.316669+00:00",
+  "walkthrough_id": "gis-lids-identifier-links",
+  "source_commit": "60c7d0e30c5d3837bc2fe8903212306c265f0aa6",
+  "producer_revision": "2faa2962906c16883aaca824e8503872c6c9d821",
+  "guide_url": "https://chris-page-gov.github.io/okf-explorer/docs/walkthroughs/gis-lids-identifier-links.html",
+  "guide_sha256": "f5ce41b3d3239edff91e05522b9d987b49512eeaf3ef0e9d16ce092e92c46ae2",
+  "descriptor_sha256": "cf4922eed417b7c890d5cc667283d6b98b8a8cf79c627da7afed6fe4315068ae",
+  "source_record_sha256": "7651f22ac11238b425c273e33b1cb45514486c8a479f3b801f4dd186185640ca",
+  "official_source_url": "https://api.os.uk/downloads/v1/products/LIDS",
+  "official_source_http_status": 200,
+  "official_source_response_sha256": "b3e5067443c12091ab0bec7e8efb9ca39e7085f3f872cce65891ac9b9fdba2aa",
+  "official_source_response_bytes": 1228,
+  "browser_widths": [
+    390,
+    1440
+  ],
+  "reader_route": "records/os-open-products/lids-57fe11f44a92.md",
+  "native_phone_ai_status": "device-not-connected"
+}

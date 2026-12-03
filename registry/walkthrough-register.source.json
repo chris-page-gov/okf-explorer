@@ -33,7 +33,7 @@
     "hmlr-v040-form-db": "hm-land-registry-find-form-db-and-verify-its-catalogue-entry"
   },
   "locale": "en-GB",
-  "modified": "2026-12-02",
+  "modified": "2026-12-03",
   "public_bundle_descriptor_capture": {
     "capture_manifest_sha256": "b6f9be8c1d18c8898610a1ca0077689e1b833d90d02b9cfa43999136af66a13a",
     "capture_method": "anonymous HTTPS GET of each exact descriptor URL in the 13-entry public access directory; allowlisted hosts only",
@@ -1111,7 +1111,7 @@
       "repository": "chris-page-gov/gis-ai-go",
       "root_id": "f9325d93198b3bdcce24",
       "root_path": "okf-plus",
-      "walkthrough_status": "pending exact public question, evidence packet and guide digest review"
+      "walkthrough_status": "Exact public LIDS question, guide and Reader evidence reviewed at two browser widths. Native phone AI review remains open."
     },
     {
       "dispositions": [
@@ -3065,8 +3065,8 @@
     "alias_relationship_count": 3,
     "current_public_repository_count": 24,
     "current_visibility_observed_at": "2026-11-25T09:18:14.578548+00:00",
-    "public_walkthrough_count": 31,
-    "review_walkthrough_count": 30,
+    "public_walkthrough_count": 32,
+    "review_walkthrough_count": 31,
     "reference_walkthrough_count": 1
   },
   "shared_reader_release": {
@@ -5484,6 +5484,74 @@
         "descriptor_capture_path": "registry/walkthrough-register/evidence/current-captures/hmlr-v040-form-db-20261202/descriptor/okf-explorer.json",
         "descriptor_sha256": "fb42ef11f07155771fa36d5b0c2e86accfe37422596faa5646d3045e1834c002",
         "checksum_catalogue_sha256": "bb261e7c911e41efc51f4fdcb4171c729cf1ec33c9abc12a8ee68110e7bc2890"
+      }
+    },
+    {
+      "id": "gis-lids-identifier-links",
+      "repository": "chris-page-gov/gis-ai-go",
+      "root_path": "okf-plus",
+      "root_id": "f9325d93198b3bdcce24",
+      "title": "GIS AI GO: trace the links between UPRNs, USRNs and TOIDs",
+      "question": "How does LIDS link UPRNs, USRNs and TOIDs?",
+      "guide_url": "https://chris-page-gov.github.io/okf-explorer/docs/walkthroughs/gis-lids-identifier-links.html",
+      "guide_status": "The captured guide opened the exact Core 0.3 Reader record at 390 and 1,440 pixels. The guide now links back to this review. Native phone AI citation testing remains open.",
+      "source_repository": "chris-page-gov/okf-explorer",
+      "current_page_checked": true,
+      "source_url_checked": false,
+      "okf_core_version": "0.3",
+      "producer_product_version": "2faa2962906c16883aaca824e8503872c6c9d821",
+      "current_source_commit": "60c7d0e30c5d3837bc2fe8903212306c265f0aa6",
+      "source_observed_on": "2026-12-03",
+      "source_path": "docs/walkthroughs/gis-lids-identifier-links.html",
+      "source_evidence_path": "registry/walkthrough-register/evidence/walkthrough-source/gis-lids-question.html",
+      "source_sha256": "f5ce41b3d3239edff91e05522b9d987b49512eeaf3ef0e9d16ce092e92c46ae2",
+      "source_git_blob_sha1": "85fd20f94b6fad750ab35ffa20a668013520e36c",
+      "source_url": "https://github.com/chris-page-gov/okf-explorer/blob/60c7d0e30c5d3837bc2fe8903212306c265f0aa6/docs/walkthroughs/gis-lids-identifier-links.html",
+      "source_revision_note": "The question and guide are authored in Explorer. The producer record is pinned to the independently deployed GIS revision.",
+      "guide_source_path": "docs/walkthroughs/gis-lids-identifier-links.html",
+      "guide_evidence_path": "registry/walkthrough-register/evidence/walkthrough-guides/gis-lids-identifier-links.html",
+      "guide_sha256": "f5ce41b3d3239edff91e05522b9d987b49512eeaf3ef0e9d16ce092e92c46ae2",
+      "guide_git_blob_sha1": "85fd20f94b6fad750ab35ffa20a668013520e36c",
+      "version_scope": "bundle",
+      "version_observation_note": "The descriptor declares Core 0.3 and uses the GIS deployment revision as its bundle edition. The source snapshot was authored in Core 0.2.",
+      "version_evidence_path": "registry/walkthrough-register/evidence/bundle-descriptors/gis-lids-okf-explorer.json",
+      "version_evidence_sha256": "cf4922eed417b7c890d5cc667283d6b98b8a8cf79c627da7afed6fe4315068ae",
+      "descriptor_url": "https://chris-page-gov.github.io/gis-ai-go/gis/explorer/okf-explorer.json",
+      "descriptor_observed_at": "2026-12-03T02:55:11.316669+00:00",
+      "descriptor_http_status": 200,
+      "descriptor_bytes": 12492,
+      "descriptor_schema": "okf-explorer-large-corpus.v1",
+      "descriptor_identity_field": null,
+      "descriptor_identity": null,
+      "bundle_identity": null,
+      "linked_source": {
+        "path": "okf-plus/records/os-open-products/lids-57fe11f44a92.md",
+        "url": "https://raw.githubusercontent.com/chris-page-gov/gis-ai-go/2faa2962906c16883aaca824e8503872c6c9d821/okf-plus/records/os-open-products/lids-57fe11f44a92.md",
+        "evidence_path": "registry/walkthrough-register/evidence/walkthrough-source/gis-lids-record.md",
+        "sha256": "7651f22ac11238b425c273e33b1cb45514486c8a479f3b801f4dd186185640ca",
+        "bytes": 5244,
+        "official_url": "https://api.os.uk/downloads/v1/products/LIDS",
+        "official_evidence_path": "registry/walkthrough-register/evidence/walkthrough-source/gis-lids-official-product.json",
+        "native_identifier": "LIDS",
+        "route": "records/os-open-products/lids-57fe11f44a92.md"
+      },
+      "retained_proof": {
+        "id": "gis-lids-live-browser.json",
+        "status": "passed",
+        "observed_at": "2026-12-03T02:55:11.316669+00:00",
+        "sha256": "92d9fe20ad1629f9ab20f6f2525db23a44180c2135db330118ed1c4663c930f8",
+        "source_commit": "60c7d0e30c5d3837bc2fe8903212306c265f0aa6",
+        "walkthrough_id": "gis-lids-identifier-links",
+        "receipt_summary_path": "registry/walkthrough-register/evidence/retained-receipts/gis-lids-browser-summary.json",
+        "receipt_summary_sha256": "11c54b137d64655a154d9abc150d1b21e0b6a81522bac211bb1161712874ce92",
+        "browser_evidence_path": "registry/walkthrough-register/evidence/retained-receipts/gis-lids-browser.json"
+      },
+      "current_page_observation": {
+        "receipt_id": "gis-lids-live-browser.json",
+        "http_status": 200,
+        "response_sha256": "f5ce41b3d3239edff91e05522b9d987b49512eeaf3ef0e9d16ce092e92c46ae2",
+        "observed_at": "2026-12-03T02:55:11.316669+00:00",
+        "result": "Exact guide captured before this register update. Both browser journeys passed."
       }
     }
   ],

@@ -7,6 +7,8 @@
 - Add the exact live Land Registry 0.4.0 Form DB guide and question packet to the
   walkthrough register, with separate Core 0.3 source and Core 0.2 graph evidence.
 
+- Register the [GIS LIDS walkthrough](docs/walkthrough-register/chris-page-gov/gis-ai-go.md#guide-gis-lids-identifier-links) with verified Core 0.3 evidence.
+
 ## Recent changes
 
 - [Reconcile 18 preserved Explorer files](docs/reviews/preserved-work-reconciliation-2026-11-30.md), retain main’s newer local-context adapter and semantic guidance, capture the historical review, add loopback admission regressions and stabilise the diagnostic test clock.
