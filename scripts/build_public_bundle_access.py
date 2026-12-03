@@ -8,11 +8,17 @@ from datetime import date
 import json
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = Path("registry/public-bundle-access.json")
-ALLOWED_NON_OKF_REPOSITORIES = {"gis-ai-go"}
+ALLOWED_NON_OKF_REPOSITORIES = {"gca-frameworks", "gis-ai-go"}
+EXPLORER_URL = "https://chris-page-gov.github.io/okf-explorer/explore/"
+ARTEFACT_LABELS = {
+    "archive": "Download the bundle (ZIP)",
+    "evidence_packet": "Read the portable evidence packet",
+    "publication_snapshot": "Check the publication snapshot",
+}
 OUTPUTS = (Path("okf-public-access.json"), Path(".well-known/okf.json"),
            Path("llms.txt"), Path("docs/public-bundle-access.md"))
 
@@ -41,13 +47,22 @@ def load(root: Path = ROOT) -> dict:
         for optional_link in ("walkthrough", "release"):
             if optional_link in bundle:
                 url_fields += (optional_link,)
-        for key in url_fields:
-            value = bundle[key]
+        artefacts = bundle.get("artefacts", {})
+        if not isinstance(artefacts, dict) or artefacts.keys() - ARTEFACT_LABELS.keys():
+            raise ValueError(f"{name}: unsupported artefact links")
+        links = {key: bundle[key] for key in url_fields} | artefacts
+        for key, value in links.items():
+            if not isinstance(value, str):
+                raise ValueError(f"{name}: invalid {key} URL")
             parsed = urlsplit(value)
             if (parsed.scheme != "https" or parsed.username or parsed.password
                     or parsed.hostname not in {"github.com", "raw.githubusercontent.com", "chris-page-gov.github.io"}
                     or parsed.query or parsed.fragment):
                 raise ValueError(f"{name}: unsafe {key}")
+        if "explorer_record" in bundle:
+            record = bundle["explorer_record"]
+            if not isinstance(record, str) or not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md", record):
+                raise ValueError(f"{name}: invalid Explorer record path")
         preview = bundle.get("preview")
         if preview is not None:
             if not isinstance(preview, dict):
@@ -107,6 +122,11 @@ def load(root: Path = ROOT) -> dict:
 
 def render(directory: dict) -> dict[Path, str]:
     machine = json.dumps(directory, ensure_ascii=False, indent=2) + "\n"
+    explorer_links = {
+        bundle["repository"]: f"[Open in Explorer]({EXPLORER_URL}?{urlencode({'bundle': bundle['descriptor']})}#{record})"
+        for bundle in directory["bundles"]
+        if (record := bundle.get("explorer_record"))
+    }
     lines = ["# Public OKF bundle access", "",
              "Use the exact descriptor below with a URL-capable AI or a repository-capable agent.",
              "These are public research and demonstration bundles. OKF+ describes the richer",
@@ -133,6 +153,8 @@ def render(directory: dict) -> dict[Path, str]:
                else "See access limit below")
         core = b.get("declared_okf_version") or "Not established"
         descriptor_link = f"[Read descriptor]({b['descriptor']})"
+        if reader_link := explorer_links.get(b["repository"]):
+            descriptor_link = f"{reader_link} · {descriptor_link}"
         if preview := b.get("preview"):
             descriptor_link += f"; [Core 0.3 preview page]({preview['landing_page']}); [descriptor]({preview['descriptor']})"
         walkthrough_link = (f"[Source-linked guide]({b['walkthrough']})"
@@ -142,12 +164,16 @@ def render(directory: dict) -> dict[Path, str]:
     for b in directory["bundles"]:
         lines.extend([f"### {b['title']}", "", b["access_note"], "",
                       f"[Semantic descriptor]({b['semantic_descriptor']}) · [Source repository]({b['repository']})", ""])
+        if reader_link := explorer_links.get(b["repository"]):
+            lines.extend([reader_link, ""])
         if b.get("producer_directory"):
             lines.extend([f"[Producer access directory]({b['producer_directory']})", ""])
         for key, label in (("walkthrough", "Source-linked question walkthrough"),
                            ("release", "Verified producer release")):
             if b.get(key):
                 lines.extend([f"[{label}]({b[key]})", ""])
+        if artefacts := b.get("artefacts"):
+            lines.extend([" · ".join(f"[{ARTEFACT_LABELS[key]}]({url})" for key, url in artefacts.items()), ""])
         if b.get("verification") and b.get("observed_on"):
             observed = date.fromisoformat(b["observed_on"]).strftime("%-d %B %Y")
             lines.extend([f"Checked on {observed}. {b['verification']}", ""])

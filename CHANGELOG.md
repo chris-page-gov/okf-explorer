@@ -2,11 +2,11 @@
 
 ## Unreleased — graph walkthrough
 
-- Add a practical Explorer graph guide covering relationship inspection,
-  filters and stacks, with direct links to the Hansard contribution and search graphs.
-- Add the exact live Land Registry 0.4.0 Form DB guide and question packet to the
-  walkthrough register, with separate Core 0.3 source and Core 0.2 graph evidence.
-
+- Catalogue GCA procurement with its walkthrough and artefacts. Refresh public owner discovery.
+- Add an Explorer graph guide for relationships, filters and stacks, with links to
+  the Hansard contribution and search graphs.
+- Register the live Land Registry 0.4.0 Form DB guide and question packet, with
+  separate Core 0.3 source and Core 0.2 graph evidence.
 - Register the [GIS LIDS walkthrough](docs/walkthrough-register/chris-page-gov/gis-ai-go.md#guide-gis-lids-identifier-links) with verified Core 0.3 evidence.
 
 ## Recent changes
@@ -16,7 +16,7 @@
 - The reconciler installs versioned offline semantic guidance: v1 for core 0.2, and v1 plus v2 for core 0.3. It refuses divergent or unsafe guidance destinations. Frozen analytical receipts retain their original bytes and record renewed validator identities; source observations and results are unchanged.
 - Eight delivery, maintenance and experiment records now open at a short index. The [workstream handover](docs/resume-work.md) links to the next decisions and the original research gates.
 - The cross-browser CI job now tries Ubuntu’s Azure mirror first when installing Firefox and WebKit dependencies.
-- The public access catalogue points to the versioned Land Registry 0.4.0 bundle and its Form DB walkthrough. It records Core 0.3 source, the retained Core 0.2 graph and a byte-matched GitHub descriptor fallback.
+- The public catalogue links to the Land Registry 0.4.0 bundle and Form DB walkthrough, with Core 0.3 source, Core 0.2 graph and a byte-matched GitHub descriptor fallback.
 - The GIS and UK Living Core 0.3 catalogue entries are available for public review. The register records the dated Hansard observations and distinguishes current guides from retained evidence.
 - The changelog and feature-status indexes now link to bounded history pages. Historical release labels, open work and revision-specific verification remain traceable. The walkthrough register links each question to its producer’s evidence and recorded roots.
 

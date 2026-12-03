@@ -89,7 +89,7 @@ class PublicBundleAccessTests(unittest.TestCase):
 
     def test_directory_preserves_known_access_boundaries(self):
         rows = {b["repository"].rsplit("/", 1)[-1]: b for b in access.load()["bundles"]}
-        self.assertEqual(len(rows), 14)
+        self.assertEqual(len(rows), 15)
         self.assertNotIn("equivalent_raw_descriptor", rows["okf-ons"])
         self.assertNotIn("equivalent_raw_descriptor", rows["okf-uk-living"])
         self.assertIn("/combined/okf-explorer.json", rows["okf-dwp"]["descriptor"])
@@ -98,6 +98,22 @@ class PublicBundleAccessTests(unittest.TestCase):
         self.assertEqual(hansard["declared_okf_version"], "0.3")
         self.assertEqual(hansard["raw_descriptor_sha256"], hansard["descriptor_sha256"])
         self.assertTrue(hansard["producer_directory"].endswith("/okf-hansard/okf-public-access.json"))
+
+    def test_gca_directory_links_to_the_public_reader_and_artefacts(self):
+        directory = access.load()
+        gca = next(row for row in directory["bundles"] if row["repository"].endswith("/gca-frameworks"))
+        site = "https://chris-page-gov.github.io/gca-frameworks/"
+        self.assertEqual(gca["declared_okf_version"], "0.3")
+        self.assertEqual(gca["descriptor_sha256"], gca["raw_descriptor_sha256"])
+        self.assertEqual(gca["walkthrough"], site + "walkthrough.html")
+        page = access.render(directory)[Path("docs/public-bundle-access.md")]
+        self.assertIn(
+            "https://chris-page-gov.github.io/okf-explorer/explore/?bundle="
+            "https%3A%2F%2Fchris-page-gov.github.io%2Fgca-frameworks%2Fokf-bundle.json#walkthrough.md",
+            page,
+        )
+        for path in ("walkthrough.html", "okf-bundle.yamlld", "gca-procurement-okfplus.zip", "ai-context.md", "preview.json"):
+            self.assertIn(site + path, page)
 
     def test_land_registry_directory_replaces_the_retired_descriptor(self):
         directory = access.load()
