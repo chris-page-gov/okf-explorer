@@ -7,9 +7,7 @@
 - Add the exact live Land Registry 0.4.0 Form DB guide and question packet to the
   walkthrough register, with separate Core 0.3 source and Core 0.2 graph evidence.
 
-- Add the verified GIS LIDS walkthrough to the formal register. Bind the
-  Explorer-authored guide, the GIS Core 0.3 descriptor and its pinned source.
-  Link the public guide back to the reviewed register entry.
+- Register the [GIS LIDS walkthrough](docs/walkthrough-register/chris-page-gov/gis-ai-go.md#guide-gis-lids-identifier-links) with verified Core 0.3 evidence.
 
 ## Recent changes
 
