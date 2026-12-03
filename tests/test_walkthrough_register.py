@@ -58,6 +58,10 @@ class WalkthroughRegisterTests(unittest.TestCase):
             binding = walk.get("public_browser_binding", {})
             for key in ("assets_summary_path", "checksum_manifest_path"):
                 copy_evidence(binding.get(key))
+            linked_source = walk.get("linked_source", {})
+            copy_evidence(linked_source.get("evidence_path"))
+            copy_evidence(linked_source.get("official_evidence_path"))
+            copy_evidence(walk["retained_proof"].get("browser_evidence_path"))
             receipt_records = [walk["retained_proof"], *walk.get("historical_proofs", []), *walk.get("supporting_receipts", [])]
             if walk.get("current_publication_proof"):
                 receipt_records.append(walk["current_publication_proof"])
@@ -193,6 +197,22 @@ class WalkthroughRegisterTests(unittest.TestCase):
         self.assertEqual(commands["check-walkthrough-register"]["command"],
                          "uv run --locked python scripts/build_walkthrough_register.py --check")
 
+    def test_gis_lids_record_and_host_are_bound(self):
+        temporary, root, source = self.fixture()
+        with temporary:
+            entry = next(row for row in source["review_walkthroughs"] if row["id"] == register.GIS_LIDS_ID)
+            target = root / entry["linked_source"]["evidence_path"]
+            target.write_bytes(target.read_bytes() + b"\n")
+            with self.assertRaisesRegex(ValueError, "GIS LIDS browser, source record or official evidence"):
+                register.load(root)
+
+        def change(source, _):
+            entry = next(row for row in source["review_walkthroughs"] if row["id"] == register.GIS_LIDS_ID)
+            entry["source_repository"] = "chris-page-gov/gis-ai-go"
+        temporary, root, _ = self.fixture(change)
+        with temporary, self.assertRaisesRegex(ValueError, "exact Explorer-authored source"):
+            register.load(root)
+
     def test_dated_access_snapshot_is_hash_bound(self):
         temporary, root, _ = self.fixture()
         with temporary:
@@ -203,9 +223,9 @@ class WalkthroughRegisterTests(unittest.TestCase):
 
     def test_public_walkthrough_coverage_and_captured_sources_are_exact(self):
         source = register.load()
-        self.assertEqual(len(source["review_walkthroughs"]), 30)
-        self.assertEqual(source["scope"]["public_walkthrough_count"], 31)
-        self.assertEqual(source["scope"]["review_walkthrough_count"], 30)
+        self.assertEqual(len(source["review_walkthroughs"]), 31)
+        self.assertEqual(source["scope"]["public_walkthrough_count"], 32)
+        self.assertEqual(source["scope"]["review_walkthrough_count"], 31)
         self.assertEqual(source["scope"]["public_root_count"], 76)
         self.assertEqual(source["scope"]["reference_walkthrough_count"], 1)
         self.assertEqual(len(source["repository_visibility_observations"]), 24)
@@ -239,7 +259,7 @@ class WalkthroughRegisterTests(unittest.TestCase):
         machine = json.loads(output[Path("registry/walkthrough-register.json")])
         directory = output[Path("docs/walkthrough-register.md")]
         details = "\n".join(text for path, text in output.items() if path.is_relative_to("docs/walkthrough-register"))
-        self.assertEqual(len(machine["review_walkthroughs"]), 30)
+        self.assertEqual(len(machine["review_walkthroughs"]), 31)
         self.assertIn("Earlier page observations: HTTP 404", details)
         self.assertIn("Current browser proof: passed", details)
         self.assertIn("Complete public-assets gate: passed", details)
@@ -374,7 +394,8 @@ class WalkthroughRegisterTests(unittest.TestCase):
         directory = register.render(source)[register.OUTPUTS[1]]
         for row in source["walkthroughs"] + source["review_walkthroughs"]:
             line = next(line for line in directory.splitlines() if f'#guide-{row["id"]})' in line)
-            self.assertIn(f'<a name="{legacy[row["id"]]}"></a>', line)
+            if row["id"] in legacy:
+                self.assertIn(f'<a name="{legacy[row["id"]]}"></a>', line)
             self.assertIn(str(register.producer_page(row["repository"]).relative_to("docs")), line)
 
     def test_reference_publication_links_resolve_to_the_canonical_guide_and_pinned_source(self):

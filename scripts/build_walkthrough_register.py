@@ -26,6 +26,8 @@ PUBLIC_HOSTS = {"github.com", "raw.githubusercontent.com", "chris-page-gov.githu
 SHA256 = re.compile(r"[0-9a-f]{64}")
 LEGISLATION_WALKTHROUGH_IDS = {"legislation-equality-act-commencement", "legislation-whole-law-equality-duty"}
 HMLR_FORM_DB_ID = "hmlr-v040-form-db"
+GIS_LIDS_ID = "gis-lids-identifier-links"
+GIS_LIDS_GUIDE = "docs/walkthroughs/gis-lids-identifier-links.html"
 EXPECTED_REVIEW_WALKTHROUGH_IDS = {
     "ai-infrastructure-federated-rag", "ons-population-by-age", "ons-core-scope-freshness-conformance",
     "planning-design-code-policy-discovery",
@@ -37,7 +39,7 @@ EXPECTED_REVIEW_WALKTHROUGH_IDS = {
     "explorer-first-bundle-teaching", "explorer-profile-prov", "explorer-profile-vocabulary",
     "explorer-profile-missing-label", "explorer-profile-boundaries",
     "els-api-core03-complex-question",
-    HMLR_FORM_DB_ID,
+    HMLR_FORM_DB_ID, GIS_LIDS_ID,
     *LEGISLATION_WALKTHROUGH_IDS,
 }
 EXPECTED_GUIDE_SOURCE_CAPTURE_GAPS: set[str] = set()
@@ -102,6 +104,55 @@ def validate_capture_file(root: Path, base: Path, asset: dict) -> bytes:
             or len(raw) != asset.get("bytes") or sha256(raw) != asset.get("sha256")):
         raise ValueError("current public capture bytes, status or identity encoding changed")
     return raw
+
+
+def validate_gis_lids(root: Path, row: dict, summary: dict) -> None:
+    def read_evidence(path: str, directory: str) -> bytes:
+        if not safe_relative(path) or not path.startswith(f"registry/walkthrough-register/evidence/{directory}/"):
+            raise ValueError("unsafe GIS LIDS evidence path")
+        path = root / path
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("GIS LIDS evidence must be a captured regular file")
+        return path.read_bytes()
+
+    descriptor = json.loads(read_evidence(row["version_evidence_path"], "bundle-descriptors"))
+    revision = descriptor.get("source", {}).get("revision")
+    linked = row["linked_source"]
+    browser_bytes = read_evidence(row["retained_proof"]["browser_evidence_path"], "retained-receipts")
+    browser = json.loads(browser_bytes)
+    record = read_evidence(linked["evidence_path"], "walkthrough-source")
+    official = read_evidence(linked["official_evidence_path"], "walkthrough-source")
+    guide = read_evidence(row["guide_evidence_path"], "walkthrough-guides").decode()
+    expected_source = f"https://raw.githubusercontent.com/{row['repository']}/{revision}/{linked['path']}"
+    expected_official = "https://api.os.uk/downloads/v1/products/LIDS"
+    journeys = browser.get("journeys", [])
+    observation = row.get("current_page_observation", {})
+    if (observation.get("receipt_id") != row["retained_proof"]["id"]
+            or observation.get("http_status") != 200
+            or observation.get("response_sha256") != row["guide_sha256"]
+            or observation.get("observed_at") != row["retained_proof"]["observed_at"]
+            or not observation.get("result") or revision != descriptor.get("version") or revision != summary.get("producer_revision")
+            or descriptor["source"].get("repository") != f"https://github.com/{row['repository']}"
+            or browser.get("producer_commit") != revision or browser.get("status") != "passed"
+            or browser.get("descriptor") != row["descriptor_url"]
+            or browser.get("descriptor_sha256") != row["version_evidence_sha256"]
+            or browser.get("candidate_question") != row["question"]
+            or sha256(browser_bytes) != row["retained_proof"]["sha256"]
+            or summary.get("guide_url") != row["guide_url"] or summary.get("guide_sha256") != row["guide_sha256"]
+            or summary.get("descriptor_sha256") != row["version_evidence_sha256"]
+            or sorted(item.get("width") for item in journeys) != [390, 1440]
+            or summary.get("browser_widths") != [390, 1440]
+            or not all(item.get("guide_followed") and item.get("selected_route") == linked["route"] for item in journeys)
+            or linked["path"] != "okf-plus/" + linked["route"] or linked["url"] != expected_source
+            or expected_source not in guide or expected_official not in guide
+            or sha256(record) != linked["sha256"] or linked["sha256"] != summary.get("source_record_sha256")
+            or len(record) != linked["bytes"] or linked["native_identifier"] != "LIDS"
+            or linked["official_url"] != expected_official or summary.get("official_source_url") != expected_official
+            or summary.get("official_source_http_status") != 200
+            or sha256(official) != summary.get("official_source_response_sha256")
+            or len(official) != summary.get("official_source_response_bytes")
+            or json.loads(official).get("id") != "LIDS"):
+        raise ValueError("GIS LIDS browser, source record or official evidence differs from its pinned receipt")
 
 
 def validate_expected_identity(observed: dict, descriptor: dict) -> None:
@@ -689,6 +740,18 @@ def load(root: Path = ROOT) -> dict:
                 raise ValueError("unsafe walkthrough review URL")
         owner, project = row["repository"].split("/", 1)
         guide_url = urlsplit(row["guide_url"])
+        source_repository = row.get("source_repository", row["repository"])
+        if row["id"] == GIS_LIDS_ID:
+            if (row["repository"] != "chris-page-gov/gis-ai-go" or row["root_path"] != "okf-plus"
+                    or source_repository != "chris-page-gov/okf-explorer"
+                    or row["source_path"] != GIS_LIDS_GUIDE or row["guide_source_path"] != GIS_LIDS_GUIDE
+                    or row["guide_url"] != f"https://chris-page-gov.github.io/okf-explorer/{GIS_LIDS_GUIDE}"
+                    or row["source_sha256"] != row["guide_sha256"]
+                    or row["source_git_blob_sha1"] != row["guide_git_blob_sha1"]):
+                raise ValueError("GIS LIDS guide must match its exact Explorer-authored source")
+            owner, project = source_repository.split("/", 1)
+        elif source_repository != row["repository"]:
+            raise ValueError("walkthrough source must belong to its producer")
         if (guide_url.hostname != f"{owner}.github.io"
                 or not guide_url.path.startswith(f"/{project}/")):
             raise ValueError("walkthrough guide URL is outside its producer's Pages site")
@@ -697,7 +760,7 @@ def load(root: Path = ROOT) -> dict:
                 or not re.fullmatch(r"[0-9a-f]{40}", row.get("current_source_commit", ""))):
             raise ValueError("walkthrough source observation is incomplete")
         if row.get("source_url") != (
-                f"https://github.com/{row['repository']}/blob/{row['current_source_commit']}/{row['source_path']}"):
+                f"https://github.com/{source_repository}/blob/{row['current_source_commit']}/{row['source_path']}"):
             raise ValueError("walkthrough source URL is not pinned to its observed source commit")
         try:
             observed_on = date.fromisoformat(row.get("source_observed_on", ""))
@@ -930,6 +993,8 @@ def load(root: Path = ROOT) -> dict:
         if proof.get("status") not in {"passed", "failed", "unknown"} or not SHA256.fullmatch(proof.get("sha256", "")):
             raise ValueError("walkthrough retained evidence must have a status and valid digest")
         retained_summary = validate_receipt_summary(proof, root)
+        if row["id"] == GIS_LIDS_ID:
+            validate_gis_lids(root, row, retained_summary)
         if row["id"] in LEGISLATION_WALKTHROUGH_IDS:
             expected_summary = {
                 "source_commit": row["current_source_commit"],
@@ -1000,7 +1065,7 @@ def load(root: Path = ROOT) -> dict:
         current_observation = row.get("current_page_observation")
         if row.get("current_page_checked") != (current_observation is not None):
             raise ValueError("current page check flag must match its dated observation")
-        if current_observation is not None:
+        if current_observation is not None and row["id"] != GIS_LIDS_ID:
             validate_page_observation(root, row, current_observation)
         historical_pages = row.get("historical_page_observations", [])
         historical_ids = [item.get("receipt_id") for item in historical_pages]
@@ -1280,6 +1345,13 @@ def render(source: dict) -> dict[Path, str]:
         guide_status = w["guide_status"].removesuffix("; current page not rechecked")
         proof_label = "Public proof" if public_browser_binding or w["id"] in LEGISLATION_WALKTHROUGH_IDS else "Earlier evidence"
         citation_notes = []
+        if w["id"] == GIS_LIDS_ID:
+            linked = w["linked_source"]
+            citation_notes.extend([
+                "The live journey shows the catalogue record and its evidence for identifier links. "
+                "The catalogue metadata does not establish a match for an individual address.",
+                f"[Pinned GIS producer record]({linked['url']}) · [Official OS LIDS catalogue]({linked['official_url']})",
+            ])
         citations = w.get("citation_expectations")
         if citations:
             rights_date = datetime.fromisoformat(citations["rights_delivery_observed_at"]).strftime("%-d %B %Y")

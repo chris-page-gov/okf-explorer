@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "scope": "Live published GIS Reader descriptor",
+  "producer_commit": "2faa2962906c16883aaca824e8503872c6c9d821",
+  "descriptor": "https://chris-page-gov.github.io/gis-ai-go/gis/explorer/okf-explorer.json",
+  "descriptor_sha256": "cf4922eed417b7c890d5cc667283d6b98b8a8cf79c627da7afed6fe4315068ae",
+  "candidate_question": "How does LIDS link UPRNs, USRNs and TOIDs?",
+  "journeys": [
+    {
+      "width": 1440,
+      "selected_route": "records/os-open-products/lids-57fe11f44a92.md",
+      "expected_terms": [
+        "UPRNs",
+        "USRNs",
+        "TOIDs"
+      ],
+      "layout": "fits",
+      "guide_followed": true
+    },
+    {
+      "width": 390,
+      "selected_route": "records/os-open-products/lids-57fe11f44a92.md",
+      "expected_terms": [
+        "UPRNs",
+        "USRNs",
+        "TOIDs"
+      ],
+      "layout": "fits",
+      "guide_followed": true
+    }
+  ],
+  "core": "0.3",
+  "records": 30876,
+  "relationships": 137,
+  "ancillary_browser_requests": [
+    "https://chris-page-gov.github.io/favicon.ico"
+  ]
+}
