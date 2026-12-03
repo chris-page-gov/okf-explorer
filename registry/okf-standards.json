@@ -82,27 +82,27 @@
       "path": "registry/public-bundle-access.json",
       "url": "https://raw.githubusercontent.com/chris-page-gov/okf-explorer/main/registry/public-bundle-access.json",
       "human_guide": "https://github.com/chris-page-gov/okf-explorer/blob/main/docs/public-bundle-access.md",
-      "scope": "Thirteen reviewed public owner-authored bundle entries at the directory's observation date; this is a discovery catalogue, not a complete owner inventory or conformance decision."
+      "scope": "Reviewed public owner-authored bundle routes. This catalogue records access and source snapshots. Owner coverage and conformance are assessed separately."
     },
     "public_owner_candidates": {
+      "title": "Public owner repository candidate scan",
+      "path": "docs/evidence/okf-public-owner-candidates-2026-12-03.json",
+      "url": "https://raw.githubusercontent.com/chris-page-gov/okf-explorer/main/docs/evidence/okf-public-owner-candidates-2026-12-03.json",
+      "observed_on": "2026-12-03",
+      "scope": "Public default-branch discovery covering declared indexes and runtime markers. Captures and diagnostic projections are labelled separately. Review each candidate before asserting bundle or release acceptance.",
+      "sha256": "01097514040b09123313aeda46382825c31e5cea75c5e75868ffcc4ea9af7613",
+      "public_repositories": 220,
+      "candidate_repositories": 23,
+      "marker_roots": 82,
+      "retained_verification_roots": 9
+    },
+    "prior_public_owner_candidates": {
       "title": "Public owner repository candidate scan",
       "path": "docs/evidence/okf-public-owner-candidates-2026-11-28.json",
       "url": "https://raw.githubusercontent.com/chris-page-gov/okf-explorer/main/docs/evidence/okf-public-owner-candidates-2026-11-28.json",
       "observed_on": "2026-11-28",
       "scope": "Public default-branch discovery covering declared indexes and runtime markers. Captures and diagnostic projections are labelled separately. Review each candidate before asserting bundle or release acceptance.",
       "sha256": "831365046571f2d63d1b993cfd7530febca046fc0011149716312c84d66c0ea7",
-      "public_repositories": 219,
-      "candidate_repositories": 22,
-      "marker_roots": 77,
-      "retained_verification_roots": 7
-    },
-    "prior_public_owner_candidates": {
-      "title": "Public owner repository candidate scan",
-      "path": "docs/evidence/okf-public-owner-candidates-2026-11-25.json",
-      "url": "https://raw.githubusercontent.com/chris-page-gov/okf-explorer/main/docs/evidence/okf-public-owner-candidates-2026-11-25.json",
-      "observed_on": "2026-11-25",
-      "scope": "Public default-branch discovery covering declared indexes and runtime markers. Captures and diagnostic projections are labelled separately. Review each candidate before asserting bundle or release acceptance.",
-      "sha256": "079c0f7ad05ec85952a0654dfb00e9c2a42c4340650bcc7dacd1fd88fc3767c5",
       "public_repositories": 219,
       "candidate_repositories": 22,
       "marker_roots": 77,

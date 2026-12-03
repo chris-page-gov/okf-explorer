@@ -67,15 +67,14 @@ available, but does not install or run the harness in existing producers.
   descriptor observations. Its walkthrough evidence is hash-checked; pending
   roots remain visible and are not treated as accepted bundles.
 - [Curated public bundle access directory](public-bundle-access.md) and its
-  [machine-readable entries](../registry/public-bundle-access.json): thirteen
-  reviewed public producer entries at the directory's recorded observation
-  date. It provides access and source-snapshot details, not a completeness or
-  conformance decision.
-- [Public owner candidate scan, 28 November 2026](evidence/okf-public-owner-candidates-2026-11-28.json)
-  covers 219 public repositories, with 22 candidate repositories and 77
-  roots with a declared index or bundle marker. The scan labels 7 retained captures or
+  [machine-readable entries](../registry/public-bundle-access.json) give reviewed
+  access routes and dated source snapshots for public bundles.
+- [Public owner candidate scan, 3 December 2026](evidence/okf-public-owner-candidates-2026-12-03.json)
+  covers 220 public repositories, with 23 candidate repositories and 82
+  roots with a declared index or bundle marker. The scan labels 9 retained captures or
   diagnostic projections. Review the remaining candidates for ownership, role,
   conformance and release status.
+  [28 November scan](evidence/okf-public-owner-candidates-2026-11-28.json) ·
   [25 November scan](evidence/okf-public-owner-candidates-2026-11-25.json) ·
   [23 November scan](evidence/okf-public-owner-candidates-2026-11-23.json).
 

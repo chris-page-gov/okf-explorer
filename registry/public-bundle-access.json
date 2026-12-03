@@ -4,7 +4,7 @@
   "observed_on": "2026-11-14",
   "locale": "en-GB",
   "time_zone": "Europe/London",
-  "scope": "Fourteen public, owner-authored GitHub repositories with OKF-producing content, including the GIS publisher gis-ai-go; excludes private repositories, local non-repositories and the upstream specification fork. Supplemental discovery metadata; not an OKF core extension or a Reader admission decision.",
+  "scope": "Public, owner-authored GitHub repositories with OKF-producing content, including gca-frameworks and gis-ai-go. The directory excludes private repositories, local folders and the upstream specification fork. It covers reviewed access routes.",
   "verification": "The initial directory observation was 14 November 2026. Later per-entry records identify exact checks and dates; the owner candidate catalogue is discovery evidence. Full record coverage and browser checks are accepted only where the entry says so. Live ChatGPT Voice use is not verified. Pinned raw fallbacks require matching complete descriptor digests.",
   "bundles": [
     {
@@ -258,6 +258,29 @@
       "observed_on": "2026-11-28",
       "walkthrough": "https://chris-page-gov.github.io/okf-explorer/docs/walkthroughs/gis-lids-identifier-links.html",
       "verification": "Independent public read-back matched the deployed descriptor at 2faa2962906c16883aaca824e8503872c6c9d821. The LIDS record opened in Explorer at 1,440 and 390 pixels and showed UPRN, USRN and TOID terms. The new guide itself was not followed in that browser check; no retrieval or join was tested."
+    },
+    {
+      "title": "GCA procurement frameworks",
+      "repository": "https://github.com/chris-page-gov/gca-frameworks",
+      "visibility": "public",
+      "home": "https://chris-page-gov.github.io/gca-frameworks/",
+      "descriptor": "https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json",
+      "descriptor_sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c",
+      "descriptor_schema": "okf-explorer-bundle.v0",
+      "declared_okf_version": "0.3",
+      "semantic_descriptor": "https://chris-page-gov.github.io/gca-frameworks/okf-bundle.yamlld",
+      "access_note": "Independent OKF+ research preview covering the procurement lifecycle, five recent frameworks and their official sources. The walkthrough distinguishes the GCA Marketplace agreement start from the expected date buyers can use it. Confirm current dates and buying routes with the linked GCA guidance.",
+      "observed_on": "2026-12-03",
+      "explorer_record": "walkthrough.md",
+      "walkthrough": "https://chris-page-gov.github.io/gca-frameworks/walkthrough.html",
+      "artefacts": {
+        "archive": "https://chris-page-gov.github.io/gca-frameworks/gca-procurement-okfplus.zip",
+        "evidence_packet": "https://chris-page-gov.github.io/gca-frameworks/ai-context.md",
+        "publication_snapshot": "https://chris-page-gov.github.io/gca-frameworks/preview.json"
+      },
+      "equivalent_raw_descriptor": "https://raw.githubusercontent.com/chris-page-gov/gca-frameworks/7e998fa5cf888f79ec6ef14ab5e7ab2a0e2e8e87/okf-bundle.json",
+      "raw_descriptor_sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c",
+      "verification": "The Core 0.3 descriptor matched the pinned Pages snapshot. The producer walkthrough opened in a browser, and its Explorer record led to the GCA Marketplace dates, the official source and the procedure for awarding a call-off."
     }
   ],
   "browser_verification": "Per-entry browser checks are limited to the journeys stated in each entry. The ELS Markdown route returned HTTP 200 but Chrome reported ERR_BLOCKED_BY_CLIENT. No live Voice conversation was tested.",
@@ -268,11 +291,11 @@
   },
   "owner_catalogue": {
     "owner": "chris-page-gov",
-    "observed_on": "2026-11-28",
-    "path": "docs/evidence/okf-public-owner-candidates-2026-11-28.json",
+    "observed_on": "2026-12-03",
+    "path": "docs/evidence/okf-public-owner-candidates-2026-12-03.json",
     "human": "https://github.com/chris-page-gov/okf-explorer/blob/main/docs/okf-standards.md#public-bundle-catalogues",
-    "machine": "https://raw.githubusercontent.com/chris-page-gov/okf-explorer/main/docs/evidence/okf-public-owner-candidates-2026-11-28.json",
+    "machine": "https://raw.githubusercontent.com/chris-page-gov/okf-explorer/main/docs/evidence/okf-public-owner-candidates-2026-12-03.json",
     "scope_note": "Public repository candidates only; discovery evidence does not establish a bundle, conformance, completeness, adoption or release.",
-    "sha256": "831365046571f2d63d1b993cfd7530febca046fc0011149716312c84d66c0ea7"
+    "sha256": "01097514040b09123313aeda46382825c31e5cea75c5e75868ffcc4ea9af7613"
   }
 }

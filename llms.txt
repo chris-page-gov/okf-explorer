@@ -10,7 +10,7 @@ Verification varies by bundle; read each entry's dated record. Voice access is n
 - [Human guide](https://chris-page-gov.github.io/okf-explorer/docs/public-bundle-access.html): Read order, semantic entrypoints and a Voice prompt.
 - [Admitted Reader bundles](https://chris-page-gov.github.io/okf-explorer/okf-registry.json): Separate curated bundle registry.
 
-- [Public owner candidate catalogue](https://chris-page-gov.github.io/okf-explorer/docs/evidence/okf-public-owner-candidates-2026-11-28.json): Pinned repository trees and discovery coverage.
+- [Public owner candidate catalogue](https://chris-page-gov.github.io/okf-explorer/docs/evidence/okf-public-owner-candidates-2026-12-03.json): Pinned repository trees and discovery coverage.
 
 ## Descriptors
 
@@ -38,6 +38,8 @@ Verification varies by bundle; read each entry's dated record. Voice access is n
 - [A Life in the UK source-linked walkthrough](https://chris-page-gov.github.io/okf-uk-living/core-0.3-preview/): Open the source trail and follow the guide's stated limits.
 - [OS and ONS geospatial knowledge](https://chris-page-gov.github.io/gis-ai-go/gis/explorer/okf-explorer.json): The authored OKF+ source declares Core 0.2; its separately generated Explorer projection declares Core 0.3 and remains draft. The owned semantic profile is a candidate, and the LIDS record is not-human-reviewed. Metadata discovery does not provide the data, authorise retrieval or establish that identifier links are suitable for a particular join.
 - [OS and ONS geospatial knowledge source-linked walkthrough](https://chris-page-gov.github.io/okf-explorer/docs/walkthroughs/gis-lids-identifier-links.html): Open the source trail and follow the guide's stated limits.
+- [GCA procurement frameworks](https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json): Independent OKF+ research preview covering the procurement lifecycle, five recent frameworks and their official sources. The walkthrough distinguishes the GCA Marketplace agreement start from the expected date buyers can use it. Confirm current dates and buying routes with the linked GCA guidance.
+- [GCA procurement frameworks source-linked walkthrough](https://chris-page-gov.github.io/gca-frameworks/walkthrough.html): Open the source trail and follow the guide's stated limits.
 
 ## Pinned graphs
 
