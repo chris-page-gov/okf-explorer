@@ -739,6 +739,66 @@ test('Links compares source assertions and inference with evidence and shareable
   await expect(details.getByText(rule, { exact: true })).toBeVisible();
 });
 
+test('Graph relationship details follow the selected edge after Back from a reloaded relationship', async ({ context, page }) => {
+  const url = 'https://inference.fixture.test/okf-bundle.json';
+  const discardScrollCache = 'okf-test:discard-scroll-cache';
+  const pageErrors: string[] = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await context.route(url, route => route.fulfill({
+    contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+    body: JSON.stringify(relationshipComparison)
+  }));
+  await page.addInitScript(marker => {
+    if (sessionStorage.getItem(marker)) {
+      sessionStorage.removeItem(marker);
+      sessionStorage.removeItem('sveltekit:history-info');
+    }
+  }, discardScrollCache);
+  await page.goto('?' + new URLSearchParams({ bundle: url, view: 'graph' }) + '#a');
+
+  const graph = page.getByRole('group', { name: 'OKF graph' });
+  const details = page.getByRole('complementary', { name: 'Record details' });
+  const relationshipInUrl = () => new URL(page.url()).searchParams.get('inspect.relationship');
+  const first = 'id:urn:fixture:assertion:a-to-b';
+  const inferred = 'id:urn:fixture:inferred:a-to-c';
+  const normalised = 'id:urn:fixture:normalised';
+  await graph.locator('.edge-hit[data-edge="a>b:subclass of"]').dispatchEvent('click');
+  await expect.poll(relationshipInUrl).toBe(first);
+  await graph.locator('.edge-hit[data-edge="a>c:subclass of"]').dispatchEvent('click');
+  await expect.poll(relationshipInUrl).toBe(inferred);
+
+  // Discard the optional scroll cache while keeping the browser history entries.
+  await page.evaluate(marker => sessionStorage.setItem(marker, '1'), discardScrollCache);
+  await page.reload();
+  await expect(details.getByRole('heading', { name: 'Class A → Class C' })).toBeVisible();
+
+  // Select the next edge as the browser restores the previous entry.
+  const restored = await page.evaluate(selector => new Promise<string | null>((resolve, reject) => {
+    window.addEventListener('popstate', () => {
+      const previous = new URL(location.href).searchParams.get('inspect.relationship');
+      const edge = document.querySelector(selector);
+      if (!edge) {
+        reject(new Error('The restored Graph is missing the cross-reference edge.'));
+        return;
+      }
+      edge.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      resolve(previous);
+    }, { once: true });
+    window.history.back();
+  }), 'svg.graph .edge-hit[data-edge="c>b:catalogue cross-reference"]');
+  expect(restored).toBe(first);
+  await expect(details.getByRole('heading', { name: 'Class C → Class B' })).toBeVisible();
+  await expect.poll(relationshipInUrl).toBe(normalised);
+
+  await page.goBack();
+  await expect.poll(relationshipInUrl).toBe(first);
+  await expect(details.getByRole('heading', { name: 'Class A → Class B' })).toBeVisible();
+  await page.goForward();
+  await expect.poll(relationshipInUrl).toBe(normalised);
+  await expect(details.getByRole('heading', { name: 'Class C → Class B' })).toBeVisible();
+  expect(pageErrors).toEqual([]);
+});
+
 test('OKF 0.3 shows verification history and opens the replacement concept', async ({ context, page }) => {
   const url = 'https://small.fixture.test/core-03.json';
   const original = { title: 'Former metric', type: 'Metric', status: 'deprecated',

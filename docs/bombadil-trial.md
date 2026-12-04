@@ -35,3 +35,11 @@ violation. To inspect a run, pass the printed trace path to
 
 Use the trials for exploratory testing alongside the existing browser and
 publication checks.
+
+## Graph history regression
+
+After browser Back, the restored history entry can lack saved scroll
+information. Explorer’s pinned SvelteKit 3.4.0 patch lets the router record
+scroll for that entry so selecting another relationship updates the URL and
+Details together. The Playwright regression removes the saved scroll cache
+on reload, then uses browser Back and selects another Graph edge.

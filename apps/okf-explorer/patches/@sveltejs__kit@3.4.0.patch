@@ -1,0 +1,13 @@
+diff --git a/src/runtime/client/client.js b/src/runtime/client/client.js
+index 5e491ae8cc9e1ad26720ae492f8a77d32765fe8e..ea452fed03aecb47f641a605c1546086de9b7eb4 100644
+--- a/src/runtime/client/client.js
++++ b/src/runtime/client/client.js
+@@ -161,6 +161,8 @@ if (DEV) {
+ 
+ /** @param {number} index */
+ function capture_scroll(index) {
++	// A restored browser history entry may have no saved scroll information.
++	history_info[index] ??= {};
+ 	history_info[index].scroll = scroll_state();
+ }
+ 

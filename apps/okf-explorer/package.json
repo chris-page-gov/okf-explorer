@@ -50,7 +50,8 @@
       "@sveltejs/vite-plugin-svelte@7.3.1>deepmerge": "-"
     },
     "patchedDependencies": {
-      "@sveltejs/vite-plugin-svelte@7.3.1": "patches/@sveltejs__vite-plugin-svelte@7.3.1.patch"
+      "@sveltejs/vite-plugin-svelte@7.3.1": "patches/@sveltejs__vite-plugin-svelte@7.3.1.patch",
+      "@sveltejs/kit@3.4.0": "patches/@sveltejs__kit@3.4.0.patch"
     }
   },
   "dependencies": {
