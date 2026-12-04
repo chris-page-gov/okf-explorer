@@ -3,8 +3,9 @@
 ## Unreleased — graph walkthrough
 
 - Catalogue GCA procurement with its walkthrough and artefacts. Refresh public owner discovery.
-- Add an Explorer graph guide for relationships, filters and stacks, with links to
-  the Hansard contribution and search graphs.
+- Add a graph guide on relationships, filters and stacks. Link Hansard
+  contribution and search graphs.
+- [Local Bombadil trial](docs/bombadil-trial.md).
 - Register the live Land Registry 0.4.0 Form DB guide and question packet, with
   separate Core 0.3 source and Core 0.2 graph evidence.
 - Register the [GIS LIDS walkthrough](docs/walkthrough-register/chris-page-gov/gis-ai-go.md#guide-gis-lids-identifier-links) with verified Core 0.3 evidence.

@@ -189,6 +189,9 @@ root `index.html` is the learning hub; bundle-bearing root URLs redirect to `exp
 routes, so published root links use the canonical Svelte Explorer. The old
 dependency-free Explorer is copied to `_site/legacy/`.
 
+The [local Bombadil trial](bombadil-trial.md) explores more action sequences
+on the synthetic ONS facet fixture.
+
 ## Validate And Build
 
 ```sh

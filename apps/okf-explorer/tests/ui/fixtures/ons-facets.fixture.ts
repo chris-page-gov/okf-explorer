@@ -1,4 +1,4 @@
-import type { BrowserContext, Page, Route } from '@playwright/test';
+import type { BrowserContext, Page } from '@playwright/test';
 
 export const ONS_FACET_ORIGIN = 'https://ons-facets.fixture.test';
 export const ONS_FACET_BUNDLE_URL = `${ONS_FACET_ORIGIN}/okf-explorer.json`;
@@ -117,6 +117,13 @@ const records = Array.from({ length: ONS_RECORD_COUNT }, (_unused, ordinal) => {
     }
   };
 });
+
+/** Small, independent oracle for generated-facet probes. */
+export const onsFacetFixtureRecords = records.map((record) => ({
+  route: record.route,
+  title: record.title,
+  facetValues: record.fixtureFacetValues as Record<string, string>
+}));
 
 const resources = [
   {
@@ -556,15 +563,69 @@ export type OnsFacetFixtureOptions = {
   };
 };
 
-async function json(route: Route, body: unknown, status = 200, responseBytes?: number[]) {
-  const serialized = JSON.stringify(body);
-  responseBytes?.push(new TextEncoder().encode(serialized).byteLength);
-  await route.fulfill({
-    status,
-    contentType: 'application/json',
-    headers: { 'access-control-allow-origin': '*' },
-    body: serialized
+type OnsFacetFixtureResponse = { body: string; status: number; governed?: boolean };
+let fixtureIntegrityPromise: Promise<void> | undefined;
+
+/** Resolve a fixture URL without depending on Playwright's Route transport. */
+export async function getOnsFacetFixtureResponse(
+  pathname: string,
+  options: OnsFacetFixtureOptions = {}
+): Promise<OnsFacetFixtureResponse> {
+  const fixtureRecords = (options.skewedCounts ? records.map((record, ordinal) => {
+    const populationType = populationTypes[ordinal < 411 ? 0 : ordinal - 410];
+    return { ...record, population_type: populationType, fixtureFacetValues: { ...record.fixtureFacetValues, population_type: populationType } };
+  }) : records).map(record => record.ordinal === 0 && options.recordContext !== undefined ? { ...record, okf_plus: options.recordContext } : record);
+  const populationPostings = options.skewedCounts ? Object.fromEntries(populationTypes.slice(0, 10).map(value => [value, fixtureRecords.filter(record => record.population_type === value).map(record => record.ordinal)])) : facetPostings.population_type;
+  const fixtureFacetRows = options.skewedCounts ? { ...facetRows, population_type: Object.entries(populationPostings).map(([value, ordinals]) => ({ value, count: ordinals.length })).sort((left, right) => right.count - left.count || left.value.localeCompare(right.value)) } : facetRows;
+  fixtureIntegrityPromise ??= (async () => {
+    providerDatapackManifest.packs[0]!.sha256 = await compactJsonSha256(providerDatapack);
+    descriptor.entrypoint_integrity.provider_datapacks.sha256 = await compactJsonSha256(providerDatapackManifest);
+  })();
+  await fixtureIntegrityPromise;
+  const response = (body: unknown, status = 200): OnsFacetFixtureResponse => ({ body: JSON.stringify(body), status });
+  if (pathname === '/okf-explorer.json') {
+    const { search_manifest, ...entrypoints } = descriptor.entrypoints;
+    const declared = { ...descriptor, ...(options.learningPresentation ? { learning_presentation: options.learningPresentation } : {}) };
+    if (options.governedPublication) return response({
+      ...declared,
+      '@id': options.governedPublication.bundle,
+      entrypoints: { ...(options.withoutSearch ? entrypoints : descriptor.entrypoints), ...options.governedPublication.entrypoints }
+    });
+    return response(options.withoutSearch ? { ...declared, entrypoints } : declared);
+  }
+  const governedResource = options.governedPublication?.resources[pathname];
+  if (governedResource) return { body: governedResource, status: 200, governed: true };
+  if (pathname === '/data/manifest.json') {
+    const { search, ...indexes } = manifest.indexes;
+    return response(options.withoutSearch ? { ...manifest, indexes } : manifest);
+  }
+  if (pathname === '/data/overview.json') return response(overview);
+  if (pathname === '/data/analysis.json') return response(options.conceptualClassification ? {
+    ...analysis, facet_analysis: analysis.facet_analysis.map(facet => facet.key === 'topic' ? {
+      ...facet, classification: { basis: ['explicit-mention'], review_status: 'unreviewed', classified_records: ONS_RECORD_COUNT, total_records: ONS_RECORD_COUNT,
+        limitations: ['A mention is a discovery aid and does not establish applicability.'] }
+    } : facet)
+  } : analysis);
+  if (pathname === '/data/presentation.json') return response(options.populationFacetLabel ? {
+    ...presentation, facets: presentation.facets.map(facet => facet.key === 'population_type' ? { ...facet, label: options.populationFacetLabel } : facet)
+  } : presentation);
+  if (pathname === '/data/providers/manifest.json') return response(providerDatapackManifest);
+  if (pathname === '/data/providers/ons-explore-local-statistics.json') return response(providerDatapack);
+  if (pathname === '/data/facets.json') return response(fixtureFacetRows);
+  if (pathname === '/data/datasets.json') return response(fixtureRecords);
+  if (pathname === '/data/resources.json') return response(resources);
+  if (pathname === '/data/publishers.json') return response([{ name: 'office-for-national-statistics', title: 'Office for National Statistics', dataset_count: ONS_RECORD_COUNT, resource_count: ONS_RECORD_COUNT, state: 'active' }]);
+  if (pathname === '/data/graph.json') return response({});
+  if (pathname === '/search/manifest.json') return response(searchManifest);
+  if (pathname === '/search/result-docs.json') return response(fixtureRecords.map(searchDocument));
+  if (pathname === '/search/doc-map.json') return response({});
+  const filterKey = pathname.match(/^\/search\/filter-(.+)\.json$/)?.[1];
+  if (filterKey && facetPostings[filterKey]) return response({
+    schema: 'okf-static-filter-postings.v1', key: filterKey,
+    values: filterKey === 'population_type' ? populationPostings : facetPostings[filterKey],
+    ...(options.filterPaddingBytes ? { padding: 'x'.repeat(options.filterPaddingBytes) } : {})
   });
+  return response({ error: `No fixture route for ${pathname}` }, 404);
 }
 
 export async function installOnsFacetFixture(
@@ -572,79 +633,17 @@ export async function installOnsFacetFixture(
   requestLog: string[] = [],
   options: OnsFacetFixtureOptions = {}
 ) {
-  const fixtureRecords = (options.skewedCounts ? records.map((record, ordinal) => {
-    const populationType = populationTypes[ordinal < 411 ? 0 : ordinal - 410];
-    return { ...record, population_type: populationType, fixtureFacetValues: { ...record.fixtureFacetValues, population_type: populationType } };
-  }) : records).map(record => record.ordinal === 0 && options.recordContext !== undefined ? { ...record, okf_plus: options.recordContext } : record);
-  const populationPostings = options.skewedCounts ? Object.fromEntries(populationTypes.slice(0, 10).map(value => [value, fixtureRecords.filter(record => record.population_type === value).map(record => record.ordinal)])) : facetPostings.population_type;
-  const fixtureFacetRows = options.skewedCounts ? { ...facetRows, population_type: Object.entries(populationPostings).map(([value, ordinals]) => ({ value, count: ordinals.length })).sort((left, right) => right.count - left.count || left.value.localeCompare(right.value)) } : facetRows;
-  providerDatapackManifest.packs[0]!.sha256 = await compactJsonSha256(providerDatapack);
-  descriptor.entrypoint_integrity.provider_datapacks.sha256 =
-    await compactJsonSha256(providerDatapackManifest);
   await context.route(`${ONS_FACET_ORIGIN}/**`, async (route) => {
     const url = new URL(route.request().url());
     requestLog.push(url.pathname);
-    const respond = (body: unknown, status = 200) => json(route, body, status, options.responseBytes);
-    if (url.pathname === '/okf-explorer.json') {
-      const { search_manifest, ...entrypoints } = descriptor.entrypoints;
-      const declared = { ...descriptor, ...(options.learningPresentation ? { learning_presentation: options.learningPresentation } : {}) };
-      if (options.governedPublication) return respond({
-        ...declared,
-        '@id': options.governedPublication.bundle,
-        entrypoints: { ...(options.withoutSearch ? entrypoints : descriptor.entrypoints), ...options.governedPublication.entrypoints }
-      });
-      return respond(options.withoutSearch ? { ...declared, entrypoints } : declared);
-    }
-    const governedResource = options.governedPublication?.resources[url.pathname];
-    if (governedResource) return route.fulfill({
-      contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: governedResource
+    const { body, status, governed } = await getOnsFacetFixtureResponse(url.pathname, options);
+    if (!governed) options.responseBytes?.push(new TextEncoder().encode(body).byteLength);
+    return route.fulfill({
+      status,
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body
     });
-    if (url.pathname === '/data/manifest.json') {
-      const { search, ...indexes } = manifest.indexes;
-      return respond(options.withoutSearch ? { ...manifest, indexes } : manifest);
-    }
-    if (url.pathname === '/data/overview.json') return respond(overview);
-    if (url.pathname === '/data/analysis.json') return respond(options.conceptualClassification ? {
-      ...analysis, facet_analysis: analysis.facet_analysis.map(facet => facet.key === 'topic' ? {
-        ...facet, classification: { basis: ['explicit-mention'], review_status: 'unreviewed',
-          classified_records: ONS_RECORD_COUNT, total_records: ONS_RECORD_COUNT,
-          limitations: ['A mention is a discovery aid and does not establish applicability.'] }
-      } : facet)
-    } : analysis);
-    if (url.pathname === '/data/presentation.json') return respond(options.populationFacetLabel ? {
-      ...presentation,
-      facets: presentation.facets.map(facet => facet.key === 'population_type'
-        ? { ...facet, label: options.populationFacetLabel }
-        : facet)
-    } : presentation);
-    if (url.pathname === '/data/providers/manifest.json') return respond(providerDatapackManifest);
-    if (url.pathname === '/data/providers/ons-explore-local-statistics.json') return respond(providerDatapack);
-    if (url.pathname === '/data/facets.json') return respond(fixtureFacetRows);
-    if (url.pathname === '/data/datasets.json') return respond(fixtureRecords);
-    if (url.pathname === '/data/resources.json') return respond(resources);
-    if (url.pathname === '/data/publishers.json') {
-      return respond([{
-        name: 'office-for-national-statistics',
-        title: 'Office for National Statistics',
-        dataset_count: ONS_RECORD_COUNT,
-        resource_count: ONS_RECORD_COUNT,
-        state: 'active'
-      }]);
-    }
-    if (url.pathname === '/data/graph.json') return respond({});
-    if (url.pathname === '/search/manifest.json') return respond(searchManifest);
-    if (url.pathname === '/search/result-docs.json') return respond(fixtureRecords.map(searchDocument));
-    if (url.pathname === '/search/doc-map.json') return respond({});
-    const filterKey = url.pathname.match(/^\/search\/filter-(.+)\.json$/)?.[1];
-    if (filterKey && facetPostings[filterKey]) {
-      return respond({
-        schema: 'okf-static-filter-postings.v1',
-        key: filterKey,
-        values: filterKey === 'population_type' ? populationPostings : facetPostings[filterKey],
-        ...(options.filterPaddingBytes ? { padding: 'x'.repeat(options.filterPaddingBytes) } : {})
-      });
-    }
-    return respond({ error: `No fixture route for ${url.pathname}` }, 404);
   });
 }
 
