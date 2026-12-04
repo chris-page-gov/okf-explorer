@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import relationshipComparison from './fixtures/relationship-comparison.fixture.json' with { type: 'json' };
 
 const BUNDLE_URL = 'https://small.fixture.test/okf-bundle.json';
 
@@ -713,22 +714,7 @@ test('Links compares source assertions and inference with evidence and shareable
   const published = 'https://inference.fixture.test/source/a-to-b';
   await context.route(url, route => route.fulfill({
     contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
-    body: JSON.stringify({
-      okf_version: '0.2',
-      title: 'Comparison fixture',
-      nodes: {
-        a: { id: 'a', title: 'Class A', type: 'Class' },
-        b: { id: 'b', title: 'Class B', type: 'Class' },
-        c: { id: 'c', title: 'Class C', type: 'Class' }
-      },
-      relationships: [
-        { id: support, source: 'a', target: 'b', kind: 'subclass of', assertion_status: 'official', evidence: [published] },
-        { id: 'urn:fixture:assertion:b-to-c', source: 'b', target: 'c', kind: 'subclass of', assertion_status: 'official' },
-        { id: 'urn:fixture:inferred:a-to-c', source: 'a', target: 'c', kind: 'subclass of', assertion_status: 'inferred',
-          rule, derivation_activity: activity, supporting_assertions: [support, 'urn:fixture:assertion:b-to-c'] },
-        { id: 'urn:fixture:normalised', source: 'c', target: 'b', kind: 'catalogue cross-reference', assertion_status: 'normalized' }
-      ]
-    })
+    body: JSON.stringify(relationshipComparison)
   }));
   await page.goto('?' + new URLSearchParams({ bundle: url, view: 'links' }));
   const comparison = page.getByRole('region', { name: 'Assertion status comparison' });

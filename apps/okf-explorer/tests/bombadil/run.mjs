@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const args = process.argv.slice(2);
-if (args.length > 1 || (args.length === 1 && args[0] !== '--negative-control')) {
-  console.error('Usage: node tests/bombadil/run.mjs [--negative-control]');
+const mode = args[0];
+if (args.length > 1 || (mode !== undefined && mode !== '--negative-control' && mode !== '--relationships')) {
+  console.error('Usage: node tests/bombadil/run.mjs [--negative-control | --relationships]');
   process.exit(2);
 }
 
@@ -19,11 +20,28 @@ if (version.status !== 0 || version.stdout.trim() !== 'bombadil 0.8.0') {
 }
 
 const appRoot = fileURLToPath(new URL('../../', import.meta.url));
+const trial = mode === '--relationships'
+  ? {
+      name: 'relationships',
+      spec: 'relationships.spec.ts',
+      bundle: '/__bombadil__/relationships/okf-bundle.json',
+      view: 'graph',
+      height: '1200',
+      hash: ''
+    }
+  : {
+      name: 'ons',
+      spec: 'ons-explorer.spec.ts',
+      bundle: '/__bombadil__/ons/okf-explorer.json',
+      view: '',
+      height: '900',
+      hash: 'dataset/ons-record-0001'
+    };
 const resultRoot = join(appRoot, 'test-results', 'bombadil');
 await mkdir(resultRoot, { recursive: true });
-const resultDir = await mkdtemp(join(resultRoot, 'ons-'));
+const resultDir = await mkdtemp(join(resultRoot, `${trial.name}-`));
 const trace = join(resultDir, 'trace.bin');
-const spec = fileURLToPath(new URL('./ons-explorer.spec.ts', import.meta.url));
+const spec = fileURLToPath(new URL(trial.spec, import.meta.url));
 const server = await createServer({
   root: appRoot,
   configFile: join(appRoot, 'vite.bombadil.config.ts'),
@@ -34,13 +52,14 @@ try {
   await server.listen();
   const origin = 'http://127.0.0.1:4174';
   const target = new URL('/explore/', origin);
-  target.searchParams.set('bundle', new URL('/__bombadil__/ons/okf-explorer.json', origin).href);
-  if (args.includes('--negative-control')) target.searchParams.set('bombadil-negative', '1');
-  target.hash = 'dataset/ons-record-0001';
+  target.searchParams.set('bundle', new URL(trial.bundle, origin).href);
+  if (trial.view) target.searchParams.set('view', trial.view);
+  if (mode === '--negative-control') target.searchParams.set('bombadil-negative', '1');
+  target.hash = trial.hash;
 
   console.log(`Explorer: ${target.href}\nTrace: ${trace}`);
   const child = spawn(binary, [
-    'browser', 'test', '--headless', '--width', '1440', '--height', '900',
+    'browser', 'test', '--headless', '--width', '1440', '--height', trial.height,
     '--time-limit', '60s', '--exit-on-violation', '--output-path', trace, target.href, spec
   ], { cwd: appRoot, stdio: 'inherit' });
   const [code, signal] = await once(child, 'exit');
