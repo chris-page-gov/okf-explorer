@@ -9,8 +9,10 @@ from datetime import date, datetime
 import hashlib
 import html
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -589,6 +591,28 @@ def validate_els_public_browser_binding(row: dict, root: Path, source: dict) -> 
         "receipt_summary_sha256": proof["receipt_summary_sha256"],
         "repository": f'https://github.com/{row["repository"]}',
     }
+
+
+def validate_shared_reader_release(root: Path, reader: dict) -> None:
+    reader_path = reader.get("source_path", "")
+    reader_commit = reader.get("source_commit")
+    if (not safe_relative(reader_path) or not isinstance(reader_commit, str)
+            or not re.fullmatch(r"[0-9a-f]{40}", reader_commit)):
+        raise ValueError("shared Reader release source binding is invalid")
+    release_source = f"{reader_commit}^{{commit}}:{reader_path}"
+    try:
+        package_bytes = subprocess.run(
+            ["git", "--no-replace-objects", "cat-file", "blob", release_source],
+            cwd=root, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+            check=True, capture_output=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ValueError(f"cannot read shared Reader release source {reader_path} at {reader_commit}") from exc
+    if sha256(package_bytes) != reader.get("source_sha256"):
+        raise ValueError("shared Reader release source binding is invalid")
+    package = json.loads(package_bytes)
+    if package.get("version") != reader.get("version") or reader.get("is_okf_core_version") is not False:
+        raise ValueError("shared Reader product version is not separate from OKF core")
 
 
 def load(root: Path = ROOT) -> dict:
@@ -1186,14 +1210,7 @@ def load(root: Path = ROOT) -> dict:
                     f"https://github.com/{walkthrough['repository']}/blob/"
                     f"{walkthrough['source_commit']}/{walkthrough['authored_path']}")):
             raise ValueError("reference question source URL must pin its authored evidence")
-    reader = source.get("shared_reader_release", {})
-    reader_path = reader.get("source_path", "")
-    if (not safe_relative(reader_path) or sha256((root / reader_path).read_bytes()) != reader.get("source_sha256")
-            or not re.fullmatch(r"[0-9a-f]{40}", reader.get("source_commit", ""))):
-        raise ValueError("shared Reader release source binding is invalid")
-    package = json.loads((root / reader_path).read_bytes())
-    if package.get("version") != reader.get("version") or reader.get("is_okf_core_version") is not False:
-        raise ValueError("shared Reader product version is not separate from OKF core")
+    validate_shared_reader_release(root, source.get("shared_reader_release", {}))
     return source
 
 
