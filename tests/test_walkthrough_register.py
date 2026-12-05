@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -38,9 +39,6 @@ class WalkthroughRegisterTests(unittest.TestCase):
             if original.is_file() and not target.exists():
                 shutil.copyfile(original, target)
         copy_evidence(register.RETAINED_ACCESS_DIRECTORY)
-        reader_path = root / "apps/okf-explorer/package.json"
-        reader_path.parent.mkdir(parents=True, exist_ok=True)
-        reader_path.symlink_to(ROOT / "apps/okf-explorer/package.json")
         evidence_dir = root / "registry/walkthrough-register/evidence/descriptors"
         evidence_dir.mkdir(parents=True, exist_ok=True)
         for original in (ROOT / "registry/walkthrough-register/evidence/descriptors").glob("*.json"):
@@ -117,6 +115,29 @@ class WalkthroughRegisterTests(unittest.TestCase):
         self.assertEqual(by_repo["okf-ai-infrastructure"]["okf_version"], "0.3")
         self.assertNotEqual(source["shared_reader_release"]["version"], "0.3")
         self.assertFalse(source["shared_reader_release"]["is_okf_core_version"])
+
+    def test_shared_reader_release_uses_the_pinned_blob(self):
+        temporary, root, source = self.fixture()
+        with temporary:
+            git_dir = subprocess.check_output(
+                ["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, text=True,
+            ).strip()
+            (root / ".git").write_text(f"gitdir: {git_dir}\n", encoding="utf-8")
+            reader = source["shared_reader_release"]
+            package = root / reader["source_path"]
+            package.parent.mkdir(parents=True)
+            current_bytes = b'{"version":"0.0.0"}\n'
+            package.write_bytes(current_bytes)
+
+            self.assertEqual(register.load(root)["shared_reader_release"], reader)
+            for changes, error in (
+                ({"source_sha256": hashlib.sha256(current_bytes).hexdigest(), "version": "0.0.0"},
+                 "shared Reader release source binding is invalid"),
+                ({"source_commit": "0" * 40}, "cannot read shared Reader release source"),
+                ({"version": "0.0.0"}, "shared Reader product version"),
+            ):
+                with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, error):
+                    register.validate_shared_reader_release(root, {**reader, **changes})
 
     def test_denominator_rejects_omission_surplus_and_duplicate_roots(self):
         for mutation in ("omit", "surplus", "duplicate"):

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import relationshipComparison from './fixtures/relationship-comparison.fixture.json' with { type: 'json' };
 
 const BUNDLE_URL = 'https://small.fixture.test/okf-bundle.json';
 
@@ -713,22 +714,7 @@ test('Links compares source assertions and inference with evidence and shareable
   const published = 'https://inference.fixture.test/source/a-to-b';
   await context.route(url, route => route.fulfill({
     contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
-    body: JSON.stringify({
-      okf_version: '0.2',
-      title: 'Comparison fixture',
-      nodes: {
-        a: { id: 'a', title: 'Class A', type: 'Class' },
-        b: { id: 'b', title: 'Class B', type: 'Class' },
-        c: { id: 'c', title: 'Class C', type: 'Class' }
-      },
-      relationships: [
-        { id: support, source: 'a', target: 'b', kind: 'subclass of', assertion_status: 'official', evidence: [published] },
-        { id: 'urn:fixture:assertion:b-to-c', source: 'b', target: 'c', kind: 'subclass of', assertion_status: 'official' },
-        { id: 'urn:fixture:inferred:a-to-c', source: 'a', target: 'c', kind: 'subclass of', assertion_status: 'inferred',
-          rule, derivation_activity: activity, supporting_assertions: [support, 'urn:fixture:assertion:b-to-c'] },
-        { id: 'urn:fixture:normalised', source: 'c', target: 'b', kind: 'catalogue cross-reference', assertion_status: 'normalized' }
-      ]
-    })
+    body: JSON.stringify(relationshipComparison)
   }));
   await page.goto('?' + new URLSearchParams({ bundle: url, view: 'links' }));
   const comparison = page.getByRole('region', { name: 'Assertion status comparison' });
@@ -751,6 +737,66 @@ test('Links compares source assertions and inference with evidence and shareable
   await expect(details.locator(`a[href="${published}"]`)).toBeVisible();
   await page.goBack();
   await expect(details.getByText(rule, { exact: true })).toBeVisible();
+});
+
+test('Graph relationship details follow the selected edge after Back from a reloaded relationship', async ({ context, page }) => {
+  const url = 'https://inference.fixture.test/okf-bundle.json';
+  const discardScrollCache = 'okf-test:discard-scroll-cache';
+  const pageErrors: string[] = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+  await context.route(url, route => route.fulfill({
+    contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
+    body: JSON.stringify(relationshipComparison)
+  }));
+  await page.addInitScript(marker => {
+    if (sessionStorage.getItem(marker)) {
+      sessionStorage.removeItem(marker);
+      sessionStorage.removeItem('sveltekit:history-info');
+    }
+  }, discardScrollCache);
+  await page.goto('?' + new URLSearchParams({ bundle: url, view: 'graph' }) + '#a');
+
+  const graph = page.getByRole('group', { name: 'OKF graph' });
+  const details = page.getByRole('complementary', { name: 'Record details' });
+  const relationshipInUrl = () => new URL(page.url()).searchParams.get('inspect.relationship');
+  const first = 'id:urn:fixture:assertion:a-to-b';
+  const inferred = 'id:urn:fixture:inferred:a-to-c';
+  const normalised = 'id:urn:fixture:normalised';
+  await graph.locator('.edge-hit[data-edge="a>b:subclass of"]').dispatchEvent('click');
+  await expect.poll(relationshipInUrl).toBe(first);
+  await graph.locator('.edge-hit[data-edge="a>c:subclass of"]').dispatchEvent('click');
+  await expect.poll(relationshipInUrl).toBe(inferred);
+
+  // Discard the optional scroll cache while keeping the browser history entries.
+  await page.evaluate(marker => sessionStorage.setItem(marker, '1'), discardScrollCache);
+  await page.reload();
+  await expect(details.getByRole('heading', { name: 'Class A → Class C' })).toBeVisible();
+
+  // Select the next edge as the browser restores the previous entry.
+  const restored = await page.evaluate(selector => new Promise<string | null>((resolve, reject) => {
+    window.addEventListener('popstate', () => {
+      const previous = new URL(location.href).searchParams.get('inspect.relationship');
+      const edge = document.querySelector(selector);
+      if (!edge) {
+        reject(new Error('The restored Graph is missing the cross-reference edge.'));
+        return;
+      }
+      edge.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      resolve(previous);
+    }, { once: true });
+    window.history.back();
+  }), 'svg.graph .edge-hit[data-edge="c>b:catalogue cross-reference"]');
+  expect(restored).toBe(first);
+  await expect(details.getByRole('heading', { name: 'Class C → Class B' })).toBeVisible();
+  await expect.poll(relationshipInUrl).toBe(normalised);
+
+  await page.goBack();
+  await expect.poll(relationshipInUrl).toBe(first);
+  await expect(details.getByRole('heading', { name: 'Class A → Class B' })).toBeVisible();
+  await page.goForward();
+  await expect.poll(relationshipInUrl).toBe(normalised);
+  await expect(details.getByRole('heading', { name: 'Class C → Class B' })).toBeVisible();
+  expect(pageErrors).toEqual([]);
 });
 
 test('OKF 0.3 shows verification history and opens the replacement concept', async ({ context, page }) => {

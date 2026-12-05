@@ -1,0 +1,43 @@
+{
+  "okf_version": "0.2",
+  "title": "Comparison fixture",
+  "nodes": {
+    "a": { "id": "a", "title": "Class A", "type": "Class" },
+    "b": { "id": "b", "title": "Class B", "type": "Class" },
+    "c": { "id": "c", "title": "Class C", "type": "Class" }
+  },
+  "relationships": [
+    {
+      "id": "urn:fixture:assertion:a-to-b",
+      "source": "a",
+      "target": "b",
+      "kind": "subclass of",
+      "assertion_status": "official",
+      "evidence": ["https://inference.fixture.test/source/a-to-b"]
+    },
+    {
+      "id": "urn:fixture:assertion:b-to-c",
+      "source": "b",
+      "target": "c",
+      "kind": "subclass of",
+      "assertion_status": "official"
+    },
+    {
+      "id": "urn:fixture:inferred:a-to-c",
+      "source": "a",
+      "target": "c",
+      "kind": "subclass of",
+      "assertion_status": "inferred",
+      "rule": "urn:okf:rule:subclass-transitive:v1",
+      "derivation_activity": "urn:okf:inference-activity:fixture",
+      "supporting_assertions": ["urn:fixture:assertion:a-to-b", "urn:fixture:assertion:b-to-c"]
+    },
+    {
+      "id": "urn:fixture:normalised",
+      "source": "c",
+      "target": "b",
+      "kind": "catalogue cross-reference",
+      "assertion_status": "normalized"
+    }
+  ]
+}

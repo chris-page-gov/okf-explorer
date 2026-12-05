@@ -19,7 +19,7 @@
     "properties": [
       {
         "name": "okf:pnpm-lock-sha256",
-        "value": "3b7d5610daef8d4773c2f65e3130cf23aa9c9e067e7a3cfe425d004d0d32140d"
+        "value": "6cb3ac16e53257534391dd0689b06dc97b65668560324233a708ac37b754fad3"
       }
     ],
     "tools": {
@@ -628,6 +628,16 @@
         {
           "alg": "SHA-512",
           "content": "d06052378ad1fc8a6d338d09e649e5da553f0454cfe14e6617e757044e55c87b81239f9b7ff66cdd8ceb0152abaa2759f42463f4d51a1dbd2bc7314d91f530ea"
+        }
+      ],
+      "properties": [
+        {
+          "name": "okf:pnpm:patch-path",
+          "value": "patches/@sveltejs__kit@3.4.0.patch"
+        },
+        {
+          "name": "okf:pnpm:patch-sha256",
+          "value": "c836a6fac3705f8b40eba84bcd7c09c75b5d51dc6cd65f0bd650d87d22e9e33e"
         }
       ]
     },

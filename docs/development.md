@@ -56,6 +56,14 @@ historical `python3` fixture declarations bound into their candidate evidence;
 current root workflows do not execute those strings, and their exact bytes are
 regression locked until that publication unit is versioned independently.
 
+### Check the walkthrough register
+
+Run `uv run --locked python scripts/build_walkthrough_register.py --check` from
+a Git checkout. The check verifies the shared Reader version and SHA-256
+against the package at the commit recorded in the register. A shallow checkout
+can fetch the current release pin with `git fetch --depth=1 origin tag v0.9.2`
+before running the check offline.
+
 ## Read Locally
 
 Run `uv run --locked python scripts/build_site.py`, serve `_site/` as the local
@@ -188,6 +196,9 @@ When `apps/okf-explorer/build/` exists,
 root `index.html` is the learning hub; bundle-bearing root URLs redirect to `explore/` and preserve query-string and hash
 routes, so published root links use the canonical Svelte Explorer. The old
 dependency-free Explorer is copied to `_site/legacy/`.
+
+The [local Bombadil trial](bombadil-trial.md) explores more action sequences
+on the synthetic ONS facet fixture.
 
 ## Validate And Build
 

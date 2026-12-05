@@ -2,9 +2,10 @@
 
 ## Unreleased — graph walkthrough
 
-- Catalogue GCA procurement with its walkthrough and artefacts. Refresh public owner discovery.
-- Add an Explorer graph guide for relationships, filters and stacks, with links to
-  the Hansard contribution and search graphs.
+- Add GCA procurement walkthrough and artefacts. Refresh public owner discovery.
+- Explain Graph relationships, filters and stacks. Link Hansard contribution and search graphs.
+- [Bombadil and Graph history](docs/bombadil-trial.md).
+- Verify the Reader release at its pinned commit.
 - Register the live Land Registry 0.4.0 Form DB guide and question packet, with
   separate Core 0.3 source and Core 0.2 graph evidence.
 - Register the [GIS LIDS walkthrough](docs/walkthrough-register/chris-page-gov/gis-ai-go.md#guide-gis-lids-identifier-links) with verified Core 0.3 evidence.
@@ -30,7 +31,7 @@ Reader **v0.9.2**, released on 25 November 2026, added portable context navigati
 
 ## 2026 history
 
-The entries below preserve the order and release labels recorded through 28 November. Some changes were recorded as unreleased. Longer entries continue on the next linked part.
+Entries retain their order and release labels through 28 November. Longer entries continue in later parts.
 
 - <a name="unreleased--gis-core-03-public-catalogue-preview"></a><a name="unreleased--uk-living-core-03-public-review-preview"></a><a name="unreleased--dated-catalogue-and-hansard-observations"></a><a name="unreleased--walkthrough-register-corrections"></a><a name="unreleased--release-evidence-compatibility-preflight"></a>[GIS Core 0.3 public catalogue preview to release-evidence compatibility preflight](docs/history/changelog/2026/part-01.md)
 - <a name="unreleased--central-public-walkthrough-register"></a><a name="v092--25-november-2026--portable-context-navigation-and-release-binding"></a><a name="unreleased--core-03-federations"></a><a name="unreleased--four-profile-fixture-walkthroughs"></a><a name="unreleased--selective-heritage-walkthrough-builds"></a>[central public walkthrough register to selective Heritage walkthrough builds](docs/history/changelog/2026/part-02.md)

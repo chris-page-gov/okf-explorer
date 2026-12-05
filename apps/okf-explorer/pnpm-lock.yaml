@@ -12,6 +12,9 @@ overrides:
   '@sveltejs/vite-plugin-svelte@7.3.1>deepmerge': '-'
 
 patchedDependencies:
+  '@sveltejs/kit@3.4.0':
+    hash: c836a6fac3705f8b40eba84bcd7c09c75b5d51dc6cd65f0bd650d87d22e9e33e
+    path: patches/@sveltejs__kit@3.4.0.patch
   '@sveltejs/vite-plugin-svelte@7.3.1':
     hash: f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c
     path: patches/@sveltejs__vite-plugin-svelte@7.3.1.patch
@@ -35,10 +38,10 @@ importers:
         version: 1.64.1
       '@sveltejs/adapter-static':
         specifier: 4.0.1
-        version: 4.0.1(@sveltejs/kit@3.4.0(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))
+        version: 4.0.1(@sveltejs/kit@3.4.0(patch_hash=c836a6fac3705f8b40eba84bcd7c09c75b5d51dc6cd65f0bd650d87d22e9e33e)(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))
       '@sveltejs/kit':
         specifier: ^3.4.0
-        version: 3.4.0(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))
+        version: 3.4.0(patch_hash=c836a6fac3705f8b40eba84bcd7c09c75b5d51dc6cd65f0bd650d87d22e9e33e)(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))
       '@sveltejs/vite-plugin-svelte':
         specifier: 7.3.1
         version: 7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))
@@ -969,11 +972,11 @@ snapshots:
     dependencies:
       acorn: 8.19.0
 
-  '@sveltejs/adapter-static@4.0.1(@sveltejs/kit@3.4.0(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))':
+  '@sveltejs/adapter-static@4.0.1(@sveltejs/kit@3.4.0(patch_hash=c836a6fac3705f8b40eba84bcd7c09c75b5d51dc6cd65f0bd650d87d22e9e33e)(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))':
     dependencies:
-      '@sveltejs/kit': 3.4.0(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))
+      '@sveltejs/kit': 3.4.0(patch_hash=c836a6fac3705f8b40eba84bcd7c09c75b5d51dc6cd65f0bd650d87d22e9e33e)(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))
 
-  '@sveltejs/kit@3.4.0(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))':
+  '@sveltejs/kit@3.4.0(patch_hash=c836a6fac3705f8b40eba84bcd7c09c75b5d51dc6cd65f0bd650d87d22e9e33e)(@sveltejs/vite-plugin-svelte@7.3.1(patch_hash=f95e0729acd995fa4cbaef1b01817162697a5f450c27f39e5be93759c841dd2c)(svelte@5.58.0)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1)))(svelte@5.58.0)(typescript@6.0.3)(vite@8.3.8(@types/node@26.6.6)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@rolldown/pluginutils': 1.1.1
