@@ -2,7 +2,7 @@
 
 ## Unreleased — graph walkthrough
 
-- Add GCA procurement walkthrough and artefacts. Refresh public owner discovery.
+- Add GCA walkthrough and artefacts, refresh owner discovery and publish 0.2.0 access.
 - Explain Graph relationships, filters and stacks. Link Hansard contribution and search graphs.
 - [Bombadil and Graph history](docs/bombadil-trial.md).
 - Verify the Reader release at its pinned commit.

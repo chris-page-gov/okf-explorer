@@ -265,12 +265,12 @@
       "visibility": "public",
       "home": "https://chris-page-gov.github.io/gca-frameworks/",
       "descriptor": "https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json",
-      "descriptor_sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c",
+      "descriptor_sha256": "fac909ee6254aed11065080b31239b2a0d1b0677572f6c3eed9341a3a9e3d3c9",
       "descriptor_schema": "okf-explorer-bundle.v0",
       "declared_okf_version": "0.3",
       "semantic_descriptor": "https://chris-page-gov.github.io/gca-frameworks/okf-bundle.yamlld",
-      "access_note": "Independent OKF+ research preview covering the procurement lifecycle, five recent frameworks and their official sources. The walkthrough distinguishes the GCA Marketplace agreement start from the expected date buyers can use it. Confirm current dates and buying routes with the linked GCA guidance.",
-      "observed_on": "2026-12-03",
+      "access_note": "Independent OKF+ version 0.2.0 covers the procurement lifecycle and 375 catalogue agreements, including 325 frameworks or planned frameworks, observed on 3 December 2026. The producer site includes seven catalogue facets, 15 procurement personas and the Marketplace walkthrough. Confirm current buyer access and buying routes with the linked GCA guidance.",
+      "observed_on": "2026-12-06",
       "explorer_record": "walkthrough.md",
       "walkthrough": "https://chris-page-gov.github.io/gca-frameworks/walkthrough.html",
       "artefacts": {
@@ -278,9 +278,9 @@
         "evidence_packet": "https://chris-page-gov.github.io/gca-frameworks/ai-context.md",
         "publication_snapshot": "https://chris-page-gov.github.io/gca-frameworks/preview.json"
       },
-      "equivalent_raw_descriptor": "https://raw.githubusercontent.com/chris-page-gov/gca-frameworks/7e998fa5cf888f79ec6ef14ab5e7ab2a0e2e8e87/okf-bundle.json",
-      "raw_descriptor_sha256": "e19a24acddcb15c3427386cdf7f55e91fbd72918254258664a6fc922c5dea62c",
-      "verification": "The Core 0.3 descriptor matched the pinned Pages snapshot. The producer walkthrough opened in a browser, and its Explorer record led to the GCA Marketplace dates, the official source and the procedure for awarding a call-off."
+      "equivalent_raw_descriptor": "https://raw.githubusercontent.com/chris-page-gov/gca-frameworks/eeabf7ea9d3f6e7f791fa6ac8da2395b02df5dac/okf-bundle.json",
+      "raw_descriptor_sha256": "fac909ee6254aed11065080b31239b2a0d1b0677572f6c3eed9341a3a9e3d3c9",
+      "verification": "The 0.2.0 Pages Reader descriptor and the commit-pinned GitHub fallback matched the published checksum. The publication snapshot identifies the source commit and records digests for the published persona pages. The persona index, a persona card and the Marketplace walkthrough opened on the producer site in a browser."
     }
   ],
   "browser_verification": "Per-entry browser checks are limited to the journeys stated in each entry. The ELS Markdown route returned HTTP 200 but Chrome reported ERR_BLOCKED_BY_CLIENT. No live Voice conversation was tested.",
