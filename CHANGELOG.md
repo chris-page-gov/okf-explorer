@@ -3,6 +3,7 @@
 ## Unreleased — graph walkthrough
 
 - Add GCA procurement walkthrough and artefacts. Refresh public owner discovery.
+- Refresh the public GCA catalogue entry for version 0.2.0 with the deployed Reader digest and its pinned GitHub fallback.
 - Explain Graph relationships, filters and stacks. Link Hansard contribution and search graphs.
 - [Bombadil and Graph history](docs/bombadil-trial.md).
 - Verify the Reader release at its pinned commit.

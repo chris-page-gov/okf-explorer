@@ -41,7 +41,7 @@ conversation has been tested for this directory.
 | UK legislation | 0.3 | [Website](https://chris-page-gov.github.io/okf-uk-legislation/) | [Read descriptor](https://chris-page-gov.github.io/okf-uk-legislation/okf-explorer.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-uk-legislation/walkthroughs/legislation/) | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-uk-legislation/b5d9cd7a27d8bcf6b0fa971791d893e6f329a3e8/bundle/okf-explorer.json) |
 | A Life in the UK | 0.2 | [Website](https://chris-page-gov.github.io/okf-uk-living/) | [Read descriptor](https://chris-page-gov.github.io/okf-uk-living/okf-explorer.json); [Core 0.3 preview page](https://chris-page-gov.github.io/okf-uk-living/core-0.3-preview/); [descriptor](https://chris-page-gov.github.io/okf-uk-living/okf-explorer-core-0.3.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-uk-living/core-0.3-preview/) | See access limit below |
 | OS and ONS geospatial knowledge | 0.3 | [Website](https://chris-page-gov.github.io/gis-ai-go/) | [Read descriptor](https://chris-page-gov.github.io/gis-ai-go/gis/explorer/okf-explorer.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-explorer/docs/walkthroughs/gis-lids-identifier-links.html) | See access limit below |
-| GCA procurement frameworks | 0.3 | [Website](https://chris-page-gov.github.io/gca-frameworks/) | [Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fgca-frameworks%2Fokf-bundle.json#walkthrough.md) · [Read descriptor](https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json) | [Source-linked guide](https://chris-page-gov.github.io/gca-frameworks/walkthrough.html) | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/gca-frameworks/7e998fa5cf888f79ec6ef14ab5e7ab2a0e2e8e87/okf-bundle.json) |
+| GCA procurement frameworks | 0.3 | [Website](https://chris-page-gov.github.io/gca-frameworks/) | [Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fgca-frameworks%2Fokf-bundle.json#walkthrough.md) · [Read descriptor](https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json) | [Source-linked guide](https://chris-page-gov.github.io/gca-frameworks/walkthrough.html) | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/gca-frameworks/eeabf7ea9d3f6e7f791fa6ac8da2395b02df5dac/okf-bundle.json) |
 
 ## Access limits and semantic entrypoints
 
@@ -188,7 +188,7 @@ Checked on 28 November 2026. Independent public read-back matched the deployed d
 
 ### GCA procurement frameworks
 
-Independent OKF+ research preview covering the procurement lifecycle, five recent frameworks and their official sources. The walkthrough distinguishes the GCA Marketplace agreement start from the expected date buyers can use it. Confirm current dates and buying routes with the linked GCA guidance.
+Independent OKF+ version 0.2.0 covers the procurement lifecycle and 375 catalogue agreements, including 325 frameworks or planned frameworks, observed on 3 December 2026. The producer site includes seven catalogue facets, 15 procurement personas and the Marketplace walkthrough. Confirm current buyer access and buying routes with the linked GCA guidance.
 
 [Semantic descriptor](https://chris-page-gov.github.io/gca-frameworks/okf-bundle.yamlld) · [Source repository](https://github.com/chris-page-gov/gca-frameworks)
 
@@ -198,7 +198,7 @@ Independent OKF+ research preview covering the procurement lifecycle, five recen
 
 [Download the bundle (ZIP)](https://chris-page-gov.github.io/gca-frameworks/gca-procurement-okfplus.zip) · [Read the portable evidence packet](https://chris-page-gov.github.io/gca-frameworks/ai-context.md) · [Check the publication snapshot](https://chris-page-gov.github.io/gca-frameworks/preview.json)
 
-Checked on 3 December 2026. The Core 0.3 descriptor matched the pinned Pages snapshot. The producer walkthrough opened in a browser, and its Explorer record led to the GCA Marketplace dates, the official source and the procedure for awarding a call-off.
+Checked on 6 December 2026. The 0.2.0 Pages Reader descriptor and the commit-pinned GitHub fallback matched the published checksum. The publication snapshot identifies the source commit and records digests for the published persona pages. The persona index, a persona card and the Marketplace walkthrough opened on the producer site in a browser.
 
 ## Use with ChatGPT Voice
 
