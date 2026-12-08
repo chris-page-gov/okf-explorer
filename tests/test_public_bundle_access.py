@@ -89,7 +89,12 @@ class PublicBundleAccessTests(unittest.TestCase):
 
     def test_directory_preserves_known_access_boundaries(self):
         rows = {b["repository"].rsplit("/", 1)[-1]: b for b in access.load()["bundles"]}
-        self.assertEqual(len(rows), 15)
+        self.assertEqual(len(rows), 16)
+        curriculum = rows["okf-uk-national-curriculum"]
+        self.assertEqual(curriculum["declared_okf_version"], "0.3")
+        self.assertEqual(curriculum["descriptor_sha256"], curriculum["raw_descriptor_sha256"])
+        self.assertEqual(curriculum["descriptor"], curriculum["home"] + "okf-explorer.json")
+        self.assertEqual(curriculum["walkthrough"], curriculum["home"] + "walkthroughs.html")
         self.assertNotIn("equivalent_raw_descriptor", rows["okf-ons"])
         self.assertNotIn("equivalent_raw_descriptor", rows["okf-uk-living"])
         self.assertIn("/combined/okf-explorer.json", rows["okf-dwp"]["descriptor"])
