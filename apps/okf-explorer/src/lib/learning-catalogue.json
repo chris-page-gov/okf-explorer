@@ -100,6 +100,24 @@
     "explorer_url": "https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json#overview"
   },
   {
+    "id": "england-curriculum-ai-comparison",
+    "bundle_id": "england-curriculum-ai-comparison",
+    "title": "AI curriculum evidence",
+    "kind": "bundle",
+    "group": "Use knowledge at work",
+    "audience": "teachers, curriculum designers, researchers and consultation respondents",
+    "question": "Does a proposed England statement require the same performance as an international AI competency?",
+    "access": "Select a mapping, inspect both endpoints and source locators, then compare the proposal, status and edition.",
+    "limit": "Independent editorial mappings and a close-read sample. Pupil outcomes and individual statement authorship remain open.",
+    "guide": "docs/england-curriculum.md",
+    "readiness": "Direct semantic and compact graph import checked in the Reader. Two local model trials are documented.",
+    "explorer": {
+      "route": "overview"
+    },
+    "source": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+    "explorer_url": "https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fdata%2Fai-comparison-explorer.json#overview"
+  },
+  {
     "id": "dwp-learning-paths",
     "kind": "bundle",
     "title": "DWP learning paths",

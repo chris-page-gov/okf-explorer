@@ -292,13 +292,16 @@
       "descriptor_schema": "okf-explorer-large-corpus.v1",
       "declared_okf_version": "0.3",
       "semantic_descriptor": "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-bundle.yamlld",
-      "access_note": "England consultation proposals for first teaching in 2028. Explore subject, stage, year, record type, draft status and pupil tier. Each worked question links a constituent task to a timeline, a directed graph and the pinned evidence.",
+      "access_note": "England consultation proposals for first teaching in 2028. Explore subject, stage, year, record type, draft status and pupil tier. Each worked question links a constituent task to a timeline, a directed graph and the pinned evidence. The AI curriculum comparison has a separate Reader entry and a downloadable evidence packet.",
       "observed_on": "2026-12-08",
       "explorer_record": "records/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4.md",
       "walkthrough": "https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html",
       "equivalent_raw_descriptor": "https://raw.githubusercontent.com/chris-page-gov/okf-uk-national-curriculum/86e8faa71c82a35704ff95cc8c36113aeeedac37/okf-explorer.json",
       "raw_descriptor_sha256": "9f033ffc880df970b9d00ec099ea776a97d2b7a2c38cc54b8f597678cbf04465",
-      "verification": "The complete public descriptor matched its commit-pinned fallback. The producer’s public browser receipt tested both the 7,932-record projection and its compact computing example, and followed a relationship to its source."
+      "verification": "The complete public descriptor matched its commit-pinned fallback. The producer’s public browser receipt tested both the 7,932-record projection and its compact computing example, and followed a relationship to its source.",
+      "artefacts": {
+        "evidence_packet": "https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.json"
+      }
     }
   ],
   "browser_verification": "Per-entry browser checks are limited to the journeys stated in each entry. The ELS Markdown route returned HTTP 200 but Chrome reported ERR_BLOCKED_BY_CLIENT. No live Voice conversation was tested.",

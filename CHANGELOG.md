@@ -2,7 +2,7 @@
 
 ## Unreleased — graph walkthrough
 
-- Register [England’s draft curriculum](docs/england-curriculum.md).
+- Register [England’s draft curriculum](docs/england-curriculum.md) and admit its [international AI competency comparison](docs/england-curriculum.md#compare-the-draft-with-international-ai-frameworks).
 
 - Publish GCA 0.2.0 walkthrough, artefacts and discovery.
 - Explain Graph relationships, filters, stacks and Hansard graphs.

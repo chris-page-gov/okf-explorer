@@ -85,6 +85,18 @@ application is not a bundle descriptor, and an entry is not a conformance claim.
 
 [Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json#overview) · [Follow the exercise or guide](../../docs/england-curriculum.md) · [Producer and source material](https://github.com/chris-page-gov/okf-uk-national-curriculum)
 
+### AI curriculum evidence
+
+**For:** teachers, curriculum designers, researchers and consultation respondents. **Kind:** bundle. **Readiness:** Direct semantic and compact graph import checked in the Reader. Two local model trials are documented.
+
+**Try:** Does a proposed England statement require the same performance as an international AI competency?
+
+**Use with AI:** Select a mapping, inspect both endpoints and source locators, then compare the proposal, status and edition.
+
+**Limit:** Independent editorial mappings and a close-read sample. Pupil outcomes and individual statement authorship remain open.
+
+[Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fdata%2Fai-comparison-explorer.json#overview) · [Follow the exercise or guide](../../docs/england-curriculum.md) · [Producer and source material](https://github.com/chris-page-gov/okf-uk-national-curriculum)
+
 ### DWP learning paths
 
 **For:** advisers, policy reviewers, evidence reviewers and service designers. **Kind:** bundle. **Readiness:** Local curriculum and assessment journeys checked on 22 September 2026; specialist validation remains open.
