@@ -203,13 +203,15 @@ Checked on 6 December 2026. The 0.2.0 Pages Reader descriptor and the commit-pin
 
 ### Draft national curriculum for England
 
-England consultation proposals for first teaching in 2028. Explore subject, stage, year, record type, draft status and pupil tier. Each worked question links a constituent task to a timeline, a directed graph and the pinned evidence.
+England consultation proposals for first teaching in 2028. Explore subject, stage, year, record type, draft status and pupil tier. Each worked question links a constituent task to a timeline, a directed graph and the pinned evidence. The AI curriculum comparison has a separate Reader entry and a downloadable evidence packet.
 
 [Semantic descriptor](https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-bundle.yamlld) · [Source repository](https://github.com/chris-page-gov/okf-uk-national-curriculum)
 
 [Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json#records/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4.md)
 
 [Source-linked question walkthrough](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html)
+
+[Read the portable evidence packet](https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.json)
 
 Checked on 8 December 2026. The complete public descriptor matched its commit-pinned fallback. The producer’s public browser receipt tested both the 7,932-record projection and its compact computing example, and followed a relationship to its source.
 

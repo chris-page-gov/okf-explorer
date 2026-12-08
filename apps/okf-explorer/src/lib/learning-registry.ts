@@ -91,5 +91,15 @@ export const learningRegistry: BundleRegistryEntry[] = [
     "version": "0.1.0",
     "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json",
     "home_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/"
+  },
+  {
+    "id": "https://chris-page-gov.github.io/okf-explorer/bundles/england-curriculum-ai-comparison",
+    "title": "AI curriculum evidence",
+    "description": "Independent comparison of England’s consultation draft with international AI frameworks. Follow directional mappings, source evidence and classroom proposals.",
+    "kind": "curriculum-evidence",
+    "status": "preview",
+    "version": "0.1.0",
+    "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison-explorer.json",
+    "home_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/ai-comparison.html"
   }
 ];

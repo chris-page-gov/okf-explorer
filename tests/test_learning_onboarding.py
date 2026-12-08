@@ -59,10 +59,12 @@ class LearningCatalogueTest(unittest.TestCase):
 
     def test_launch_links_use_admitted_identity_and_explicit_reviewed_variant(self):
         entries = learning_catalogue.resolve_catalogue(self.entries, self.bundles)
-        self.assertEqual(8, sum('explorer_url' in entry for entry in entries))
+        self.assertEqual(9, sum('explorer_url' in entry for entry in entries))
         curriculum = next(entry for entry in entries if entry['id'] == 'england-curriculum')
         self.assertIn('okf-uk-national-curriculum%2Fokf-explorer.json', curriculum['explorer_url'])
         self.assertTrue(curriculum['explorer_url'].endswith('#overview'))
+        ai = next(entry for entry in entries if entry['id'] == 'england-curriculum-ai-comparison')
+        self.assertIn('data%2Fai-comparison-explorer.json', ai['explorer_url'])
         dwp = next(entry for entry in entries if entry['title'] == 'DWP learning paths')
         self.assertIn('okf-dwp%2Fmain%2Fcombined%2Fokf-explorer.json', dwp['explorer_url'])
         self.assertTrue(dwp['explorer_url'].endswith('#overview'))

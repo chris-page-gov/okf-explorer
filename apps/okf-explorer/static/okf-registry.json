@@ -153,6 +153,23 @@
       "title": "Draft national curriculum for England",
       "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json",
       "version": "0.1.0"
+    },
+    {
+      "description": "Independent comparison of England’s consultation draft with international AI frameworks. Follow directional mappings, source evidence and classroom proposals.",
+      "documentation_url": "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/docs/ai-comparison/walkthrough.md",
+      "home_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/ai-comparison.html",
+      "id": "https://chris-page-gov.github.io/okf-explorer/bundles/england-curriculum-ai-comparison",
+      "kind": "curriculum-evidence",
+      "label": "AI curriculum evidence",
+      "license": "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/LICENSE_DECISIONS.md",
+      "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
+      "publisher": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+      "repository_url": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+      "semantic_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison.yamlld",
+      "status": "preview",
+      "title": "AI curriculum evidence",
+      "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/data/ai-comparison-explorer.json",
+      "version": "0.1.0"
     }
   ],
   "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v1/",
