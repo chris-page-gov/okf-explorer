@@ -81,6 +81,25 @@
     "source": "https://github.com/chris-page-gov/gds-local-hackathon-20260909-early-years"
   },
   {
+    "id": "england-curriculum",
+    "kind": "bundle",
+    "title": "Draft national curriculum for England",
+    "group": "Use knowledge at work",
+    "audience": "learners, carers, educators, curriculum researchers and data teams",
+    "question": "How can you check a proposed curriculum statement, its scope and the status of its example?",
+    "access": "Choose a persona and question, read its timeline, filter the directed graph and inspect the cited source.",
+    "limit": "England consultation edition. Classroom trials and independent human marking remain open.",
+    "guide": "docs/england-curriculum.md",
+    "readiness": "Public source edition and relationship evidence verified in the Explorer browser.",
+    "bundle_id": "england-curriculum",
+    "explorer": {
+      "query": "",
+      "route": "overview"
+    },
+    "source": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+    "explorer_url": "https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json#overview"
+  },
+  {
     "id": "dwp-learning-paths",
     "kind": "bundle",
     "title": "DWP learning paths",

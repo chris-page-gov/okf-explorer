@@ -2,10 +2,12 @@
 
 ## Unreleased — graph walkthrough
 
-- Add GCA walkthrough and artefacts, refresh owner discovery and publish 0.2.0 access.
-- Explain Graph relationships, filters and stacks. Link Hansard contribution and search graphs.
+- Register [England’s draft curriculum](docs/england-curriculum.md).
+
+- Publish GCA 0.2.0 walkthrough, artefacts and discovery.
+- Explain Graph relationships, filters, stacks and Hansard graphs.
 - [Bombadil and Graph history](docs/bombadil-trial.md).
-- Verify the Reader release at its pinned commit.
+- Verify the pinned Reader release.
 - Register the live Land Registry 0.4.0 Form DB guide and question packet, with
   separate Core 0.3 source and Core 0.2 graph evidence.
 - Register the [GIS LIDS walkthrough](docs/walkthrough-register/chris-page-gov/gis-ai-go.md#guide-gis-lids-identifier-links) with verified Core 0.3 evidence.

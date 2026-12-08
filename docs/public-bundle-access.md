@@ -42,6 +42,7 @@ conversation has been tested for this directory.
 | A Life in the UK | 0.2 | [Website](https://chris-page-gov.github.io/okf-uk-living/) | [Read descriptor](https://chris-page-gov.github.io/okf-uk-living/okf-explorer.json); [Core 0.3 preview page](https://chris-page-gov.github.io/okf-uk-living/core-0.3-preview/); [descriptor](https://chris-page-gov.github.io/okf-uk-living/okf-explorer-core-0.3.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-uk-living/core-0.3-preview/) | See access limit below |
 | OS and ONS geospatial knowledge | 0.3 | [Website](https://chris-page-gov.github.io/gis-ai-go/) | [Read descriptor](https://chris-page-gov.github.io/gis-ai-go/gis/explorer/okf-explorer.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-explorer/docs/walkthroughs/gis-lids-identifier-links.html) | See access limit below |
 | GCA procurement frameworks | 0.3 | [Website](https://chris-page-gov.github.io/gca-frameworks/) | [Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fgca-frameworks%2Fokf-bundle.json#walkthrough.md) · [Read descriptor](https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json) | [Source-linked guide](https://chris-page-gov.github.io/gca-frameworks/walkthrough.html) | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/gca-frameworks/eeabf7ea9d3f6e7f791fa6ac8da2395b02df5dac/okf-bundle.json) |
+| Draft national curriculum for England | 0.3 | [Website](https://chris-page-gov.github.io/okf-uk-national-curriculum/) | [Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json#records/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4.md) · [Read descriptor](https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json) | [Source-linked guide](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html) | [Pinned raw descriptor](https://raw.githubusercontent.com/chris-page-gov/okf-uk-national-curriculum/86e8faa71c82a35704ff95cc8c36113aeeedac37/okf-explorer.json) |
 
 ## Access limits and semantic entrypoints
 
@@ -199,6 +200,18 @@ Independent OKF+ version 0.2.0 covers the procurement lifecycle and 375 catalogu
 [Download the bundle (ZIP)](https://chris-page-gov.github.io/gca-frameworks/gca-procurement-okfplus.zip) · [Read the portable evidence packet](https://chris-page-gov.github.io/gca-frameworks/ai-context.md) · [Check the publication snapshot](https://chris-page-gov.github.io/gca-frameworks/preview.json)
 
 Checked on 6 December 2026. The 0.2.0 Pages Reader descriptor and the commit-pinned GitHub fallback matched the published checksum. The publication snapshot identifies the source commit and records digests for the published persona pages. The persona index, a persona card and the Marketplace walkthrough opened on the producer site in a browser.
+
+### Draft national curriculum for England
+
+England consultation proposals for first teaching in 2028. Explore subject, stage, year, record type, draft status and pupil tier. Each worked question links a constituent task to a timeline, a directed graph and the pinned evidence.
+
+[Semantic descriptor](https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-bundle.yamlld) · [Source repository](https://github.com/chris-page-gov/okf-uk-national-curriculum)
+
+[Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json#records/contentdescriptor-understand-that-information-produced-by-ai-technology-may-d0206bb4.md)
+
+[Source-linked question walkthrough](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html)
+
+Checked on 8 December 2026. The complete public descriptor matched its commit-pinned fallback. The producer’s public browser receipt tested both the 7,932-record projection and its compact computing example, and followed a relationship to its source.
 
 ## Use with ChatGPT Voice
 
