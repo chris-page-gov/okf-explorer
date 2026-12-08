@@ -136,6 +136,23 @@
       "title": "DWP learning paths",
       "url": "https://raw.githubusercontent.com/chris-page-gov/okf-dwp/main/combined/okf-explorer.json",
       "version": "2026.09.22"
+    },
+    {
+      "description": "A source-linked edition of the consultation proposals for first teaching in 2028, with question walkthroughs and an evaluation harness.",
+      "documentation_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html",
+      "home_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/",
+      "id": "https://chris-page-gov.github.io/okf-explorer/bundles/england-curriculum",
+      "kind": "large-corpus",
+      "label": "Draft national curriculum for England",
+      "license": "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/LICENSE_DECISIONS.md",
+      "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/",
+      "publisher": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+      "repository_url": "https://github.com/chris-page-gov/okf-uk-national-curriculum",
+      "semantic_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-bundle.yamlld",
+      "status": "preview",
+      "title": "Draft national curriculum for England",
+      "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json",
+      "version": "0.1.0"
     }
   ],
   "profile": "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v1/",

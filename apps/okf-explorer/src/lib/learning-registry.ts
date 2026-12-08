@@ -81,5 +81,15 @@ export const learningRegistry: BundleRegistryEntry[] = [
     "version": "2026.09.22",
     "url": "https://raw.githubusercontent.com/chris-page-gov/okf-dwp/main/combined/okf-explorer.json",
     "home_url": "https://chris-page-gov.github.io/okf-dwp/"
+  },
+  {
+    "id": "https://chris-page-gov.github.io/okf-explorer/bundles/england-curriculum",
+    "title": "Draft national curriculum for England",
+    "description": "A source-linked edition of the consultation proposals for first teaching in 2028, with question walkthroughs and an evaluation harness.",
+    "kind": "large-corpus",
+    "status": "preview",
+    "version": "0.1.0",
+    "url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json",
+    "home_url": "https://chris-page-gov.github.io/okf-uk-national-curriculum/"
   }
 ];

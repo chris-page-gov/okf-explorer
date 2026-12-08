@@ -73,6 +73,18 @@ application is not a bundle descriptor, and an entry is not a conformance claim.
 
 ## Use knowledge at work
 
+### Draft national curriculum for England
+
+**For:** learners, carers, educators, curriculum researchers and data teams. **Kind:** bundle. **Readiness:** Public source edition and relationship evidence verified in the Explorer browser.
+
+**Try:** How can you check a proposed curriculum statement, its scope and the status of its example?
+
+**Use with AI:** Choose a persona and question, read its timeline, filter the directed graph and inspect the cited source.
+
+**Limit:** England consultation edition. Classroom trials and independent human marking remain open.
+
+[Open in Explorer](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json#overview) · [Follow the exercise or guide](../../docs/england-curriculum.md) · [Producer and source material](https://github.com/chris-page-gov/okf-uk-national-curriculum)
+
 ### DWP learning paths
 
 **For:** advisers, policy reviewers, evidence reviewers and service designers. **Kind:** bundle. **Readiness:** Local curriculum and assessment journeys checked on 22 September 2026; specialist validation remains open.

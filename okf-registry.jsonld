@@ -328,6 +328,49 @@
           "version": [
             "2026.09.22"
           ]
+        },
+        {
+          "@id": "https://chris-page-gov.github.io/okf-explorer/bundles/england-curriculum",
+          "@type": "okf:Bundle",
+          "conformsTo": [
+            "https://chris-page-gov.github.io/okf-explorer/profile/bundle-wiki/v2/"
+          ],
+          "description": [
+            "A source-linked edition of the consultation proposals for first teaching in 2028, with question walkthroughs and an evaluation harness."
+          ],
+          "descriptor": [
+            "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json"
+          ],
+          "documentation": [
+            "https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html"
+          ],
+          "home": [
+            "https://chris-page-gov.github.io/okf-uk-national-curriculum/"
+          ],
+          "license": [
+            "https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/LICENSE_DECISIONS.md"
+          ],
+          "publisher": [
+            "https://github.com/chris-page-gov/okf-uk-national-curriculum"
+          ],
+          "recordTypeLabel": [
+            "large-corpus"
+          ],
+          "repository": [
+            "https://github.com/chris-page-gov/okf-uk-national-curriculum"
+          ],
+          "semanticDescriptor": [
+            "https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-bundle.yamlld"
+          ],
+          "status": [
+            "preview"
+          ],
+          "title": [
+            "Draft national curriculum for England"
+          ],
+          "version": [
+            "0.1.0"
+          ]
         }
       ],
       "conformsTo": [
@@ -337,7 +380,7 @@
         "Curated registry of independently publishable OKF bundle examples."
       ],
       "modified": [
-        "2026-08-18T00:00:00Z"
+        "2026-12-08T00:00:00Z"
       ],
       "title": [
         "OKF Explorer Registry"

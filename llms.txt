@@ -40,6 +40,8 @@ Verification varies by bundle; read each entry's dated record. Voice access is n
 - [OS and ONS geospatial knowledge source-linked walkthrough](https://chris-page-gov.github.io/okf-explorer/docs/walkthroughs/gis-lids-identifier-links.html): Open the source trail and follow the guide's stated limits.
 - [GCA procurement frameworks](https://chris-page-gov.github.io/gca-frameworks/okf-bundle.json): Independent OKF+ version 0.2.0 covers the procurement lifecycle and 375 catalogue agreements, including 325 frameworks or planned frameworks, observed on 3 December 2026. The producer site includes seven catalogue facets, 15 procurement personas and the Marketplace walkthrough. Confirm current buyer access and buying routes with the linked GCA guidance.
 - [GCA procurement frameworks source-linked walkthrough](https://chris-page-gov.github.io/gca-frameworks/walkthrough.html): Open the source trail and follow the guide's stated limits.
+- [Draft national curriculum for England](https://chris-page-gov.github.io/okf-uk-national-curriculum/okf-explorer.json): England consultation proposals for first teaching in 2028. Explore subject, stage, year, record type, draft status and pupil tier. Each worked question links a constituent task to a timeline, a directed graph and the pinned evidence.
+- [Draft national curriculum for England source-linked walkthrough](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html): Open the source trail and follow the guide's stated limits.
 
 ## Pinned graphs
 

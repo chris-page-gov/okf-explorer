@@ -2,6 +2,8 @@
 
 ## Unreleased — graph walkthrough
 
+- Register the [draft national curriculum for England](docs/england-curriculum.md) in the Reader, learning catalogue and public access directory.
+
 - Add GCA walkthrough and artefacts, refresh owner discovery and publish 0.2.0 access.
 - Explain Graph relationships, filters and stacks. Link Hansard contribution and search graphs.
 - [Bombadil and Graph history](docs/bombadil-trial.md).

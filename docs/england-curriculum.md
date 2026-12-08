@@ -1,0 +1,9 @@
+# Draft national curriculum for England
+
+The Department for Education published proposals for first teaching in 2028. Oak National Academy supplied the curriculum as linked data. The independent producer preserves that edition and adds an atlas, worked questions and source evidence. The complete bundle includes 7,932 records and 38,918 directed relationships. [Curriculum atlas](https://chris-page-gov.github.io/okf-uk-national-curriculum/) · [Source and rights](https://github.com/chris-page-gov/okf-uk-national-curriculum/blob/main/LICENSE_DECISIONS.md)
+
+Choose a constituent and a question. Follow the task timeline to its worked record, change the subject, stage or relationship, and inspect the direction and source of an assertion. The computing activity compares a statement’s proposed status with that of its example. [Question walkthroughs](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthroughs.html) · [Computing activity](https://chris-page-gov.github.io/okf-uk-national-curriculum/walkthrough.html)
+
+In Explorer, load the complete bundle to search across all subjects, or open the compact computing example for a small graph. Both routes use the same upstream edition. [Complete bundle](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-explorer.json) · [Compact example](https://chris-page-gov.github.io/okf-explorer/explore/?bundle=https%3A%2F%2Fchris-page-gov.github.io%2Fokf-uk-national-curriculum%2Fokf-bundle.json)
+
+The case library supports formative evaluation of tools and human interaction. Human observations and independent marking require participants. Consult DfE for current teaching requirements. [Evaluation harness](https://chris-page-gov.github.io/okf-uk-national-curriculum/evaluation.html) · [Current national curriculum](https://www.gov.uk/government/collections/national-curriculum)
