@@ -17,12 +17,18 @@ test('the worked life course and exercise answers are readable without JavaScrip
   try {
     const page = await context.newPage();
     browserDiagnostics.watch(page);
+    await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(indexRoute);
-    await page.locator('#main-content').getByRole('link', {
-      name: 'A fictional life in public services', exact: true
-    }).click();
+    await expect(page.locator('article h1')).toBeInViewport();
+    const lifeCourse = { name: 'A fictional life in public services', exact: true };
     const main = page.locator('#main-content');
-    await expect(main.getByRole('heading', { name: 'A fictional life in public services' })).toBeVisible();
+    const chapters = page.getByRole('navigation', { name: 'Beginner guide chapters' });
+    await page.locator('.guide-contents summary').click();
+    await expect(chapters.getByRole('link', lifeCourse)).toHaveAttribute(
+      'href', (await main.getByRole('link', lifeCourse).getAttribute('href'))!
+    );
+    await chapters.getByRole('link', lifeCourse).click();
+    await expect(main.getByRole('heading', { name: 'A fictional life in public services' })).toBeInViewport();
     await expect(main.getByRole('table').first().locator('tbody tr')).toHaveCount(10);
     await expect(main.getByText('Worked answer.', { exact: true })).toHaveCount(2);
     await expect(main.getByRole('columnheader', { name: 'Worked answer' })).toBeVisible();
@@ -180,7 +186,7 @@ test('chapter navigation forms a keyboard-accessible persistent rail', async ({ 
   expect(serious).toEqual([]);
 });
 
-test('narrow and touch layouts keep every chapter available without the rail', async ({
+test('the mobile contents open above the article and each chosen topic starts in view', async ({
   browser,
   browserName,
   baseURL,
@@ -205,23 +211,50 @@ test('narrow and touch layouts keep every chapter available without the rail', a
 
   await expect(page.locator('html')).toHaveAttribute('data-guide-sidebar-collapsed', 'false');
   await expect(page.locator('[data-guide-sidebar-pin]')).toBeHidden();
-  await expect(page.locator('.guide-sidebar li').last()).toBeVisible();
+  const chapters = page.getByRole('navigation', { name: 'Beginner guide chapters' });
+  const contents = chapters.locator('summary');
+  const list = chapters.locator('ol');
+  const title = page.locator('article h1');
+  await expect(title).toBeInViewport();
+  await expect(list).toBeHidden();
+  await expect(contents).toBeInViewport();
+  await contents.tap();
+  await expect(list).toBeVisible();
+  await expect(chapters.locator('a[aria-current="page"]')).toBeInViewport();
+  const scan = await new AxeBuilder({ page }).include('.guide-sidebar')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(scan.violations).toEqual([]);
   const pageWidth = await page.evaluate(() => ({
     client: document.documentElement.clientWidth,
     scroll: document.documentElement.scrollWidth
   }));
   expect(pageWidth.scroll).toBeLessThanOrEqual(pageWidth.client);
 
-  const firstChapter = page.getByRole('link', {
+  const firstChapter = chapters.getByRole('link', {
     name: 'The Product In Plain Language',
     exact: true
   });
-  await firstChapter.scrollIntoViewIfNeeded();
-  const box = await firstChapter.boundingBox();
-  expect(box).not.toBeNull();
-  await page.touchscreen.tap(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await firstChapter.tap();
   await expect(page).toHaveURL(new RegExp(`${firstChapterRoute}$`));
   await expect(page.locator('html')).toHaveAttribute('data-guide-sidebar-collapsed', 'false');
+  await expect(list).toBeHidden();
+  await expect(title).toBeInViewport();
+  await expect(page.locator('article p').first()).toBeInViewport();
+  await contents.tap();
+  const lastChapter = chapters.getByRole('link').last();
+  const lastTitle = await lastChapter.innerText();
+  await lastChapter.tap();
+  await expect(title).toContainText(lastTitle);
+  await expect(title).toBeInViewport();
+  await expect(list).toBeHidden();
+  await contents.tap();
+  await expect(chapters.locator('a[aria-current="page"]')).toBeInViewport();
+  await contents.tap();
+  await expect(list).toBeHidden();
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${firstChapterRoute}$`));
+  await expect(list).toBeHidden();
+  await expect(title).toBeInViewport();
 
   await page.goto(deepSectionRoute.split('#')[0]);
   await page.evaluate(() => new Promise<void>((resolve) =>
@@ -265,7 +298,25 @@ test('a 200 per cent reflow viewport and reduced motion remain usable', async ({
   expect(layout.scroll).toBeLessThanOrEqual(layout.client);
   expect(layout.scrollBehaviour).toBe('auto');
   expect(layout.pinDisplay).toBe('none');
+  const contents = page.locator('.guide-contents summary');
+  const list = page.locator('.guide-contents ol');
+  await expect(list).toBeHidden();
+  await page.goto(deepSectionRoute);
+  const section = page.locator(`#${deepSectionId}`);
+  await expect(section).toBeFocused();
+  await expect(section).toBeInViewport();
+  const position = await page.evaluate(() => window.scrollY);
+  await contents.press('Enter');
+  await expect(list).toBeVisible();
+  await expect(list.locator('a[aria-current="page"]')).toBeInViewport();
   await expect(page.locator('.guide-sidebar li').last()).toBeVisible();
+  await list.locator('a[aria-current="page"]').press('Escape');
+  await expect(list).toBeHidden();
+  await expect(contents).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY)).toBe(position);
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await expect(contents).toBeHidden();
+  await expect(page.locator('html')).toHaveAttribute('data-guide-sidebar-collapsed', 'true');
 });
 
 test('a keyboard focus indicator contrasts with both guide surfaces', async ({ page, browserName }) => {

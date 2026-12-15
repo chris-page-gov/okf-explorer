@@ -4,6 +4,9 @@ For a first useful AI experience, [start with an existing bundle](../onboarding/
 Use [the maintained example catalogue](../onboarding/examples.md) and
 [audience journeys](../onboarding/audience-journeys.md) before this deeper reference.
 
+On a phone, select **Contents** at the bottom of the guide to choose a topic.
+The list highlights the page you are reading. Select **Contents** again to
+close the list and carry on reading.
 
 This learning path explains the ideas behind OKF Explorer without assuming
 experience of web development, data catalogues, search systems, knowledge
