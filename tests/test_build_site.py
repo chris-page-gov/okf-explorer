@@ -685,6 +685,8 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn('data-guide-sidebar-toolbar hidden', index)
             self.assertIn('data-guide-sidebar-pin', index)
             self.assertIn('aria-controls="beginner-guide-chapters"', index)
+            self.assertIn('<details class="guide-contents">', index)
+            self.assertIn(f"Page 1 of {len(sources)}", index)
 
             for page_path in rendered:
                 page = page_path.read_text(encoding="utf-8")
@@ -731,7 +733,8 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("overflow-y: auto;", stylesheet)
         self.assertIn("overscroll-behavior-y: contain;", stylesheet)
         self.assertIn("scrollbar-gutter: stable;", stylesheet)
-        self.assertIn("overscroll-behavior-y: auto;", stylesheet)
+        self.assertIn(".guide-contents ol", stylesheet)
+        self.assertIn("scroll-padding-bottom: var(--contents-space)", stylesheet)
 
     def test_beginner_sidebar_supports_a_persistent_accessible_rail(self) -> None:
         stylesheet = build_site.BEGINNER_GUIDE_CSS.read_text(

@@ -70,10 +70,41 @@ a:hover { text-decoration-thickness: 0.15em; }
   padding: 1.5rem 1rem 2rem;
 }
 .guide-sidebar nav { position: static; }
-.guide-sidebar__toolbar {
+.guide-sidebar__toolbar:not([hidden]) {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 0.75rem;
+}
+.guide-contents summary {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.65rem 1rem;
+  background: var(--accent-dark);
+  color: var(--paper);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.3;
+  list-style: none;
+}
+.guide-contents summary::-webkit-details-marker { display: none; }
+.guide-contents summary span {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.guide-contents summary::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.guide-contents summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -5px;
 }
 .guide-sidebar__pin {
   display: inline-flex;
@@ -252,6 +283,8 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible,
 }
 
 @media (min-width: 761px) {
+  html[data-guide-sidebar-collapsed] .guide-contents summary { display: none; }
+  .guide-contents[open] summary::after { transform: rotate(225deg); }
   body.beginner-guide {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
@@ -339,24 +372,44 @@ a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible,
 }
 
 @media (max-width: 760px) {
+  :root { --contents-space: calc(4rem + env(safe-area-inset-bottom)); }
+  html:has(.guide-contents) { scroll-padding-bottom: var(--contents-space); }
   .site-header__inner { align-items: flex-start; flex-direction: column; }
-  .guide-layout { grid-template-columns: 1fr; }
-  .guide-sidebar {
-    position: static;
-    height: auto;
-    overflow: visible;
-    overscroll-behavior-y: auto;
-    scrollbar-gutter: auto;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+  .beginner-guide .site-header__inner {
+    align-items: baseline;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.75rem;
+    padding-block: 0.75rem;
   }
-  .guide-sidebar__toolbar { display: none; }
-  .guide-sidebar ol {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 0.2rem 0.6rem;
+  .beginner-guide .guide-layout { grid-template-columns: minmax(0, 1fr); }
+  .beginner-guide .guide-sidebar {
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    border: 0;
+    background: var(--accent-dark);
+    box-shadow: 0 -2px 8px rgb(24 43 58 / 15%);
+  }
+  .beginner-guide .guide-sidebar__toolbar,
+  .guide-contents h2 { display: none; }
+  .guide-contents:not([open]) summary::after { transform: rotate(225deg); }
+  .guide-contents ol {
+    position: absolute;
+    inset: auto 0 100%;
+    max-height: 65vh;
+    max-height: 65dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 0.75rem;
+    border-top: 1px solid var(--line);
+    background: #eaf1f6;
+    box-shadow: 0 -4px 16px rgb(24 43 58 / 18%);
+    scroll-padding-block: 0.5rem;
   }
   .guide-main { padding: 1.5rem 1rem 2.5rem; }
+  .beginner-guide .guide-main { padding-bottom: var(--contents-space); }
   .chapter-nav { grid-template-columns: 1fr; }
   .chapter-nav a:last-child { text-align: left; }
 }

@@ -773,8 +773,18 @@ def render_beginner_page(
       </button>
     </div>
     <nav id="beginner-guide-chapters" aria-label="Beginner guide chapters">
-      <h2>Learning path</h2>
-      <ol>{"".join(sidebar_items)}</ol>
+      <details class="guide-contents">
+        <summary>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 4h2m3 0h13M1 10h2m3 0h13M1 16h2m3 0h13"/>
+          </svg>
+          Contents
+          <span>Page {current_index + 1} of {len(sources)}</span>
+        </summary>
+        <h2>Learning path</h2>
+        <ol>{"".join(sidebar_items)}</ol>
+      </details>
     </nav>
   </aside>
   <main class="guide-main" id="main-content" tabindex="-1">

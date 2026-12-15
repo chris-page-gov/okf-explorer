@@ -50,6 +50,9 @@ test('all beginner guide pages pass fragment and automated accessibility checks'
     const main = page.locator('#main-content');
     const title = main.getByRole('heading', { level: 1 });
     await expect(title).toHaveCount(1);
+    await expect(title).toBeInViewport();
+    await expect(page.locator('.guide-contents summary')).toBeInViewport();
+    await expect(page.locator('.guide-contents ol')).toBeHidden();
     await expect(page.getByRole('navigation', { name: 'Beginner guide chapters' })
       .locator('a[aria-current="page"]')).toHaveCount(1);
     const width = await page.evaluate(() => document.documentElement.scrollWidth);

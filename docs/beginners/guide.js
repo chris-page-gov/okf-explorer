@@ -7,6 +7,7 @@
   const desktop = window.matchMedia('(min-width: 761px)');
   const root = document.documentElement;
   const sidebar = document.querySelector('[data-guide-sidebar]');
+  const contents = document.querySelector('.guide-contents');
   const toolbar = document.querySelector('[data-guide-sidebar-toolbar]');
   const pinButton = document.querySelector('[data-guide-sidebar-pin]');
   const pinLabel = document.querySelector('[data-guide-sidebar-pin-label]');
@@ -14,6 +15,7 @@
 
   if (
     !(sidebar instanceof HTMLElement) ||
+    !(contents instanceof HTMLDetailsElement) ||
     !(toolbar instanceof HTMLElement) ||
     !(pinButton instanceof HTMLButtonElement)
   ) {
@@ -21,6 +23,26 @@
   }
 
   toolbar.hidden = false;
+
+  contents.addEventListener('toggle', () => {
+    if (!desktop.matches && contents.open) {
+      contents.querySelector('[aria-current="page"]')
+        ?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
+  const dismissContents = (event) => {
+    if (!desktop.matches && contents.open && !contents.contains(event.target)) {
+      contents.open = false;
+    }
+  };
+  document.addEventListener('click', dismissContents);
+  document.addEventListener('focusin', dismissContents);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !desktop.matches && contents.open) {
+      contents.open = false;
+      contents.querySelector('summary').focus({ preventScroll: true });
+    }
+  });
 
   const readStorage = (storage, key) => {
     try {
@@ -135,10 +157,15 @@
       });
     });
 
-  desktop.addEventListener('change', applyState);
+  // Use the same links in the desktop rail and the mobile contents panel.
+  const applyLayout = () => {
+    contents.open = desktop.matches;
+    applyState();
+  };
+  desktop.addEventListener('change', applyLayout);
   window.addEventListener('pageshow', () => {
     pinned = readStorage(window.localStorage, PINNED_KEY) === 'true';
-    applyState();
+    applyLayout();
     restoreGuidePosition();
   });
   window.addEventListener('hashchange', restoreGuidePosition);
@@ -150,6 +177,6 @@
     }
   });
 
-  applyState();
+  applyLayout();
   restoreGuidePosition();
 })();
